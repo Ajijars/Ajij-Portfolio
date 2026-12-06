@@ -4,6 +4,7 @@ import {
   BookOpen,
   CheckCircle2,
   Code2,
+  Download,
   ExternalLink,
   FolderGit2,
   Link2,
@@ -184,6 +185,20 @@ export const AdminPage: React.FC = () => {
     }
   };
 
+  const handleDownloadJson = () => {
+    const blob = new Blob([`${JSON.stringify(overrides, null, 2)}\n`], {
+      type: 'application/json',
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'overrides.json';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   const handleLogout = async () => {
     await fetch('/api/admin/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
     setStatus((prev) => ({ ...prev, authenticated: false, username: null }));
@@ -276,6 +291,29 @@ export const AdminPage: React.FC = () => {
                 </div>
               </div>
 
+              {!status.githubConfigured && (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-300/70 bg-amber-50/90 p-4 text-xs text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200">
+                  <div>
+                    <strong>One step left to publish directly from browser:</strong> Add a Fine-Grained GitHub Token (
+                    <code className="font-mono font-semibold">Contents: Read and write</code> on{' '}
+                    <code className="font-mono font-semibold">
+                      {status.githubTarget.owner}/{status.githubTarget.repo}
+                    </code>
+                    ) as <code className="font-mono font-semibold">GITHUB_TOKEN</code> in Vercel Environment Variables and redeploy. Until then, you can still download{' '}
+                    <code className="font-mono font-semibold">overrides.json</code> below.
+                  </div>
+                  <a
+                    href="https://github.com/settings/personal-access-tokens/new"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-amber-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-amber-800 dark:bg-amber-400 dark:text-amber-950"
+                  >
+                    <span>Create GitHub Token</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              )}
+
               {feedback && (
                 <div
                   role="status"
@@ -353,26 +391,36 @@ export const AdminPage: React.FC = () => {
                     value={commitMessage}
                     onChange={(e) => setCommitMessage(e.target.value)}
                     placeholder="Commit message..."
-                    className="min-w-[240px] flex-1 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-xs text-[var(--color-text)] outline-none focus:border-[var(--color-primary)]"
+                    className="min-w-[220px] flex-1 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-xs text-[var(--color-text)] outline-none focus:border-[var(--color-primary)]"
                   />
-                  <button
-                    type="button"
-                    onClick={handlePublish}
-                    disabled={isSaving}
-                    className="inline-flex items-center gap-2 rounded-full bg-[var(--color-button)] px-6 py-2.5 text-sm font-semibold text-white shadow-[var(--shadow-emerald)] transition-all hover:-translate-y-0.5 hover:bg-[var(--color-button-hover)] disabled:opacity-60"
-                  >
-                    {isSaving ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>Committing to GitHub...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Save className="h-4 w-4" />
-                        <span>Save &amp; Publish to GitHub</span>
-                      </>
-                    )}
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={handleDownloadJson}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      <span>Download JSON</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handlePublish}
+                      disabled={isSaving}
+                      className="inline-flex items-center gap-2 rounded-full bg-[var(--color-button)] px-6 py-2.5 text-sm font-semibold text-white shadow-[var(--shadow-emerald)] transition-all hover:-translate-y-0.5 hover:bg-[var(--color-button-hover)] disabled:opacity-60"
+                    >
+                      {isSaving ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                          <span>Committing to GitHub...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Save className="h-4 w-4" />
+                          <span>Save &amp; Publish to GitHub</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
