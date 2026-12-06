@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUp, Github, Linkedin, Mail, MapPin, Sparkles } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Lock, Mail, MapPin, Sparkles } from 'lucide-react';
 import { profile } from '../../data/profile';
 import { useUI } from '../../context/UIContext';
 
@@ -211,14 +211,25 @@ export const Footer: React.FC = () => {
             Emerald Glassmorphism.
           </p>
 
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] shadow-[var(--shadow-xs)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
-          >
-            <span>Back to top</span>
-            <ArrowUp className="h-3.5 w-3.5" />
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <Link
+              to="/admin"
+              aria-label="Portfolio Admin Login"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-muted)] shadow-[var(--shadow-xs)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+            >
+              <Lock className="h-3.5 w-3.5" />
+              <span>Admin</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] shadow-[var(--shadow-xs)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+            >
+              <span>Back to top</span>
+              <ArrowUp className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>
