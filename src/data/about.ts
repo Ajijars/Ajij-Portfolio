@@ -1,0 +1,212 @@
+export interface AboutInfoCard {
+  id: string;
+  label: string;
+  value: string;
+  icon: 'graduation' | 'building' | 'mapPin' | 'target';
+}
+
+export interface DriveCard {
+  id: string;
+  title: string;
+  description: string;
+  icon: 'compass' | 'puzzle' | 'cpu' | 'rocket';
+}
+
+export interface InterestArea {
+  id: string;
+  categoryLabel: string;
+  title: string;
+  description: string;
+  highlights: string[];
+  icon: 'barChart' | 'brain' | 'code' | 'cloud';
+}
+
+export interface ApproachStep {
+  number: string;
+  title: string;
+  description: string;
+  detail: string;
+  badge: string;
+}
+
+export interface ExploringItem {
+  name: string;
+  category: string;
+  note: string;
+}
+
+export interface PersonalInterest {
+  title: string;
+  subtitle: string;
+  icon: 'trophy' | 'compass' | 'bookOpen' | 'layers';
+}
+
+export const aboutData = {
+  heroBadge: 'About Me',
+  heroHeading: 'About Me',
+  heroSubtitle: 'Get to know the person behind the projects, ideas and technology.',
+  introHeading: "Hello, I'm Ajij.",
+  introParagraphs: [
+    "I'm Ajij Shaikh, a B.Tech Computer Engineering student at Sanjivani College of Engineering, Kopargaon.",
+    "I'm passionate about technology, data analytics, artificial intelligence and software development.",
+    'I enjoy understanding complex problems, exploring new technologies and transforming ideas into practical solutions.',
+    'My journey revolves around continuous learning, experimentation and building useful technology.',
+  ],
+  infoCards: [
+    {
+      id: 'education',
+      label: 'Education',
+      value: 'B.Tech Computer Engineering',
+      icon: 'graduation',
+    },
+    {
+      id: 'college',
+      label: 'College',
+      value: 'Sanjivani COE, Kopargaon',
+      icon: 'building',
+    },
+    {
+      id: 'location',
+      label: 'Location',
+      value: 'Maharashtra, India',
+      icon: 'mapPin',
+    },
+    {
+      id: 'goal',
+      label: 'Career Goal',
+      value: 'Data Analyst / Tech Engineer',
+      icon: 'target',
+    },
+  ] as AboutInfoCard[],
+  whoIAmHeading: 'More Than Just Code',
+  whoIAmCards: [
+    {
+      id: 'curious-learner',
+      title: 'Curious Learner',
+      description: 'Always exploring new technologies and expanding my knowledge.',
+      icon: 'compass',
+    },
+    {
+      id: 'problem-solver',
+      title: 'Problem Solver',
+      description: 'Enjoy breaking complex problems into understandable solutions.',
+      icon: 'puzzle',
+    },
+    {
+      id: 'tech-enthusiast',
+      title: 'Technology Enthusiast',
+      description: 'Interested in data, AI, software engineering and emerging technologies.',
+      icon: 'cpu',
+    },
+    {
+      id: 'continuous-builder',
+      title: 'Continuous Builder',
+      description: 'Focused on turning concepts into practical projects.',
+      icon: 'rocket',
+    },
+  ] as DriveCard[],
+  excitesHeading: 'What Excites Me',
+  interestAreas: [
+    {
+      id: 'data-analytics',
+      categoryLabel: 'DATA ANALYTICS',
+      title: 'Data Analytics',
+      description: 'Transforming data into useful insights and meaningful decisions.',
+      highlights: ['SQL & Querying', 'Power BI Dashboards', 'Python Analytics'],
+      icon: 'barChart',
+    },
+    {
+      id: 'artificial-intelligence',
+      categoryLabel: 'ARTIFICIAL INTELLIGENCE',
+      title: 'Artificial Intelligence',
+      description: 'Exploring intelligent systems, machine learning and generative AI.',
+      highlights: ['Machine Learning', 'Generative AI', 'Applied Models'],
+      icon: 'brain',
+    },
+    {
+      id: 'software-development',
+      categoryLabel: 'SOFTWARE DEVELOPMENT',
+      title: 'Software Development',
+      description: 'Building applications and solving real-world problems.',
+      highlights: ['Full-Stack Web', 'Clean Architecture', 'Problem Solving'],
+      icon: 'code',
+    },
+    {
+      id: 'cloud-computing',
+      categoryLabel: 'CLOUD COMPUTING',
+      title: 'Cloud Computing',
+      description: 'Understanding scalable infrastructure and modern cloud technologies.',
+      highlights: ['AWS & Azure', 'Scalable Systems', 'Modern Tooling'],
+      icon: 'cloud',
+    },
+  ] as InterestArea[],
+  approachHeading: 'How I Approach Technology',
+  approachSteps: [
+    {
+      number: '01',
+      title: 'Understand',
+      description: 'Understand the problem and requirements.',
+      detail: 'Identify constraints, user pain points, and the data or workflow at the core.',
+      badge: 'Clarity First',
+    },
+    {
+      number: '02',
+      title: 'Explore',
+      description: 'Research technologies and possible solutions.',
+      detail: 'Compare frameworks, data models, and architecture trade-offs before committing.',
+      badge: 'Research',
+    },
+    {
+      number: '03',
+      title: 'Build',
+      description: 'Develop, experiment and implement.',
+      detail: 'Write modular code, iterate through prototypes, and validate real behavior.',
+      badge: 'Execution',
+    },
+    {
+      number: '04',
+      title: 'Improve',
+      description: 'Test, optimize and continuously learn.',
+      detail: 'Refine edge cases, responsiveness, performance, and carry lessons forward.',
+      badge: 'Refinement',
+    },
+  ] as ApproachStep[],
+  exploringHeading: 'Currently Exploring',
+  currentlyExploring: [
+    { name: 'Advanced SQL', category: 'Data', note: 'Window functions, CTEs & analytical querying' },
+    { name: 'Python for Data Science', category: 'Analytics', note: 'Data manipulation with Pandas & NumPy' },
+    { name: 'Power BI', category: 'BI', note: 'Interactive data modeling & visual storytelling' },
+    { name: 'Machine Learning', category: 'AI/ML', note: 'Supervised workflows & model evaluation' },
+    { name: 'Generative AI', category: 'AI/ML', note: 'Practical LLM integrations & assistants' },
+    { name: 'PySpark', category: 'Big Data', note: 'Distributed data processing concepts' },
+    { name: 'Cloud Technologies', category: 'Cloud', note: 'Core AWS & Azure infrastructure concepts' },
+  ] as ExploringItem[],
+  personalInterestsHeading: 'Outside the Editor',
+  personalInterests: [
+    {
+      title: 'Cricket',
+      subtitle: 'Strategy, teamwork & staying active',
+      icon: 'trophy',
+    },
+    {
+      title: 'Technology Exploration',
+      subtitle: 'Tracking emerging developer ecosystems',
+      icon: 'compass',
+    },
+    {
+      title: 'Learning',
+      subtitle: 'Expanding fundamentals & new languages',
+      icon: 'bookOpen',
+    },
+    {
+      title: 'Building Projects',
+      subtitle: 'Turning rough ideas into working tools',
+      icon: 'layers',
+    },
+  ] as PersonalInterest[],
+  closing: {
+    heading: 'Always Learning. Always Building.',
+    description:
+      'Every project, experiment and learning experience is another step toward becoming a better engineer.',
+  },
+};

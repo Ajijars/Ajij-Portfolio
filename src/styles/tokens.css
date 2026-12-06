@@ -1,0 +1,84 @@
+:root {
+  /* Core Brand Colors */
+  --color-primary: #087443;
+  --color-secondary: #064E3B;
+  --color-button: #047857;
+  --color-button-hover: #065F46;
+  --color-mint: #D1FAE5;
+  --color-mint-soft: #ECFDF5;
+  --color-emerald-glow: rgba(16, 185, 129, 0.28);
+
+  /* Surfaces & Backgrounds */
+  --color-bg: #FFFFFF;
+  --color-section-bg: #F0FDF4;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: rgba(255, 255, 255, 0.72);
+  --color-glass: rgba(255, 255, 255, 0.65);
+  --color-glass-strong: rgba(255, 255, 255, 0.88);
+  --color-glass-mint: rgba(236, 253, 245, 0.68);
+  --color-glass-border: rgba(255, 255, 255, 0.75);
+  --color-glass-highlight: rgba(255, 255, 255, 0.85);
+
+  /* Typography & Borders */
+  --color-text: #111827;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748B;
+  --color-border: #E5E7EB;
+  --color-border-emerald: rgba(8, 116, 67, 0.18);
+
+  /* Layered Shadows */
+  --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-sm: 0 4px 16px -2px rgba(6, 78, 59, 0.06), 0 2px 6px -1px rgba(17, 24, 39, 0.04);
+  --shadow-md: 0 14px 36px -6px rgba(6, 78, 59, 0.10), 0 4px 14px -2px rgba(17, 24, 39, 0.04);
+  --shadow-lg: 0 24px 52px -12px rgba(6, 78, 59, 0.15), 0 8px 22px -4px rgba(17, 24, 39, 0.06);
+  --shadow-emerald: 0 12px 30px -6px rgba(8, 116, 67, 0.30);
+
+  /* Blur & Motion Scales */
+  --blur-glass: 18px;
+  --blur-glass-strong: 24px;
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Fonts */
+  --font-display: 'Plus Jakarta Sans', 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Spacing */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-full: 9999px;
+}
+
+[data-theme='dark'] {
+  --color-primary: #10B981;
+  --color-secondary: #34D399;
+  --color-button: #059669;
+  --color-button-hover: #047857;
+  --color-mint: rgba(16, 185, 129, 0.18);
+  --color-mint-soft: rgba(16, 185, 129, 0.11);
+  --color-emerald-glow: rgba(16, 185, 129, 0.32);
+
+  --color-bg: #070E0B;
+  --color-section-bg: #0B1611;
+  --color-surface: #0F1D17;
+  --color-surface-elevated: rgba(15, 29, 23, 0.78);
+  --color-glass: rgba(12, 24, 19, 0.72);
+  --color-glass-strong: rgba(12, 24, 19, 0.90);
+  --color-glass-mint: rgba(10, 46, 32, 0.52);
+  --color-glass-border: rgba(52, 211, 153, 0.16);
+  --color-glass-highlight: rgba(110, 231, 183, 0.12);
+
+  --color-text: #F8FAFC;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted: #94A3B8;
+  --color-border: rgba(255, 255, 255, 0.10);
+  --color-border-emerald: rgba(52, 211, 153, 0.24);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 6px 20px -2px rgba(0, 0, 0, 0.40);
+  --shadow-md: 0 16px 38px -6px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 26px 56px -12px rgba(0, 0, 0, 0.58);
+  --shadow-emerald: 0 12px 32px -6px rgba(16, 185, 129, 0.28);
+}

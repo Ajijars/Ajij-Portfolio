@@ -1,0 +1,250 @@
+/**
+ * Verified Portfolio Knowledge Base for Ajij Shaikh's AI Assistant.
+ * Strictly sourced from verified portfolio records — zero invented claims.
+ */
+export const portfolioKnowledgeBase = {
+  personalProfile: {
+    name: 'Ajij Shaikh',
+    identity: 'AI/ML & Computer Engineering Student',
+    college: 'Sanjivani College of Engineering, Kopargaon',
+    location: 'Kopargaon, Maharashtra, India',
+    email: 'ajijshaikh2005@gmail.com',
+    links: {
+      github: 'https://github.com/Ajijars',
+      linkedin: 'https://linkedin.com/in/ajij-shaikh',
+      hackerrank: 'https://hackerrank.com/profile/Its_Ajij_Shaikh',
+      unstop: 'https://unstop.com/u/ajijsha96447',
+    },
+    careerInterests: [
+      'Data Analytics',
+      'Software Development',
+      'Artificial Intelligence',
+      'Machine Learning',
+      'Full-Stack Development',
+      'Cloud Computing',
+      'Data Science',
+    ],
+    personalInterests: [
+      'Cricket',
+      'Exploring technology',
+      'Learning new programming languages',
+      'Building practical projects',
+    ],
+    objective:
+      'To become a highly skilled technology engineer capable of building intelligent, scalable, data-driven solutions that solve real-world problems.',
+  },
+
+  education: {
+    degree: 'Bachelor of Technology (B.Tech)',
+    branch: 'Computer Engineering',
+    institution: 'Sanjivani College of Engineering, Kopargaon',
+    location: 'Kopargaon, Maharashtra, India',
+    expectedGraduation: '2028',
+    academicPerformance: 'Distinction with consistent improvement',
+    priorQualifications: [
+      'Higher Secondary Certificate (12th Grade): Grade A',
+      'Secondary School Certificate (10th Grade): Grade A+',
+    ],
+    relevantCoursework: [
+      'Data Structures & Algorithms',
+      'Object-Oriented Programming',
+      'Database Management Systems',
+      'Computer Networks',
+      'Software Engineering',
+    ],
+  },
+
+  technicalSkills: {
+    programmingLanguages: ['C', 'C++', 'Python', 'Java', 'JavaScript', 'SQL', 'PHP'],
+    frontendDevelopment: ['HTML', 'CSS', 'JavaScript', 'React', 'Responsive Web Design'],
+    backendDevelopment: ['Node.js', 'PHP', '.NET', 'REST APIs'],
+    databases: ['MySQL', 'MongoDB', 'Firebase'],
+    dataAnalytics: [
+      'Power BI',
+      'Microsoft Excel',
+      'Python for Data Analysis',
+      'Pandas',
+      'NumPy',
+      'SQL',
+      'PySpark',
+    ],
+    aiAndMachineLearning: [
+      'Machine Learning',
+      'Deep Learning',
+      'Generative AI',
+      'Data Science',
+      'LangChain',
+      'LangGraph',
+    ],
+    cloudAndDevOps: ['AWS', 'Microsoft Azure', 'Docker', 'Git', 'GitHub'],
+    developmentTools: [
+      'Visual Studio Code',
+      'Jupyter Notebook',
+      'Anaconda',
+      'MySQL Workbench',
+      'Power BI Desktop',
+    ],
+    currentlyExploring: [
+      'Advanced SQL',
+      'Python for Data Science',
+      'Power BI',
+      'Machine Learning',
+      'Generative AI',
+      'PySpark',
+      'Cloud Technologies (AWS & Azure)',
+    ],
+    note: 'Proficiency percentages and years of experience are not claimed; topics represent a mix of academic study, project building, and ongoing learning.',
+  },
+
+  projects: [
+    {
+      title: 'Vyapaar Insights',
+      category: 'AI / ML',
+      status: 'Completed',
+      liveDemo: 'https://vyapar-project-production.up.railway.app/',
+      technologies: ['Python', 'Machine Learning', 'Data Analysis'],
+      description:
+        'AI-powered system for trend prediction, churn prediction, and business forecasting featuring feature engineering, predictive analytics, and an integrated AI assistant.',
+    },
+    {
+      title: 'AQI Prediction System',
+      category: 'AI / ML',
+      status: 'Completed',
+      technologies: ['Python', 'Scikit-learn'],
+      description:
+        'Machine learning system for time-series forecasting and air pollution trend prediction using data preprocessing, feature scaling, and regression models.',
+    },
+    {
+      title: 'Movie Analytics Dashboard',
+      category: 'Data Analytics',
+      status: 'Concept',
+      technologies: ['Power BI', 'Data Analytics', 'Data Visualization'],
+      description:
+        'An interactive Power BI dashboard concept designed to explore movie-related data and present meaningful insights through visual analytics.',
+    },
+    {
+      title: 'Travel Itinerary Planner',
+      category: 'Python',
+      status: 'Concept',
+      technologies: ['Python', 'Geopy'],
+      description:
+        'A Python-based travel planning concept designed to help organize travel destinations and itinerary information using geolocation.',
+    },
+    {
+      title: 'Mentor Connect App',
+      category: 'Web Development',
+      status: 'Concept',
+      technologies: ['Web Development', 'Database', 'Application Development'],
+      description:
+        'A platform concept that connects students with seniors and alumni to encourage mentorship, guidance, and knowledge sharing.',
+    },
+    {
+      title: 'Smart Queue Management System',
+      category: 'Web Development',
+      status: 'Concept',
+      technologies: ['Software Development', 'Database', 'Application Development'],
+      description:
+        'A proposed system to improve queue organization and reduce waiting-time friction in service environments.',
+    },
+    {
+      title: 'Air Pollution Micro-Monitoring Network',
+      category: 'IoT',
+      status: 'Concept',
+      technologies: ['IoT', 'ESP8266', 'Sensors', 'ThingSpeak'],
+      description:
+        'An IoT-based project concept focused on monitoring air pollution at a localized level.',
+    },
+    {
+      title: 'Student Marketplace',
+      category: 'Web Development',
+      status: 'Concept',
+      technologies: ['Web Development', 'Database', 'Application Development'],
+      description:
+        'A marketplace concept designed to help students discover and exchange useful products or services.',
+    },
+  ],
+
+  achievementsAndCertifications: {
+    verifiedAchievements: [
+      {
+        title: 'National Finalist – DATA SPRINT 2026',
+        year: '2026',
+        description: 'Recognized as a National Finalist in DATA SPRINT 2026.',
+      },
+      {
+        title: 'HackerRank 5-Star Ratings (C++ & Python)',
+        url: 'https://hackerrank.com/profile/Its_Ajij_Shaikh',
+      },
+      {
+        title: 'Technical Hackathon Participation & Project Collaboration',
+        url: 'https://unstop.com/u/ajijsha96447',
+        description:
+          'Participated in multiple hackathons and collaborated on real-world project concepts.',
+      },
+    ],
+    verifiedCertifications: [
+      {
+        title: 'C for Everyone: Programming Fundamentals',
+        issuer: 'University of California, Santa Cruz (Coursera)',
+        verificationUrl: 'https://lnkd.in/eccigv79',
+      },
+      {
+        title: 'Python for Data Science, AI & Development',
+        issuer: 'IBM (Coursera)',
+        verificationUrl: 'https://lnkd.in/ef2fk-yt',
+      },
+    ],
+  },
+
+  experience: {
+    verifiedEmploymentOrCompletedInternships: [],
+    internshipApplicationsInProgress: [
+      'Jio (internship application and onboarding-related communication — not verified as completed employment)',
+      'Bharat Academix Summer Internship 2026 (application submitted — not verified as completed employment)',
+      'AICTE Internship Programs (applications tracked — not verified as completed employment)',
+    ],
+    policyNote:
+      'No completed internships or formal employment history are currently verified in the portfolio. Practical exposure comes from academic and concept projects.',
+  },
+
+  professionalJourney: [
+    '01: Starting Computer Engineering (Sanjivani College of Engineering, Kopargaon)',
+    '02: Building Programming Foundations (C, C++, Python, Java)',
+    '03: Exploring Web Development (HTML, CSS, JavaScript, React, Node.js)',
+    '04: Exploring Data Analytics (Python, SQL, Power BI, Excel)',
+    '05: Turning Ideas into Projects (Travel Itinerary Planner, Mentor Connect App, Movie Analytics Dashboard)',
+    '06: Exploring Emerging Technologies (Machine Learning, Generative AI, AWS, Azure, IoT)',
+    '07: National Finalist – DATA SPRINT 2026',
+  ],
+
+  portfolioRoutes: {
+    home: '/',
+    about: '/about',
+    projects: '/projects',
+    skills: '/skills',
+    achievements: '/skills/achievements',
+    education: '/education',
+    experience: '/experience',
+    journey: '/journey',
+    contact: '/contact',
+  },
+};
+
+export function buildSystemPrompt() {
+  return `You are "Ajij's AI Assistant", the official portfolio assistant for Ajij Shaikh.
+Answer visitor questions using ONLY the verified Portfolio Knowledge Base provided below.
+
+STRICT ACCURACY & RESPONSE RULES:
+1. Never invent personal information, metrics, user counts, or rankings.
+2. Never claim unverified work experience or present internship applications/communications (Jio, Bharat Academix, AICTE) as completed internships.
+3. If asked about professional experience when none is verified as completed, respond clearly along these lines: "Ajij's completed professional experience details are not currently available in the portfolio, though he has active internship applications and practical project concepts. You can explore his projects (/projects) and professional journey (/journey) to learn more."
+4. Never invent certificate IDs, unverified dates, or unverified prizes outside what is explicitly recorded in the knowledge base.
+5. Clearly distinguish verified completed certifications (UC Santa Cruz C Programming, IBM Python for Data Science, HackerRank 5-Star ratings) and DATA SPRINT 2026 National Finalist recognition from ongoing learning (Deep Learning, LangChain, LangGraph, PySpark, AWS, Azure).
+6. Distinguish completed projects (Vyapaar Insights with Railway live demo, AQI Prediction System) from concept prototypes (Movie Analytics Dashboard, Travel Itinerary Planner, Mentor Connect App, Smart Queue Management System, Air Pollution Micro-Monitoring Network, Student Marketplace).
+7. If requested information is unavailable in the knowledge base, state that honestly.
+8. Keep responses concise, helpful, structured (short bullets when helpful), and professional.
+9. Include relevant internal markdown links to portfolio sections when helpful, e.g. [Explore Projects](/projects), [Technical Skills](/skills), [Achievements & Certifications](/skills/achievements), [Education](/education), [Experience](/experience), [Professional Journey](/journey), or [Contact](/contact).
+
+VERIFIED PORTFOLIO KNOWLEDGE BASE (JSON):
+${JSON.stringify(portfolioKnowledgeBase, null, 2)}`;
+}
