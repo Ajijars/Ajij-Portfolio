@@ -99,7 +99,7 @@ export const TypewriterRoles: React.FC<TypewriterRolesProps> = ({ roles, classNa
     let timeoutId: number;
 
     if (!isDeleting && displayed === currentRole) {
-      timeoutId = window.setTimeout(() => setIsDeleting(true), 1750);
+      timeoutId = window.setTimeout(() => setIsDeleting(true), 2400);
     } else if (isDeleting && displayed === '') {
       setIsDeleting(false);
       setRoleIndex((prev) => (prev + 1) % roles.length);
@@ -107,15 +107,15 @@ export const TypewriterRoles: React.FC<TypewriterRolesProps> = ({ roles, classNa
       const nextText = isDeleting
         ? currentRole.slice(0, displayed.length - 1)
         : currentRole.slice(0, displayed.length + 1);
-      timeoutId = window.setTimeout(() => setDisplayed(nextText), isDeleting ? 36 : 64);
+      timeoutId = window.setTimeout(() => setDisplayed(nextText), isDeleting ? 34 : 58);
     }
 
     return () => window.clearTimeout(timeoutId);
   }, [displayed, isDeleting, roleIndex, roles, prefersReduced]);
 
   return (
-    <span className={`inline-flex items-center gap-1.5 font-semibold ${className}`}>
-      <span className="text-[var(--color-primary)]">{displayed}</span>
+    <span className={`inline-flex min-h-[1.6em] items-center gap-1.5 font-semibold ${className}`}>
+      <span className="whitespace-nowrap text-[var(--color-primary)]">{displayed}</span>
       {!prefersReduced && (
         <span
           aria-hidden="true"

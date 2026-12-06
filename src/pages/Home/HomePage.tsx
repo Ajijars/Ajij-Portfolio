@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import gsap from 'gsap';
 import { ChevronDown, Github, Linkedin, Mail } from 'lucide-react';
@@ -7,16 +7,16 @@ import { useUI } from '../../context/UIContext';
 import {
   SwooshUnderline,
   TypewriterRoles,
-  WaveDivider,
 } from '../../components/Animations/MotionPrimitives';
 import { PortraitOrAbstractFrame } from '../../components/Visuals/PortraitOrAbstractFrame';
-import { PageAmbientBackdrop } from '../../components/DesignSystem/GradientBlob';
+import { HeroOrganicBackdrop } from '../../components/Visuals/HeroOrganicBackdrop';
 import { GradientText } from '../../components/DesignSystem/GlassPrimitives';
 
 export const HomePage: React.FC = () => {
   const prefersReduced = useReducedMotion();
   const { handleConfiguredAction } = useUI();
   const heroSectionRef = useRef<HTMLElement | null>(null);
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     if (prefersReduced || !heroSectionRef.current) return;
@@ -34,60 +34,66 @@ export const HomePage: React.FC = () => {
     return () => ctx.revert();
   }, [prefersReduced]);
 
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (prefersReduced) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setParallax({ x: -nx * 18, y: -ny * 14 });
+  };
+
   return (
     <div className="relative overflow-x-clip">
       {/* ==================== MINIMALIST HERO SECTION ==================== */}
       <section
         ref={heroSectionRef}
+        onMouseMove={handleHeroMouseMove}
+        onMouseLeave={() => setParallax({ x: 0, y: 0 })}
         className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-6 pb-0 sm:pt-8 lg:pt-8"
       >
-        {/* Multi-layer Ambient Aurora & Organic SVG Gradient Blobs */}
-        <PageAmbientBackdrop preset="hero" />
-        <div
-          aria-hidden="true"
-          className="dot-grid-pattern pointer-events-none absolute bottom-16 left-6 hidden h-28 w-20 opacity-50 lg:block"
-        />
+        {/* Multi-layer S-Shaped Organic Right Flow + Soft Mint Gradient Glow */}
+        <HeroOrganicBackdrop parallaxX={parallax.x} parallaxY={parallax.y} />
 
-        <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-center px-4 pb-3 sm:px-6 sm:pb-4 lg:px-8">
-          <div className="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-14">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-4 pb-6 sm:px-6 sm:pb-8 lg:px-8">
+          <div className="grid w-full items-center gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16">
             {/* LEFT HERO COLUMN */}
             <div className="flex flex-col justify-center lg:col-span-6 xl:col-span-6">
               {/* Group 1: Greeting + Primary Identity */}
               <div className="space-y-4">
-                <div className="hero-stagger glass-badge inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold tracking-[0.14em] text-[var(--color-primary)] uppercase">
+                <div className="hero-stagger inline-flex w-fit items-center gap-2 rounded-full border border-emerald-900/10 bg-white/90 px-4 py-1.5 text-xs font-bold tracking-[0.14em] text-[var(--color-primary)] uppercase shadow-[var(--shadow-xs)] backdrop-blur-md dark:border-emerald-400/20 dark:bg-emerald-950/75 dark:text-emerald-300">
                   <span className="h-2 w-2 rounded-full bg-[#10B981]" />
                   <span>Hello, I&apos;m</span>
                 </div>
 
                 <div className="hero-stagger">
-                  <h1 className="text-4xl leading-[1.05] font-extrabold tracking-tight text-[var(--color-text)] sm:text-5xl lg:text-[3.85rem]">
+                  <h1 className="text-4xl leading-[1.04] font-extrabold tracking-tight text-[#081B33] sm:text-5xl lg:text-[3.85rem] xl:text-[4.15rem] dark:text-slate-50">
                     {profile.firstName.toUpperCase()}{' '}
                     <span className="relative inline-block">
                       <GradientText>{profile.lastName.toUpperCase()}</GradientText>
-                      <SwooshUnderline className="absolute -bottom-2 left-0 h-3.5" />
+                      <SwooshUnderline className="absolute -bottom-2.5 left-0 h-3.5" />
                     </span>
                   </h1>
                 </div>
               </div>
 
               {/* Group 2: Academic Subtitle, Animated Roles & Short Bio */}
-              <div className="mt-7 space-y-3 sm:mt-8">
-                <p className="hero-stagger text-lg font-bold text-[var(--color-secondary)] sm:text-[1.35rem]">
+              <div className="mt-7 space-y-2.5 sm:mt-8">
+                <p className="hero-stagger text-lg font-bold text-[#0F172A] sm:text-[1.35rem] dark:text-slate-100">
                   {profile.subHeadline}
                 </p>
 
-                <div className="hero-stagger flex flex-wrap items-center text-base sm:text-lg">
+                <div className="hero-stagger flex min-h-[1.95rem] flex-wrap items-center text-base sm:text-lg">
                   <TypewriterRoles roles={profile.animatedRoles} />
                 </div>
 
-                <p className="hero-stagger pt-2 max-w-lg text-[15px] leading-7 text-[var(--color-text-secondary)] sm:text-base sm:leading-7">
+                <p className="hero-stagger max-w-[500px] pt-2 text-[15px] leading-7 text-slate-600 sm:text-base sm:leading-7 dark:text-slate-300">
                   {profile.heroDescription}
                 </p>
               </div>
 
               {/* Group 3: Connect Social Row */}
-              <div className="hero-stagger mt-8 border-t border-[var(--color-border)]/70 pt-6 sm:mt-9">
-                <div className="flex flex-wrap items-center gap-3">
+              <div className="hero-stagger mt-7 sm:mt-8">
+                <div className="flex flex-wrap items-center gap-3.5">
                   <button
                     type="button"
                     onClick={() =>
@@ -99,9 +105,9 @@ export const HomePage: React.FC = () => {
                     }
                     aria-label="GitHub"
                     title={profile.social.github ? 'Open GitHub' : 'GitHub link pending configuration'}
-                    className={`glass-btn inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold sm:text-sm ${profile.social.github
-                        ? 'text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]'
-                        : 'border-dashed text-[var(--color-text-muted)]'
+                    className={`inline-flex items-center gap-2 rounded-full border bg-white/92 px-5 py-2.5 text-xs font-semibold shadow-[var(--shadow-sm)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981] hover:shadow-[var(--shadow-md)] sm:text-sm dark:bg-[#0D1A14]/88 ${profile.social.github
+                        ? 'border-emerald-900/10 text-[#0F172A] hover:text-[var(--color-primary)] dark:border-emerald-400/20 dark:text-slate-100 dark:hover:text-emerald-300'
+                        : 'border-dashed border-slate-300 text-[var(--color-text-muted)]'
                       }`}
                   >
                     <Github className="h-4 w-4" />
@@ -121,9 +127,9 @@ export const HomePage: React.FC = () => {
                     title={
                       profile.social.linkedin ? 'Open LinkedIn' : 'LinkedIn link pending configuration'
                     }
-                    className={`glass-btn inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold sm:text-sm ${profile.social.linkedin
-                        ? 'text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]'
-                        : 'border-dashed text-[var(--color-text-muted)]'
+                    className={`inline-flex items-center gap-2 rounded-full border bg-white/92 px-5 py-2.5 text-xs font-semibold shadow-[var(--shadow-sm)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981] hover:shadow-[var(--shadow-md)] sm:text-sm dark:bg-[#0D1A14]/88 ${profile.social.linkedin
+                        ? 'border-emerald-900/10 text-[#0F172A] hover:text-[var(--color-primary)] dark:border-emerald-400/20 dark:text-slate-100 dark:hover:text-emerald-300'
+                        : 'border-dashed border-slate-300 text-[var(--color-text-muted)]'
                       }`}
                   >
                     <Linkedin className="h-4 w-4" />
@@ -141,9 +147,9 @@ export const HomePage: React.FC = () => {
                     }
                     aria-label="Email"
                     title={profile.social.email ? profile.social.email : 'Email pending configuration'}
-                    className={`glass-btn inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold sm:text-sm ${profile.social.email
-                        ? 'text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]'
-                        : 'border-dashed text-[var(--color-text-muted)]'
+                    className={`inline-flex items-center gap-2 rounded-full border bg-white/92 px-5 py-2.5 text-xs font-semibold shadow-[var(--shadow-sm)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981] hover:shadow-[var(--shadow-md)] sm:text-sm dark:bg-[#0D1A14]/88 ${profile.social.email
+                        ? 'border-emerald-900/10 text-[#0F172A] hover:text-[var(--color-primary)] dark:border-emerald-400/20 dark:text-slate-100 dark:hover:text-emerald-300'
+                        : 'border-dashed border-slate-300 text-[var(--color-text-muted)]'
                       }`}
                   >
                     <Mail className="h-4 w-4" />
@@ -153,15 +159,15 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* RIGHT HERO COLUMN: Portrait / Abstract Developer Composition */}
-            <div className="hero-stagger lg:col-span-6 xl:col-span-6">
+            {/* RIGHT HERO COLUMN: Organic Portrait Integrating with Right Ribbon */}
+            <div className="hero-stagger lg:col-span-6 lg:pl-4 xl:col-span-6 xl:pl-8">
               <PortraitOrAbstractFrame variant="home" />
             </div>
           </div>
         </div>
 
-        <div className="mt-auto">
-          <div className="mb-1 flex justify-center">
+        <div className="relative z-10 mt-auto pb-6 sm:pb-5">
+          <div className="flex justify-center">
             <button
               type="button"
               onClick={() =>
@@ -171,13 +177,12 @@ export const HomePage: React.FC = () => {
                 })
               }
               aria-label="Scroll down to reveal navigation menu and footer"
-              className="inline-flex flex-col items-center gap-1 rounded-full px-3 py-1 text-xs font-medium text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)]"
+              className="group inline-flex flex-col items-center gap-0.5 rounded-full px-4 py-1 text-xs font-semibold text-[#0F172A] transition-colors hover:text-[var(--color-primary)] dark:bg-[#070E0B]/55 dark:text-slate-100 dark:backdrop-blur-md"
             >
               <span>Scroll</span>
-              <ChevronDown className="h-4 w-4 animate-bounce" />
+              <ChevronDown className="h-4 w-4 animate-bounce text-[#0F172A] transition-colors group-hover:text-[var(--color-primary)] dark:text-emerald-300" />
             </button>
           </div>
-          <WaveDivider variant="liquid" />
         </div>
       </section>
     </div>

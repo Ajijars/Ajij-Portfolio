@@ -7,3 +7,4 @@ dist-ssr
 *.local
 .DS_Store
 .vercel
+nova-astro-v1.0.0

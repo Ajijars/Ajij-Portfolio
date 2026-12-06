@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-ssr
+.git
+.env
+.env.*
+nova-astro-v1.0.0

@@ -82,7 +82,7 @@ flowchart TB
 - `.env.example` & `.gitignore` — Clean env template; `.env` & `.env.*` excluded from Git
 
 ### Public Assets (`public/`)
-- `public/favicon.svg`, `public/robots.txt`, `public/assets/Ajij-Shaikh-Resume.pdf`, plus uploaded `public/assets/ajij-portrait.<ext>` and `public/certificates/*` committed via `/admin`.
+- `public/favicon.svg`, `public/robots.txt`, `public/assets/Ajij-Shaikh-Resume.pdf`, plus uploaded `public/assets/ajij-portrait.<ext>`, `public/assets/ajij-portrait-cutout.png`, and `public/certificates/*` committed via `/admin`.
 
 ### Backend (`server/`)
 - `server/index.js` — Security headers (`DENY` on `/api/*`, `SAMEORIGIN` on standalone static files), bounded rate limit/dedupe maps, `/api/ai/*` SSE proxy with `25s` timeout, `/api/contact/*` Resend/webhook delivery, `/api/health`, sanitized `/sitemap.xml`, JSON `404` API handler.
@@ -91,7 +91,7 @@ flowchart TB
 
 ### Frontend Architecture (`src/`)
 - **Core & Hooks:** `App.tsx` (`ErrorBoundary`, `MotionConfig reducedMotion="user"`, `ThemeProvider`, `UIProvider`, `RouteMeta`, skip link, lazy routes), `hooks/useDialogA11y.ts` (modal focus trapping, `Escape` handling, and trigger focus restoration).
-- **UI & Visuals (`src/components/`):** `Navbar.tsx`, `Footer.tsx`, `CommandPalette.tsx` (`Ctrl+K`), `Chat/SafeMarkdown.tsx`, `Modals/` (`ActionModals.tsx`, `ProjectDetailsModal.tsx`, `CertificateViewerModal.tsx` with error fallback, `SkillDetailsModal.tsx`), `Visuals/` (`PortraitOrAbstractFrame.tsx` with `onError` canvas fallback and focal `objectPosition` support, `ProjectThumbnails.tsx`, `SkillIcon.tsx`), `SEO/RouteMeta.tsx` (dynamic Open Graph images + JSON-LD `Person` schema).
+- **UI & Visuals (`src/components/`):** `Navbar.tsx`, `Footer.tsx`, `CommandPalette.tsx` (`Ctrl+K`), `Chat/SafeMarkdown.tsx`, `Modals/` (`ActionModals.tsx`, `ProjectDetailsModal.tsx`, `CertificateViewerModal.tsx` with error fallback, `SkillDetailsModal.tsx`), `Visuals/` (`HeroOrganicBackdrop.tsx` S-shaped folded emerald & translucent mint ribbon backdrop with bottom waves and parallax, `OrganicBlobPortrait.tsx` layered mint/emerald organic shapes + dashed contours + cutout portrait integration, `PortraitOrAbstractFrame.tsx` + `onError` canvas fallback + floating tech badges, `ProjectThumbnails.tsx`, `SkillIcon.tsx`), `SEO/RouteMeta.tsx` (dynamic Open Graph images + JSON-LD `Person` schema).
 - **Data (`src/data/`):** `overrides.json` + `overrides.ts` (`sanitizeHref`, `orderByList`, typed override helpers), `profile.ts`, `about.ts`, `projects.ts` (`9` projects), `skills.ts` (`48` skills across `8` categories), `achievements.ts` (`8` credentials/achievements), `education.ts`, `experience.ts` (verified roles separated strictly from `3` tracked applications), `journey.ts`, `navigation.ts`, `askAI.ts`, `contact.ts`.
 - **Pages (`src/pages/`):** 13 lazy-loaded pages — `Home`, `About`, `Projects`, `ProjectCaseStudy`, `Skills`, `Achievements`, `Education`, `Experience`, `Journey`, `AskAI` (with `AbortController` **Stop** stream cancellation), `Contact`, `NotFound`, and the modular **12-Tab `/admin` CMS** (`AdminPage.tsx`, `AdminLoginCard.tsx`, `PhotoManagerCard.tsx`, `AdminSectionsA.tsx`, `AdminSectionsB.tsx`, `AdminSectionsC.tsx`, `AdminPrimitives.tsx`, `types.ts`).
 
@@ -153,7 +153,7 @@ Access `/admin` via the discreet **`Admin`** link in the footer (`noindex, nofol
 
 ## 7. Verified Test Coverage (Post-Final-Edit)
 
-- **TypeScript & Bundle:** `npm run typecheck` (`0` errors) and `npm run build` (`2,061` modules, `6.67s`; `index` `94.15 kB` gzip, `AdminPage` isolated chunk `21.47 kB` gzip).
+- **TypeScript & Bundle:** `npm run typecheck` (`0` errors) and `npm run build` (`2,063` modules, `23.62s`; `index` `94.23 kB` gzip, `AdminPage` isolated chunk `21.49 kB` gzip).
 - **Admin Security Suite (`verify-admin-api.mjs`):** **13 / 13 checks passed** (unauth `401`, malformed cookie `200`, missing `X-Admin-Action` `403`, cross-origin `403`, `scrypt` cookie flags, `/diagnostics`, `javascript:` URL blocked `400`, SVG/path-traversal upload blocked `400`, valid JPEG magic-byte verification, brute-force `429`).
 - **Full Browser QA (`qa-check.mjs` & `verify-extended-qa.mjs` via Chrome CDP):**
   - **117 / 117** responsive checks across desktop (`1440×900`, `1366×650` laptop fold), tablet, and mobile: `0` horizontal overflows, `0` duplicate/missing `<h1>`, `0` console errors.
