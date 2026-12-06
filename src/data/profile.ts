@@ -33,7 +33,6 @@ export interface ProfileConfig {
    * `resumeUrl: '/assets/Ajij-Shaikh-Resume.pdf'` when ready.
    */
   resumeUrl: string | null;
-  resumeTexUrl: string | null;
   resumeFileName: string;
   social: SocialConfig;
   expertiseStrip: {
@@ -80,8 +79,7 @@ export const profile: ProfileConfig = {
     'Data Science',
   ],
   avatarUrl: null,
-  resumeUrl: null,
-  resumeTexUrl: '/assets/Ajij_Shaikh_Resume.tex',
+  resumeUrl: '/assets/Ajij-Shaikh-Resume.pdf',
   resumeFileName: 'Ajij-Shaikh-Resume.pdf',
   social: {
     github: 'https://github.com/Ajijars',

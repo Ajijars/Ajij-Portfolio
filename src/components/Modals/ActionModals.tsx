@@ -52,11 +52,11 @@ export const ActionModals: React.FC = () => {
                   </div>
                   <div>
                     <h2 id="resume-modal-title" className="text-lg font-bold text-[var(--color-text)]">
-                      {profile.resumeTexUrl ? 'Ajij Shaikh — Resume Overview' : 'Resume PDF Pending Upload'}
+                      {profile.resumeUrl ? 'Ajij Shaikh — Resume PDF' : 'Resume PDF Pending Upload'}
                     </h2>
                     <p className="text-xs text-[var(--color-text-muted)]">
-                      {profile.resumeTexUrl
-                        ? 'Verified LaTeX Source Available • PDF Configurable'
+                      {profile.resumeUrl
+                        ? 'Verified PDF Ready for View or Download'
                         : 'Verified Profile Summary & Asset Setup'}
                     </p>
                   </div>
@@ -74,17 +74,13 @@ export const ActionModals: React.FC = () => {
               <div className="mt-5 space-y-4">
                 <div className="rounded-2xl border border-[var(--color-border-emerald)] bg-[var(--color-section-bg)] p-4">
                   <p className="text-sm leading-relaxed text-[var(--color-text-secondary)]">
-                    {profile.resumeTexUrl ? (
+                    {profile.resumeUrl ? (
                       <>
-                        Ajij&apos;s verified LaTeX resume (
+                        Ajij&apos;s verified PDF resume (
                         <code className="rounded bg-[var(--color-mint)] px-1.5 py-0.5 font-mono text-xs text-[var(--color-primary)]">
-                          Ajij_Shaikh_Resume.tex
+                          {profile.resumeFileName}
                         </code>
-                        ) is ready below. Drop a compiled PDF at{' '}
-                        <code className="rounded bg-[var(--color-mint)] px-1.5 py-0.5 font-mono text-xs text-[var(--color-primary)]">
-                          public/assets/Ajij-Shaikh-Resume.pdf
-                        </code>{' '}
-                        to also enable one-click PDF download.
+                        ) is ready to view or download below.
                       </>
                     ) : (
                       <>
@@ -136,14 +132,14 @@ export const ActionModals: React.FC = () => {
               </div>
 
               <div className="mt-6 flex flex-wrap items-center justify-end gap-2.5">
-                {profile.resumeTexUrl && (
+                {profile.resumeUrl && (
                   <a
-                    href={profile.resumeTexUrl}
-                    download="Ajij_Shaikh_Resume.tex"
+                    href={profile.resumeUrl}
+                    download={profile.resumeFileName}
                     className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border-emerald)] bg-[var(--color-mint-soft)] px-4 py-2 text-sm font-semibold text-[var(--color-primary)] transition-colors hover:bg-[var(--color-mint)]"
                   >
                     <Download className="h-4 w-4" />
-                    <span>Download LaTeX (.tex)</span>
+                    <span>Download PDF</span>
                   </a>
                 )}
                 {profile.social.linkedin && (

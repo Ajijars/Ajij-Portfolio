@@ -320,7 +320,7 @@ export const PortraitOrAbstractFrame: React.FC<PortraitOrAbstractFrameProps> = (
             <div className="text-left leading-tight">
               <div className="text-[10px] font-bold text-[var(--color-text)] sm:text-[11px]">Data</div>
               <div className="text-[10px] font-semibold text-[var(--color-text-secondary)] sm:text-[11px]">
-                Analytics
+                Science
               </div>
             </div>
           </motion.div>
