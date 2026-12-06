@@ -83,6 +83,12 @@ const paletteByKey: Record<string, { bg: string; fg: string; badgeText?: string 
   scikit: { bg: 'bg-orange-50 dark:bg-orange-950/40', fg: 'text-orange-600 dark:text-orange-300', badgeText: 'SK' },
   eda: { bg: 'bg-emerald-50 dark:bg-emerald-950/40', fg: 'text-emerald-700 dark:text-emerald-300' },
   tableau: { bg: 'bg-indigo-50 dark:bg-indigo-950/40', fg: 'text-indigo-600 dark:text-indigo-300', badgeText: 'TB' },
+  fastapi: { bg: 'bg-teal-50 dark:bg-teal-950/40', fg: 'text-teal-700 dark:text-teal-300' },
+  nextjs: { bg: 'bg-slate-100 dark:bg-slate-800', fg: 'text-slate-800 dark:text-slate-200', badgeText: 'Next' },
+  typescript: { bg: 'bg-blue-50 dark:bg-blue-950/40', fg: 'text-blue-700 dark:text-blue-300', badgeText: 'TS' },
+  rag: { bg: 'bg-emerald-50 dark:bg-emerald-950/40', fg: 'text-emerald-700 dark:text-emerald-300' },
+  qdrant: { bg: 'bg-rose-50 dark:bg-rose-950/40', fg: 'text-rose-700 dark:text-rose-300' },
+  ollama: { bg: 'bg-slate-100 dark:bg-slate-800', fg: 'text-slate-800 dark:text-slate-200' },
 };
 
 export const SkillIcon: React.FC<SkillIconProps> = ({ iconKey, size = 'md' }) => {
@@ -126,11 +132,13 @@ export const SkillIcon: React.FC<SkillIconProps> = ({ iconKey, size = 'md' }) =>
       case 'sql':
       case 'mysql':
       case 'mongodb':
+      case 'qdrant':
         return <Database className={glyphCls} />;
       case 'firebase':
         return <Flame className={glyphCls} />;
       case 'nodejs':
       case 'api':
+      case 'fastapi':
         return <Server className={glyphCls} />;
       case 'responsive':
         return <Globe className={glyphCls} />;
@@ -155,8 +163,10 @@ export const SkillIcon: React.FC<SkillIconProps> = ({ iconKey, size = 'md' }) =>
       case 'dl':
         return <Brain className={glyphCls} />;
       case 'genai':
+      case 'ollama':
         return <Bot className={glyphCls} />;
       case 'langchain':
+      case 'rag':
         return <Network className={glyphCls} />;
       case 'langgraph':
         return <Workflow className={glyphCls} />;

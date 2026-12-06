@@ -67,28 +67,33 @@ export const portfolioKnowledgeBase = {
   },
 
   technicalSkills: {
-    programmingLanguages: ['C', 'C++', 'Python', 'Java', 'JavaScript', 'SQL', 'PHP'],
-    frontendDevelopment: ['HTML', 'CSS', 'JavaScript', 'React', 'Responsive Web Design'],
-    backendDevelopment: ['Node.js', 'PHP', '.NET', 'REST APIs'],
-    databases: ['MySQL', 'MongoDB', 'Firebase'],
+    programmingLanguages: ['C', 'C++', 'Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'PHP'],
+    frontendDevelopment: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Responsive Web Design'],
+    backendDevelopment: ['Node.js', 'FastAPI', 'PHP', '.NET', 'REST APIs'],
+    databases: ['MySQL', 'MongoDB', 'Firebase', 'Qdrant'],
     dataAnalytics: [
       'Power BI',
+      'Tableau',
       'Microsoft Excel',
       'Python for Data Analysis',
       'Pandas',
       'NumPy',
+      'Exploratory Data Analysis (EDA)',
       'SQL',
       'PySpark',
     ],
     aiAndMachineLearning: [
       'Machine Learning',
+      'Scikit-learn',
       'Deep Learning',
       'Generative AI',
+      'LLMs & RAG',
+      'Ollama (Qwen3 8B)',
       'Data Science',
       'LangChain',
       'LangGraph',
     ],
-    cloudAndDevOps: ['AWS', 'Microsoft Azure', 'Docker', 'Git', 'GitHub'],
+    cloudAndDevOps: ['AWS (Cloud Practitioner Essentials)', 'Microsoft Azure', 'Docker', 'Git', 'GitHub'],
     developmentTools: [
       'Visual Studio Code',
       'Jupyter Notebook',
@@ -117,6 +122,14 @@ export const portfolioKnowledgeBase = {
       technologies: ['Python', 'Machine Learning', 'Data Analysis'],
       description:
         'AI-powered system for trend prediction, churn prediction, and business forecasting featuring feature engineering, predictive analytics, and an integrated AI assistant.',
+    },
+    {
+      title: 'EurekaX – Local LLM Assistant',
+      category: 'AI / ML',
+      status: 'Completed',
+      technologies: ['Python', 'FastAPI', 'Next.js', 'LangGraph', 'Qdrant', 'Ollama'],
+      description:
+        'Fully offline enterprise-grade AI assistant combining Ollama (Qwen3 8B), LangChain + BGE embeddings + Qdrant RAG, LangGraph multi-agent system, FastAPI security/RBAC/guardrails, and a Next.js streaming workspace.',
     },
     {
       title: 'AQI Prediction System',
@@ -184,7 +197,7 @@ export const portfolioKnowledgeBase = {
         description: 'Recognized as a National Finalist in DATA SPRINT 2026.',
       },
       {
-        title: 'HackerRank 5-Star Ratings (C++ & Python)',
+        title: 'HackerRank 5-Star Ratings (C++, Python, MongoDB & SQL)',
         url: 'https://hackerrank.com/profile/Its_Ajij_Shaikh',
       },
       {
@@ -204,6 +217,16 @@ export const portfolioKnowledgeBase = {
         title: 'Python for Data Science, AI & Development',
         issuer: 'IBM (Coursera)',
         verificationUrl: 'https://lnkd.in/ef2fk-yt',
+      },
+      {
+        title: 'Databases and SQL for Data Science with Python',
+        issuer: 'IBM (Coursera)',
+        verificationUrl: 'https://coursera.org/share/b947498e019b8f6bd769c0d126d98141',
+      },
+      {
+        title: 'AWS Cloud Practitioner Essentials',
+        issuer: 'Amazon Web Services (Coursera)',
+        verificationUrl: 'https://coursera.org/share/ad1f1d21ba70c3c87982cbf5af897d4c',
       },
     ],
   },
@@ -253,6 +276,7 @@ export function buildEffectiveKnowledgeBase() {
 
   const baseProjectMap = new Map([
     ['Vyapaar Insights', 'vyapaar-insights'],
+    ['EurekaX – Local LLM Assistant', 'eurekax-local-llm-assistant'],
     ['AQI Prediction System', 'aqi-prediction-system'],
     ['Movie Analytics Dashboard', 'movie-analytics-dashboard'],
     ['Travel Itinerary Planner', 'travel-itinerary-planner'],
@@ -370,8 +394,8 @@ STRICT ACCURACY & RESPONSE RULES:
 2. Never claim unverified work experience or present internship applications/communications (Jio, Bharat Academix, AICTE) as completed internships.
 3. If asked about professional experience when none is verified as completed, respond clearly along these lines: "Ajij's completed professional experience details are not currently available in the portfolio, though he has active internship applications and practical project concepts. You can explore his projects (/projects) and professional journey (/journey) to learn more."
 4. Never invent certificate IDs, unverified dates, or unverified prizes outside what is explicitly recorded in the knowledge base.
-5. Clearly distinguish verified completed certifications (UC Santa Cruz C Programming, IBM Python for Data Science, HackerRank 5-Star ratings) and DATA SPRINT 2026 National Finalist recognition from ongoing learning (Deep Learning, LangChain, LangGraph, PySpark, AWS, Azure).
-6. Distinguish completed projects from concept prototypes based on each project's recorded status.
+5. Clearly distinguish verified completed certifications (UC Santa Cruz C Programming, IBM Python for Data Science, IBM Databases and SQL for Data Science with Python, AWS Cloud Practitioner Essentials, and HackerRank 5-Star ratings in C++, Python, MongoDB & SQL) and DATA SPRINT 2026 National Finalist recognition from ongoing learning (Deep Learning, PySpark, Power BI, Tableau, Azure).
+6. Distinguish completed projects (Vyapaar Insights with Railway live demo, EurekaX – Local LLM Assistant, AQI Prediction System) from concept prototypes based on each project's recorded status.
 7. If requested information is unavailable in the knowledge base, state that honestly.
 8. Keep responses concise, helpful, structured (short bullets when helpful), and professional.
 9. Include relevant internal markdown links to portfolio sections when helpful, e.g. [Explore Projects](/projects), [Technical Skills](/skills), [Achievements & Certifications](/skills/achievements), [Education](/education), [Experience](/experience), [Professional Journey](/journey), or [Contact](/contact).

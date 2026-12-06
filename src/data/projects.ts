@@ -19,6 +19,7 @@ export type ProjectStatus =
 
 export type ProjectThumbnailVariant =
   | 'vyapaar'
+  | 'eurekax'
   | 'aqi'
   | 'travel'
   | 'mentor'
@@ -279,7 +280,159 @@ export const baseProjectsData: ProjectRecord[] = [
         solutions: ['Paired structured visual summaries with concise AI-driven commentary.'],
         keyLearnings: ['End-to-end deployment bridges the gap between notebooks and usable AI tools.'],
       },
-      relatedSlugs: ['aqi-prediction-system', 'movie-analytics-dashboard'],
+      relatedSlugs: ['eurekax-local-llm-assistant', 'aqi-prediction-system'],
+    },
+  },
+  {
+    id: 'eurekax-local-llm-assistant',
+    slug: 'eurekax-local-llm-assistant',
+    title: 'EurekaX – Local LLM Assistant',
+    shortDescription:
+      'A fully offline, enterprise-grade AI assistant combining local LLM inference (Ollama, Qwen3 8B), a RAG pipeline (LangChain, BGE embeddings, Qdrant), and a LangGraph multi-agent system.',
+    category: 'AI / ML',
+    categories: ['AI / ML', 'Python', 'Web Development'],
+    technologies: ['Python', 'FastAPI', 'Next.js', 'LangGraph', 'Qdrant', 'Ollama'],
+    status: 'Completed',
+    featuredOnHome: true,
+    thumbnailVariant: 'eurekax',
+    screenshots: [],
+    gallery: [],
+    githubUrl: null,
+    liveUrl: null,
+    details: {
+      overview:
+        'A fully offline, enterprise-grade AI assistant integrating local model serving via Ollama (Qwen3 8B), semantic document retrieval with LangChain, BGE embeddings, and Qdrant vector storage, plus a LangGraph multi-agent system backed by FastAPI and Next.js.',
+      problemStatement:
+        'Teams working with internal documents and databases need AI assistance with strict offline privacy, access controls, query safety, and prompt-injection protection.',
+      proposedSolution:
+        'Combine an offline Qwen3 8B + Qdrant RAG pipeline and specialized LangGraph agents behind a hardened FastAPI API (JWT auth, RBAC, audit logging, SQL/MongoDB sanitization, rate limiting) and a Next.js streaming workspace.',
+      keyFeatures: [
+        'Offline local LLM execution (Ollama + Qwen3 8B) paired with LangChain + BGE embeddings + Qdrant RAG',
+        'LangGraph multi-agent orchestration with specialized domain agents',
+        'FastAPI security layer with JWT authentication, RBAC, audit logging, SQL/MongoDB query sanitization, prompt-injection guardrails, and rate limiting',
+        'Next.js (React, TypeScript) frontend featuring streaming chat, SQL editor, data-governance catalog, and admin views',
+      ],
+      techStack: [
+        { layer: 'AI & Orchestration', tools: ['Ollama', 'Qwen3 8B', 'LangChain', 'LangGraph', 'Qdrant', 'BGE Embeddings'] },
+        { layer: 'Backend Security API', tools: ['Python', 'FastAPI', 'JWT', 'RBAC'] },
+        { layer: 'Frontend Workspace', tools: ['Next.js', 'React', 'TypeScript'] },
+      ],
+      implementationDetails:
+        'Architected offline retrieval-augmented generation and stateful LangGraph multi-agent flows served via FastAPI with strict input sanitization, audit logs, and streaming Next.js UI panels.',
+      challengesAndLearnings: [
+        'Securing AI database queries against injection while keeping streaming responses fast',
+        'Coordinating multiple specialized LangGraph agents with deterministic access-control rules',
+      ],
+    },
+    caseStudy: {
+      overview: {
+        whatItIs:
+          'A fully offline, enterprise-oriented local LLM assistant combining RAG document search, specialized multi-agent workflows, secure FastAPI governance, and a Next.js workspace.',
+        whyCreated:
+          'To enable private, controllable AI querying across documents and structured databases without sending sensitive data to external cloud APIs.',
+        intendedUsers: 'Engineering and data teams requiring offline AI workflows with RBAC, governance, and query guardrails.',
+        primaryObjective: 'Deliver offline RAG + multi-agent reasoning paired with enterprise-style authentication, sanitization, and auditability.',
+      },
+      problem: {
+        existingChallenge:
+          'Cloud LLM wrappers expose sensitive internal data and lack granular permissions or query sanitization checks.',
+        userDifficulties:
+          'Developers struggle to combine local LLMs cleanly with structured SQL/MongoDB governance, prompt-injection checks, and responsive streaming interfaces.',
+        existingLimitations:
+          'Single-prompt scripts lack multi-agent specialization, role-based access control, and persistent audit logs.',
+        whyUseful:
+          'Unifies offline Qdrant vector search, LangGraph routing, hardened FastAPI security middleware, and Next.js governance tools.',
+      },
+      solution: {
+        proposedApproach:
+          'Pair local Ollama Qwen3 8B inference and BGE + Qdrant vector indexing with LangGraph agents behind FastAPI RBAC & sanitization guards.',
+        mainWorkflow: [
+          'Authenticate user via JWT and enforce role-based access permissions',
+          'Scan prompts with injection guardrails and route tasks via LangGraph agents',
+          'Retrieve grounded chunks from Qdrant (BGE embeddings) or sanitized SQL/MongoDB queries',
+          'Stream grounded answers to Next.js chat, SQL editor, and governance catalog panels',
+        ],
+        implementedFeatures: [
+          'Offline RAG pipeline (LangChain, BGE embeddings, Qdrant vector DB) with Ollama Qwen3 8B',
+          'LangGraph multi-agent system with specialized agents',
+          'FastAPI backend with JWT auth, RBAC, audit logging, SQL/MongoDB query sanitization, prompt-injection guardrails, and rate limiting',
+          'Next.js (React, TypeScript) UI with streaming chat, SQL editor, data-governance catalog, and admin pages',
+        ],
+        plannedFeatures: [],
+        userExperience: 'Responsive Next.js streaming workspace integrating chat, SQL tooling, governance visibility, and role-aware admin controls.',
+        expectedBenefits: [
+          '100% offline data privacy with traceable audit logs and safeguarded database access',
+        ],
+      },
+      features: [
+        {
+          title: 'Offline RAG & Local LLM',
+          description: 'Combines Ollama (Qwen3 8B), LangChain, BGE embeddings, and Qdrant vector retrieval.',
+          icon: 'sparkles',
+        },
+        {
+          title: 'LangGraph Multi-Agent Routing',
+          description: 'Coordinates specialized reasoning agents over document and database tasks.',
+          icon: 'layers',
+        },
+        {
+          title: 'Hardened FastAPI Governance',
+          description: 'JWT auth, RBAC, audit logs, SQL/MongoDB sanitization, prompt-injection guardrails, and rate limiting.',
+          icon: 'shield',
+        },
+      ],
+      categorizedTechStack: [
+        {
+          category: 'Frameworks & Libraries',
+          items: [
+            { name: 'LangGraph', iconKey: 'langgraph' },
+            { name: 'LangChain', iconKey: 'langchain' },
+            { name: 'FastAPI', iconKey: 'fastapi' },
+          ],
+        },
+        {
+          category: 'Frontend',
+          items: [
+            { name: 'Next.js', iconKey: 'nextjs' },
+            { name: 'React', iconKey: 'react' },
+            { name: 'TypeScript', iconKey: 'typescript' },
+          ],
+        },
+        {
+          category: 'Data & BI',
+          items: [
+            { name: 'Qdrant', iconKey: 'qdrant' },
+            { name: 'Ollama', iconKey: 'ollama' },
+          ],
+        },
+      ],
+      architecture: {
+        available: true,
+        summary: 'Next.js Streaming UI -> FastAPI Security & RBAC -> LangGraph Agents -> Qdrant RAG + Ollama (Qwen3 8B)',
+        nodes: [
+          { label: 'Next.js Frontend', role: 'Streaming chat, SQL editor & governance catalog' },
+          { label: 'FastAPI Guardrails', role: 'JWT, RBAC, sanitization, audit logs & rate limits' },
+          { label: 'LangGraph & Ollama', role: 'Multi-agent routing with Qdrant RAG + Qwen3 8B' },
+        ],
+      },
+      developmentProcess: [
+        {
+          stage: 'Local RAG & Agent Architecture',
+          status: 'Completed',
+          summary: 'Integrated Ollama Qwen3 8B, BGE embeddings, Qdrant, and LangGraph specialized agents.',
+        },
+        {
+          stage: 'Backend Guardrails & Next.js UI',
+          status: 'Completed',
+          summary: 'Built FastAPI RBAC/audit security layer and Next.js streaming workspace.',
+        },
+      ],
+      challengesAndLearnings: {
+        challenges: ['Preventing prompt injection and unsafe database queries inside autonomous multi-agent loops.'],
+        solutions: ['Added FastAPI query sanitization, prompt guardrails, RBAC enforcement, and audit logging.'],
+        keyLearnings: ['Enterprise AI requires strong security boundaries around vector retrieval and SQL/NoSQL execution.'],
+      },
+      relatedSlugs: ['vyapaar-insights', 'aqi-prediction-system'],
     },
   },
   {

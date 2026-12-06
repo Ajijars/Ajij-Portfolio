@@ -116,7 +116,7 @@ export const ActionModals: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-2 text-xs text-[var(--color-text-secondary)]">
                     <MapPin className="h-4 w-4 shrink-0 text-[var(--color-primary)]" />
-                    <span>{profile.location} • HackerRank 5-Star (C++ &amp; Python)</span>
+                    <span>{profile.location} • HackerRank 5-Star (C++, Python, MongoDB &amp; SQL)</span>
                   </div>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {profile.professionalInterests.map((interest) => (

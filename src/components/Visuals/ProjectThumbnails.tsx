@@ -29,6 +29,27 @@ export const ProjectThumbnail: React.FC<ProjectThumbnailProps> = ({
         </svg>
       );
 
+    case 'eurekax':
+      return (
+        <svg viewBox="0 0 280 180" fill="none" className={`h-full w-full ${className}`} aria-hidden="true">
+          <rect width="280" height="180" rx="16" fill="var(--color-section-bg)" />
+          <rect x="26" y="22" width="228" height="136" rx="14" fill="#064E3B" />
+          {/* Multi-agent & RAG vector graph */}
+          <path d="M84 90 L140 52 M84 90 L140 128 M140 52 L196 90 M140 128 L196 90" stroke="#34D399" strokeWidth="2.2" strokeDasharray="4 3" />
+          <rect x="56" y="70" width="56" height="40" rx="10" fill="#0D2E22" stroke="#34D399" strokeWidth="1.6" />
+          <rect x="66" y="82" width="36" height="5" rx="2.5" fill="#6EE7B7" />
+          <rect x="70" y="92" width="28" height="4" rx="2" fill="#A7F3D0" fillOpacity="0.7" />
+          <circle cx="140" cy="52" r="14" fill="#10B981" fillOpacity="0.25" stroke="#6EE7B7" strokeWidth="1.8" />
+          <circle cx="140" cy="52" r="5" fill="#34D399" />
+          <circle cx="140" cy="128" r="14" fill="#10B981" fillOpacity="0.25" stroke="#6EE7B7" strokeWidth="1.8" />
+          <circle cx="140" cy="128" r="5" fill="#34D399" />
+          <rect x="172" y="68" width="60" height="44" rx="10" fill="#0D2E22" stroke="#10B981" strokeWidth="1.8" />
+          <rect x="182" y="80" width="40" height="5" rx="2.5" fill="#FFFFFF" fillOpacity="0.9" />
+          <rect x="182" y="90" width="28" height="5" rx="2.5" fill="#34D399" />
+          <rect x="182" y="100" width="34" height="4" rx="2" fill="#6EE7B7" fillOpacity="0.6" />
+        </svg>
+      );
+
     case 'aqi':
       return (
         <svg viewBox="0 0 280 180" fill="none" className={`h-full w-full ${className}`} aria-hidden="true">
