@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { portfolioOverrides } from '../data/overrides';
 
 type Theme = 'light' | 'dark';
 
@@ -16,7 +17,9 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [theme, setThemeState] = useState<Theme>(() => {
     if (typeof window === 'undefined') return 'light';
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    return saved === 'dark' || saved === 'light' ? saved : 'light';
+    if (saved === 'dark' || saved === 'light') return saved;
+    const defaultFromCms = portfolioOverrides.siteSettings?.defaultTheme;
+    return defaultFromCms === 'dark' ? 'dark' : 'light';
   });
 
   useEffect(() => {

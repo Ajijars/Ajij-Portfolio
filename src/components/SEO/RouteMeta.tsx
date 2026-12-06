@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { findProjectBySlug } from '../../data/projects';
+import { portfolioOverrides } from '../../data/overrides';
+import { profile } from '../../data/profile';
 
 interface MetaEntry {
   title: string;
@@ -89,23 +91,41 @@ function upsertCanonical(href: string) {
   link.setAttribute('href', href);
 }
 
+function upsertJsonLd(id: string, data: Record<string, unknown>) {
+  let script = document.head.querySelector<HTMLScriptElement>(`script#${id}`);
+  if (!script) {
+    script = document.createElement('script');
+    script.id = id;
+    script.type = 'application/ld+json';
+    document.head.appendChild(script);
+  }
+  script.textContent = JSON.stringify(data);
+}
+
 export const RouteMeta: React.FC = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    const siteSettings = portfolioOverrides.siteSettings;
     let meta: MetaEntry | undefined = staticRouteMeta[pathname];
+    if (pathname === '/' && meta) {
+      meta = {
+        title: siteSettings?.homeTitle?.trim() || meta.title,
+        description: siteSettings?.siteDescription?.trim() || meta.description,
+      };
+    }
 
     if (!meta && pathname.startsWith('/projects/')) {
       const slug = pathname.replace('/projects/', '').split('/')[0];
       const project = findProjectBySlug(slug);
       if (project) {
         meta = {
-          title: `${project.title} — Case Study | Ajij Shaikh`,
+          title: `${project.title} — Case Study | ${profile.name}`,
           description: project.shortDescription,
         };
       } else {
         meta = {
-          title: 'Project Not Found | Ajij Shaikh',
+          title: `Project Not Found | ${profile.name}`,
           description: 'The requested project case study could not be found in the portfolio.',
         };
       }
@@ -113,8 +133,8 @@ export const RouteMeta: React.FC = () => {
 
     if (!meta) {
       meta = {
-        title: '404 — Page Not Found | Ajij Shaikh',
-        description: 'The requested page does not exist on Ajij Shaikh’s portfolio.',
+        title: `404 — Page Not Found | ${profile.name}`,
+        description: `The requested page does not exist on ${profile.name}'s portfolio.`,
       };
     }
 
@@ -131,9 +151,37 @@ export const RouteMeta: React.FC = () => {
     upsertMetaTag('property', 'og:title', meta.title);
     upsertMetaTag('property', 'og:description', meta.description);
     upsertMetaTag('property', 'og:url', window.location.href);
+    if (profile.avatarUrl) {
+      const absImage = profile.avatarUrl.startsWith('/')
+        ? `${window.location.origin}${profile.avatarUrl}`
+        : profile.avatarUrl;
+      upsertMetaTag('property', 'og:image', absImage);
+      upsertMetaTag('name', 'twitter:image', absImage);
+      upsertMetaTag('name', 'twitter:card', 'summary_large_image');
+    } else {
+      upsertMetaTag('name', 'twitter:card', 'summary');
+    }
     upsertMetaTag('name', 'twitter:title', meta.title);
     upsertMetaTag('name', 'twitter:description', meta.description);
     upsertCanonical(`${window.location.origin}${pathname}`);
+
+    upsertJsonLd('portfolio-person-schema', {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: profile.name,
+      url: window.location.origin,
+      description: meta.description,
+      affiliation: {
+        '@type': 'CollegeOrUniversity',
+        name: profile.college,
+      },
+      sameAs: [
+        profile.social.github,
+        profile.social.linkedin,
+        profile.social.hackerrank,
+        profile.social.unstop,
+      ].filter(Boolean),
+    });
   }, [pathname]);
 
   return null;

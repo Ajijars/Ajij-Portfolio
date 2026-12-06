@@ -1,19 +1,6 @@
 import React, { useState } from 'react';
 import { AlertCircle, Eye, EyeOff, Loader2, Lock, Settings2, ShieldCheck } from 'lucide-react';
-
-export interface AdminStatusInfo {
-  authConfigured: boolean;
-  githubConfigured: boolean;
-  configured: boolean;
-  authenticated: boolean;
-  username: string | null;
-  githubTarget: {
-    owner: string;
-    repo: string;
-    branch: string;
-  };
-  requiredEnvVars: string[];
-}
+import type { AdminStatusInfo } from './types';
 
 interface AdminLoginCardProps {
   status: AdminStatusInfo;
@@ -40,7 +27,10 @@ export const AdminLoginCard: React.FC<AdminLoginCardProps> = ({ status, onLoginS
     try {
       const res = await fetch('/api/admin/login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Action': '1',
+        },
         credentials: 'include',
         body: JSON.stringify({ username: username.trim(), password }),
       });
@@ -78,8 +68,8 @@ export const AdminLoginCard: React.FC<AdminLoginCardProps> = ({ status, onLoginS
             <div>
               <strong>Setup Required in Vercel / .env:</strong> Add{' '}
               <code className="font-mono font-semibold">ADMIN_USERNAME</code>,{' '}
-              <code className="font-mono font-semibold">ADMIN_PASSWORD</code> (or{' '}
-              <code className="font-mono font-semibold">ADMIN_PASSWORD_HASH</code>), and{' '}
+              <code className="font-mono font-semibold">ADMIN_PASSWORD_HASH</code> (or{' '}
+              <code className="font-mono font-semibold">ADMIN_PASSWORD</code>), and{' '}
               <code className="font-mono font-semibold">GITHUB_TOKEN</code> to enable sign-in and saving.
             </div>
           </div>

@@ -332,6 +332,15 @@ export function buildEffectiveKnowledgeBase() {
     description: a.description,
   }));
 
+  const expOv = ov.experience || {};
+  const hiddenExpIds = new Set(expOv.hiddenIds || []);
+  const verifiedProfExp = Array.isArray(expOv.professionalExperiences)
+    ? expOv.professionalExperiences.filter((e) => e && e.role && !hiddenExpIds.has(e.id))
+    : base.experience.verifiedEmploymentOrCompletedInternships;
+  const internshipApps = Array.isArray(expOv.internshipApplicationsInProgress)
+    ? expOv.internshipApplicationsInProgress
+    : base.experience.internshipApplicationsInProgress;
+
   return {
     ...base,
     personalProfile: {
@@ -372,6 +381,11 @@ export function buildEffectiveKnowledgeBase() {
       additionalSkills: customSkillNames.length > 0 ? customSkillNames : undefined,
     },
     projects: [...customProjects, ...patchedProjects],
+    experience: {
+      ...base.experience,
+      verifiedEmploymentOrCompletedInternships: verifiedProfExp,
+      internshipApplicationsInProgress: internshipApps,
+    },
     achievementsAndCertifications: {
       ...base.achievementsAndCertifications,
       additionalRecords: customAch.length > 0 ? customAch : undefined,

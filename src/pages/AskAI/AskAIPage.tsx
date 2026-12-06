@@ -18,6 +18,7 @@ import {
   Send,
   Settings2,
   Sparkles,
+  Square,
   Trash2,
   User,
   X,
@@ -128,6 +129,13 @@ export const AskAIPage: React.FC = () => {
 
   const chatEndRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    return () => {
+      abortControllerRef.current?.abort();
+    };
+  }, []);
 
   const activeSession = useMemo(
     () => sessions.find((s) => s.id === activeSessionId) ?? sessions[0],
@@ -266,9 +274,16 @@ export const AskAIPage: React.FC = () => {
     URL.revokeObjectURL(url);
   };
 
+  const stopGeneration = () => {
+    abortControllerRef.current?.abort();
+  };
+
   const sendMessage = async (rawPrompt: string) => {
     const prompt = rawPrompt.trim();
     if (!prompt || isLoading || prompt.length > askAIConfig.maxMessageLength) return;
+
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
 
     const userMsg: ChatMessage = {
       id: `u-${Date.now()}`,
@@ -299,11 +314,13 @@ export const AskAIPage: React.FC = () => {
 
     setInputValue('');
     setIsLoading(true);
+    let accumulatedText = '';
 
     try {
       const res = await fetch('/api/ai/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           message: prompt,
           history: historySnapshot,
@@ -366,6 +383,7 @@ export const AskAIPage: React.FC = () => {
               const parsed = JSON.parse(jsonStr);
               if (parsed.delta) {
                 accumulated += parsed.delta;
+                accumulatedText = accumulated;
                 updateActiveSession((prev) => ({
                   ...prev,
                   messages: prev.messages.map((m) =>
@@ -400,23 +418,30 @@ export const AskAIPage: React.FC = () => {
           ),
         }));
       }
-    } catch {
+    } catch (err) {
+      const isAborted = err instanceof DOMException && err.name === 'AbortError';
       updateActiveSession((prev) => ({
         ...prev,
         messages: prev.messages.map((m) =>
           m.id === assistantMsgId
-            ? {
-                ...m,
-                content:
-                  'Unable to reach the AI backend (`/api/ai/chat`). Start the backend server with `npm run server` and configure `.env` to enable live AI responses.',
-                isError: true,
-                failedPrompt: prompt,
-                contextualLinks: inferContextualLinks(prompt),
-              }
+            ? isAborted
+              ? {
+                  ...m,
+                  content: accumulatedText || '_Generation stopped by user._',
+                }
+              : {
+                  ...m,
+                  content:
+                    'Unable to reach the AI backend (`/api/ai/chat`). Start the backend server with `npm run server` and configure `.env` to enable live AI responses.',
+                  isError: true,
+                  failedPrompt: prompt,
+                  contextualLinks: inferContextualLinks(prompt),
+                }
             : m,
         ),
       }));
     } finally {
+      abortControllerRef.current = null;
       setIsLoading(false);
     }
   };
@@ -910,15 +935,28 @@ export const AskAIPage: React.FC = () => {
                       aria-label="Message input"
                       className="max-h-28 w-full resize-none bg-transparent px-2 py-1.5 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:outline-none disabled:opacity-60"
                     />
-                    <button
-                      type="button"
-                      disabled={isLoading || !inputValue.trim()}
-                      onClick={() => sendMessage(inputValue)}
-                      aria-label="Send message"
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-button)] text-white transition-colors hover:bg-[var(--color-button-hover)] disabled:cursor-not-allowed disabled:opacity-45"
-                    >
-                      <Send className="h-4 w-4" />
-                    </button>
+                    {isLoading ? (
+                      <button
+                        type="button"
+                        onClick={stopGeneration}
+                        aria-label="Stop generating response"
+                        title="Stop generating"
+                        className="flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-amber-600 px-3 text-xs font-semibold text-white transition-colors hover:bg-amber-700"
+                      >
+                        <Square className="h-3.5 w-3.5 fill-current" />
+                        <span>Stop</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={!inputValue.trim()}
+                        onClick={() => sendMessage(inputValue)}
+                        aria-label="Send message"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-button)] text-white transition-colors hover:bg-[var(--color-button-hover)] disabled:cursor-not-allowed disabled:opacity-45"
+                      >
+                        <Send className="h-4 w-4" />
+                      </button>
+                    )}
                   </div>
                   <div className="mt-1.5 flex items-center justify-between px-1 text-[10px] text-[var(--color-text-muted)]">
                     <span>Enter to send • Shift+Enter for new line</span>

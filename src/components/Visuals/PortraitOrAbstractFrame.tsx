@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { BarChart3, Code2, Cpu, Layers, Sparkles, Terminal } from 'lucide-react';
 import { profile } from '../../data/profile';
@@ -12,6 +12,11 @@ export const PortraitOrAbstractFrame: React.FC<PortraitOrAbstractFrameProps> = (
 }) => {
   const prefersReduced = useReducedMotion();
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
+  const [avatarFailed, setAvatarFailed] = useState(false);
+
+  useEffect(() => {
+    setAvatarFailed(false);
+  }, [profile.avatarUrl]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (prefersReduced) return;
@@ -162,16 +167,25 @@ export const PortraitOrAbstractFrame: React.FC<PortraitOrAbstractFrameProps> = (
         }}
         className="absolute inset-0 z-10 flex items-center justify-center p-4 sm:p-6"
       >
-        {profile.avatarUrl ? (
+        {profile.avatarUrl && !avatarFailed ? (
           <div
-            className={`relative overflow-hidden rounded-[2rem] border-4 border-white/85 shadow-[var(--shadow-lg)] ${
+            className={`relative overflow-hidden rounded-[2rem] border-4 border-white/85 bg-[var(--color-mint)] shadow-[var(--shadow-lg)] ${
               isAbout ? 'h-60 w-60 sm:h-72 sm:w-72' : 'h-64 w-64 sm:h-80 sm:w-80 lg:h-[22rem] lg:w-[22rem]'
             }`}
           >
             <img
               src={profile.avatarUrl}
               alt={`${profile.name} portrait`}
-              className="h-full w-full object-cover object-top"
+              onError={() => setAvatarFailed(true)}
+              style={{
+                objectPosition: `${profile.avatarPosition?.x ?? 50}% ${profile.avatarPosition?.y ?? 20}%`,
+                transform:
+                  profile.avatarPosition?.zoom && profile.avatarPosition.zoom !== 1
+                    ? `scale(${profile.avatarPosition.zoom})`
+                    : undefined,
+                transformOrigin: `${profile.avatarPosition?.x ?? 50}% ${profile.avatarPosition?.y ?? 20}%`,
+              }}
+              className="h-full w-full object-cover"
             />
           </div>
         ) : (

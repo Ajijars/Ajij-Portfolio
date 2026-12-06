@@ -1,8 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Download, ExternalLink, FileText, GraduationCap, Info, MapPin, Sparkles, X } from 'lucide-react';
 import { useUI } from '../../context/UIContext';
 import { profile } from '../../data/profile';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 export const ActionModals: React.FC = () => {
   const {
@@ -12,16 +13,11 @@ export const ActionModals: React.FC = () => {
     clearUnconfiguredNotice,
   } = useUI();
 
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        closeResumeModal();
-        clearUnconfiguredNotice();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [closeResumeModal, clearUnconfiguredNotice]);
+  const resumeDialogRef = useRef<HTMLDivElement | null>(null);
+  const noticeDialogRef = useRef<HTMLDivElement | null>(null);
+
+  useDialogA11y(isResumeModalOpen, resumeDialogRef, closeResumeModal);
+  useDialogA11y(Boolean(unconfiguredNotice), noticeDialogRef, clearUnconfiguredNotice);
 
   return (
     <>
@@ -36,6 +32,8 @@ export const ActionModals: React.FC = () => {
             onClick={closeResumeModal}
           >
             <motion.div
+              ref={resumeDialogRef}
+              tabIndex={-1}
               role="dialog"
               aria-modal="true"
               aria-labelledby="resume-modal-title"
@@ -177,6 +175,8 @@ export const ActionModals: React.FC = () => {
             onClick={clearUnconfiguredNotice}
           >
             <motion.div
+              ref={noticeDialogRef}
+              tabIndex={-1}
               role="dialog"
               aria-modal="true"
               aria-labelledby="unconfigured-modal-title"

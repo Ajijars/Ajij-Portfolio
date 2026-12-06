@@ -67,8 +67,9 @@ export const ProjectsPage: React.FC = () => {
   const closeProjectDetails = () => {
     setActiveProject(null);
     if (searchParams.has('project')) {
-      searchParams.delete('project');
-      setSearchParams(searchParams);
+      const next = new URLSearchParams(searchParams);
+      next.delete('project');
+      setSearchParams(next);
     }
   };
 

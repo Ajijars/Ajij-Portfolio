@@ -9,6 +9,12 @@ export interface SocialConfig {
   unstop: string | null;
 }
 
+export interface AvatarPosition {
+  x: number;
+  y: number;
+  zoom: number;
+}
+
 export interface ProfileConfig {
   name: string;
   firstName: string;
@@ -34,6 +40,7 @@ export interface ProfileConfig {
    * When `null`, the portfolio displays an abstract developer-themed composition.
    */
   avatarUrl: string | null;
+  avatarPosition: AvatarPosition;
   /**
    * Drop your resume PDF in `public/assets/Ajij-Shaikh-Resume.pdf` and set
    * `resumeUrl: '/assets/Ajij-Shaikh-Resume.pdf'` when ready.
@@ -89,6 +96,7 @@ export const baseProfile: ProfileConfig = {
     'Data Science',
   ],
   avatarUrl: null,
+  avatarPosition: { x: 50, y: 20, zoom: 1 },
   resumeUrl: '/assets/Ajij-Shaikh-Resume.pdf',
   resumeFileName: 'Ajij-Shaikh-Resume.pdf',
   social: {

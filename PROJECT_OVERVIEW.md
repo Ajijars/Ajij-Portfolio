@@ -1,241 +1,184 @@
-# Ajij Shaikh Developer Portfolio — Detailed Project Overview
+# Ajij Shaikh Developer Portfolio — Complete Project Overview, Architecture & Admin Guide
 
 ## 1. Executive Summary
 
-A full-stack, responsive developer portfolio and GitHub-backed micro-CMS engineered for **Ajij Shaikh** (B.Tech Computer Engineering student at Sanjivani College of Engineering, Kopargaon, Expected Graduation: 2028).
+A production-hardened, full-stack developer portfolio and GitHub-backed micro-CMS engineered for **Ajij Shaikh** (B.Tech Computer Engineering student at Sanjivani College of Engineering, Kopargaon, Expected Graduation: 2028) designed to run at **\$0/month on Vercel Hobby**.
 
 - **Live Production URL:** https://ajij-shaikh-portfolio.vercel.app
 - **GitHub Repository (`main`):** https://github.com/Ajijars/Ajij-Portfolio
-- **Architecture Style:** React 19 + TypeScript + Vite 6 Single-Page Application paired with an Express 4 Node.js backend, deployable either as a single standalone Node server or natively on **Vercel CDN + Serverless Functions (`api/index.js`)**.
-- **Visual Language:** Minimalist layout paired with an Emerald Glassmorphism system (`tokens.css` & `global.css`), organic animated SVG gradient blobs (`GradientBlob.tsx`), multi-variant flowing SVG wave separators (`WaveDivider`), GPU-accelerated Framer Motion transitions, and full Light/Dark theme persistence.
+- **Tech Stack:** React 19 + TypeScript 5.7 + Vite 6 + Tailwind CSS v4 + React Router v7 + Framer Motion + GSAP + Node.js + Express 4 + Vercel Serverless (`api/index.js`) + GitHub Contents API + Gemini/OpenAI/Groq AI SSE + Resend/Webhook Contact Delivery.
+- **Visual Language:** Minimalist layout paired with an Emerald Glassmorphism design system (`tokens.css` & `global.css`), animated ambient SVG blobs, multi-variant flowing SVG wave dividers, reduced-motion awareness, and persistent Light/Dark theming.
 
 ---
 
-## 2. System Architecture & Request Flow
+## 2. System Architecture & Vercel Hobby Request Flow
 
 ```mermaid
-flowchart LR
-  User["Visitor or Admin Browser"] -->|"Static Pages & Assets"| CDN["Vercel Edge CDN (dist/)"]
-  User -->|"/api/* & /sitemap.xml"| Rewrites["vercel.json Rewrites"]
-  Rewrites --> Entry["api/index.js (VERCEL=1 Serverless Entry)"]
-  Entry --> Express["server/index.js (Express 4 + trust proxy)"]
+flowchart TB
+  Visitor["Public Visitor / Recruiter Browser"]
+  Admin["Portfolio Owner Browser (/admin)"]
 
-  Express -->|"/api/ai/*"| AI["Gemini / OpenAI / Groq SSE Stream + Knowledge Base"]
-  Express -->|"/api/contact/*"| Contact["Resend Email API or Webhook + Dedupe & Rate Limit"]
-  Express -->|"/api/admin/*"| Admin["server/adminRoutes.js (scrypt + HMAC Cookie + GitHub Contents API)"]
-  Admin -->|"Commits src/data/overrides.json or PDF"| GitHub["GitHub: Ajijars/Ajij-Portfolio (main)"]
-  GitHub -->|"Auto-Triggers Build"| CDN
+  subgraph VercelCDN["Vercel Edge Network & Static CDN (vercel.json)"]
+    Headers["CDN Security Headers\n(SAMEORIGIN, nosniff, Referrer-Policy,\nPermissions-Policy, /admin noindex)"]
+    Assets["Vite Code-Split Static Assets\n(index.html, JS chunks, ajij-portrait.jpg,\nAjij-Shaikh-Resume.pdf, /certificates/*)"]
+  end
+
+  subgraph ServerlessAPI["Vercel Serverless Function (api/index.js -> Express 4)"]
+    APISec["API Security Headers (DENY) +\nTailored JSON Parsers (32kb / 512kb / 4mb)"]
+    subgraph AdminRouter["/api/admin/* (server/adminRoutes.js)"]
+      Auth["scrypt + timingSafeEqual\nHMAC-SHA256 Cookie (HttpOnly, SameSite=Lax)\nIP Lockout (5 fails/15m)"]
+      CSRF["verifyAdminCsrf\n(Sec-Fetch-Site, Origin/Referer, X-Admin-Action: 1)"]
+      Sanitize["deepSanitizeOverrides + Magic-Byte Validators\n(PDF, JPG, PNG, WebP; SVG Blocked)"]
+    end
+    AI["POST /api/ai/chat (SSE Streaming)\nserver/knowledgeBase.js + overrides.json"]
+    Contact["POST /api/contact\nResend / Webhook (10 req/15m, 60s Dedupe)"]
+    Sitemap["GET /sitemap.xml & GET /api/health"]
+  end
+
+  GitHub["GitHub Contents API\n(Ajijars/Ajij-Portfolio @ main)"]
+  LLM["Gemini / OpenAI / Groq API"]
+  Mailer["Resend / Webhook Endpoint"]
+
+  Visitor -->|HTTPS| Headers --> Assets
+  Visitor -->|POST SSE| APISec --> AI --> LLM
+  Visitor -->|POST JSON| APISec --> Contact --> Mailer
+  Admin -->|Admin API + X-Admin-Action: 1| APISec --> CSRF --> Auth --> Sanitize --> GitHub
+  GitHub -->|Auto-Rebuild ~20-45s| VercelCDN
 ```
 
-### Dual Deployment Mode
-- **Vercel Production (`VERCEL=1`):** `vercel.json` routes `/api/(.*)` and `/sitemap.xml` to `api/index.js` (which default-exports the Express `app` from `server/index.js`). All static files (`dist/assets/*`, `favicon.svg`, `robots.txt`, `Ajij-Shaikh-Resume.pdf`) and SPA fallback routes `/(.*)` → `/index.html` are served directly from Vercel CDN. In `server/index.js`, static `dist/` serving is explicitly skipped when `process.env.VERCEL` is set.
-- **Standalone Node Production (`NODE_ENV=production` without `VERCEL`):** Express serves `/assets` with 1-year immutable cache headers, root static assets with 1-hour cache headers, and fallback `index.html` with `no-cache`, binding `0.0.0.0:PORT` (suitable for Render, Railway, Docker, or local production verification).
+### Key Architectural Decisions (`\$0` Vercel Hobby Compatible)
+- **Single Unified Express Function (`api/index.js`):** All API endpoints and `/sitemap.xml` route through `api/index.js`, preserving consistent behavior locally (`npm run server`) and in serverless production. Unknown `/api/*` paths return JSON `404 { errorCode: 'NOT_FOUND' }` before Vercel's catch-all `/(.*) -> /index.html` rewrite.
+- **Git-as-Database + CDN Assets (`src/data/overrides.json` + `public/*`):** Serverless functions cannot persist writes to local disk, so `/admin` commits structured JSON and binary assets directly to GitHub (`main`), triggering Vercel's free rebuild (~20–45 seconds) and serving static files globally via Vercel CDN.
+- **Why GitHub Contents API vs. Vercel Blob for Photos:** Client-side HTML5 `<canvas>` crops portraits to `800×800` JPEG (~`80–160 KB`) before upload, comfortably below Vercel Serverless Functions' `4.5 MB` payload ceiling. This requires zero extra storage accounts, keeps full Git rollback history, and cache-busts immediately with `?v=<timestamp>`.
 
 ---
 
-## 3. Technology Stack & Scripts
+## 3. Technology Stack & NPM Scripts
 
-Sourced directly from `package.json`, `index.html`, and `vite.config.ts`:
-
-| Layer | Technologies & Versions |
+| Layer | Technologies & Versions (`package.json`) |
 | :--- | :--- |
 | **Frontend Core** | React `^19.0.0`, React DOM `^19.0.0`, React Router DOM `^7.2.0`, TypeScript `~5.7.2` |
-| **Build & Bundling** | Vite `^6.2.0`, `@vitejs/plugin-react` `^4.3.4`, `@tailwindcss/vite` `^4.0.9`, Tailwind CSS `^4.0.9` |
-| **Animation & Icons** | Framer Motion `^12.4.7`, GSAP `^3.12.7`, Lucide React `^0.475.0` |
-| **Typography** | Google Fonts: `Plus Jakarta Sans`, `Inter`, `Manrope`, `JetBrains Mono` |
-| **Backend & Serverless** | Express `^4.21.2`, `dotenv` `^16.4.7`, Node.js built-ins (`node:crypto`, `node:fs`, `node:path`, `node:url`) |
-| **Hosting & CMS** | Vercel (CDN + Node Serverless Function) & GitHub REST Contents API (`Ajijars/Ajij-Portfolio`) |
+| **Build & Styling** | Vite `^6.2.0`, `@vitejs/plugin-react` `^4.3.4`, `@tailwindcss/vite` `^4.0.9`, Tailwind CSS `^4.0.9` |
+| **Motion & UI** | Framer Motion `^12.4.7`, GSAP `^3.12.7`, Lucide React `^0.475.0` |
+| **Backend & Security** | Express `^4.21.2`, `dotenv` `^16.4.7`, Node built-ins (`node:crypto`, `node:fs`, `node:path`, `node:url`) |
+| **Hosting & CMS** | Vercel (Static CDN + Serverless Function) & GitHub REST Contents API |
 
-### NPM Scripts (`package.json`)
-- `npm run dev` — Starts Vite dev server (`vite.config.ts` proxies `/api` to `http://127.0.0.1:3001`)
-- `npm run server` — Starts Express backend (`node server/index.js`)
-- `npm run typecheck` — Runs strict TypeScript validation (`tsc --noEmit`)
-- `npm run build` — Runs project TypeScript build + Vite production bundle (`tsc -b && vite build`) with manual Rollup chunks (`vendor`, `motion`, `icons`)
-- `npm run preview` — Previews built `dist/` bundle via Vite
-- `npm run hash-password` — Generates a salted `scrypt` password hash for `ADMIN_PASSWORD_HASH` (`node scripts/hash-password.mjs`)
+### NPM Scripts
+- `npm run dev` — Starts Vite dev server with `/api` proxy to `http://127.0.0.1:3001`
+- `npm run server` — Starts Express API server (`node server/index.js`)
+- `npm run typecheck` — Strict TypeScript check (`tsc --noEmit`)
+- `npm run build` — Production TypeScript & Vite bundle (`dist/`) with split chunks (`vendor`, `motion`, `icons`, per-route lazy pages, isolated `AdminPage` chunk)
+- `npm run hash-password` — CLI generator for salted `scrypt` `ADMIN_PASSWORD_HASH`
 
 ---
 
-## 4. Complete File & Directory Inventory
+## 4. Directory & Module Inventory
 
-### Root & Serverless Config
-- `index.html` — Root HTML document (`title: Ajij Shaikh Portfolio`, Google Fonts, SEO/OpenGraph/Twitter meta defaults, `#087443` theme color)
-- `package.json` & `package-lock.json` — Dependencies and workspace scripts
-- `tsconfig.json`, `tsconfig.app.json` (`resolveJsonModule: true`, `strict: true`, `noUnusedLocals: true`), `tsconfig.node.json`
-- `vite.config.ts` — React & Tailwind v4 Vite plugins, `/api` dev proxy (`127.0.0.1:3001`), manual Rollup chunk splits
-- `vercel.json` — Production rewrites (`/api/(.*)` → `/api/index.js`, `/sitemap.xml` → `/api/index.js`, `/(.*)` → `/index.html`)
-- `api/index.js` — Vercel Serverless Function entrypoint (`export default app` from `../server/index.js`)
-- `scripts/hash-password.mjs` — Interactive/CLI salted `scrypt` hash generator for Admin credentials
-- `.env.example` & `.gitignore` — Safe environment variable template and exclusions (`node_modules`, `dist`, `.env`, `.env.*`, `.vercel`)
+### Root Config & Entrypoints
+- `index.html` — Default SEO/Open Graph meta, favicon, Google Fonts (`Plus Jakarta Sans`, `Inter`, `Manrope`, `JetBrains Mono`)
+- `vercel.json` — Production rewrites (`/api/(.*)` & `/sitemap.xml` -> `/api/index.js`, `/(.*)` -> `/index.html`) + CDN security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `/admin` `X-Robots-Tag: noindex, nofollow`)
+- `api/index.js` — Vercel Serverless entrypoint exporting Express `app`
+- `scripts/hash-password.mjs` — Generates salted 64-byte `scrypt` password hashes
+- `.env.example` & `.gitignore` — Clean env template; `.env` & `.env.*` excluded from Git
 
-### Public Static Assets (`public/`)
-- `public/favicon.svg` — Custom emerald developer brand icon
-- `public/robots.txt` — Search crawler allow-all policy referencing `/sitemap.xml`
-- `public/assets/Ajij-Shaikh-Resume.pdf` — Downloadable PDF resume (`95,640` bytes) synced from user's verified LaTeX export
+### Public Assets (`public/`)
+- `public/favicon.svg`, `public/robots.txt`, `public/assets/Ajij-Shaikh-Resume.pdf`, plus uploaded `public/assets/ajij-portrait.<ext>` and `public/certificates/*` committed via `/admin`.
 
-### Backend Server (`server/`)
-- `server/index.js` (558 lines) — Express server, security headers, `trust proxy`, AI SSE chat proxy, Contact delivery handler, health check, dynamic `/sitemap.xml`, API JSON 404 guard, and standalone static hosting
-- `server/adminRoutes.js` (458 lines) — `/api/admin` Express router: `scrypt`/SHA-256 constant-time verification, HMAC-SHA256 `HttpOnly` cookie sessions, brute-force rate limiter, GitHub Contents API read/commit with `409` SHA conflict retry, and `%PDF-` magic-header validated resume PDF upload
-- `server/knowledgeBase.js` (384 lines) — Grounded portfolio knowledge base with live `src/data/overrides.json` merge (`buildEffectiveKnowledgeBase()`, `getSitemapProjectSlugs()`, `buildSystemPrompt()`) enforcing strict zero-fabrication rules
+### Backend (`server/`)
+- `server/index.js` — Security headers (`DENY` on `/api/*`, `SAMEORIGIN` on standalone static files), bounded rate limit/dedupe maps, `/api/ai/*` SSE proxy with `25s` timeout, `/api/contact/*` Resend/webhook delivery, `/api/health`, sanitized `/sitemap.xml`, JSON `404` API handler.
+- `server/adminRoutes.js` — Hardened `/api/admin` router with null-prototype `decodeURIComponent`-safe `parseCookies`, `verifyAdminCsrf` (`Sec-Fetch-Site` + `Origin`/`Referer` + `X-Admin-Action: 1`), `scrypt`/`timingSafeEqual` login + 5-fail/15m IP lockout, `deepSanitizeOverrides`, magic-byte asset validators (`/upload-resume`, `/upload-photo`, `/upload-certificate`), `DELETE /photo`, `GET /diagnostics`, and `15s`-timeout GitHub API helper.
+- `server/knowledgeBase.js` — Grounded AI portfolio knowledge base dynamically merging `src/data/overrides.json` (profile, education, projects, skills, achievements, verified vs. application experience separation) with strict zero-fabrication prompt rules.
 
-### Frontend Core, Styling & Context (`src/`)
-- `src/main.tsx` — React 19 `StrictMode` mount (`createRoot`) + global stylesheet entry
-- `src/App.tsx` (135 lines) — `ErrorBoundary`, Framer `MotionConfig` (`reducedMotion="user"`), `ThemeProvider`, `UIProvider`, `BrowserRouter`, lazy-loaded code-split pages wrapped in `AnimatePresence` + `Suspense`, `RouteMeta`, `ScrollToTop`, `Preloader`, `ScrollProgress`, `CustomCursor`, skip-to-content link, `Navbar`, `Footer`, `ActionModals`, `CommandPalette`
-- `src/styles/tokens.css` (74 lines) — CSS custom properties for Light & Dark themes
-- `src/styles/global.css` (276 lines) — Tailwind v4 import, `@custom-variant dark`, Glassmorphism utilities, animated emerald text shimmer, dot matrix & aurora gradients, GPU keyframes, mobile backdrop optimization, and `prefers-reduced-motion` overrides
-- `src/context/ThemeContext.tsx` (38 lines) — Light/Dark mode persisted in `localStorage` (`ajij-portfolio-theme`), toggling `data-theme` attribute & `.dark` class
-- `src/context/UIContext.tsx` (92 lines) — Global modal state (`isResumeModalOpen`, `unconfiguredNotice`, `isCommandPaletteOpen`), `Cmd/Ctrl+K` listener, and one-click PDF download (`triggerResumeDownload`)
-
-### Reusable Components (`src/components/`)
-- `DesignSystem/GradientBlob.tsx` (119 lines) — `GradientBlob` (`emerald`, `mint`, `aurora`) + per-page `PageAmbientBackdrop` (`11` presets)
-- `DesignSystem/GlassPrimitives.tsx` (117 lines) — `GlassCard` (`default`, `frosted`, `white`, `mint`, `panel`), `RevealText` (blur-to-sharp entrance), `GradientText`, `SectionHeading`
-- `Animations/MotionPrimitives.tsx` (201 lines) — `Reveal`, `SwooshUnderline`, `TypewriterRoles`, `MagneticWrapper`, `WaveDivider` (`organic`, `layered`, `floating`, `liquid` SVG transitions)
-- `Effects/CustomCursor.tsx` (62 lines) — Desktop-only (`pointer: fine`) spring-smoothed ambient spotlight aura & interactive ring
-- `Effects/Preloader.tsx` (48 lines) — Session-once 450ms branded initial loader (`sessionStorage: ajij-preloader-seen`)
-- `Effects/ScrollProgress.tsx` (19 lines) — Top fixed 3px emerald gradient reading progress bar
-- `Navbar/Navbar.tsx` (347 lines) — Transparent (`backdrop-blur-md`) compact bar (`h-12 sm:h-14`), auto-hidden at scroll top on `/` (`scrollY <= 40`) and revealed on scroll, Skills dropdown menu (`Technical Skills` + `Achievements & Certifications`), `⌘K` Command Palette trigger, Dark/Light toggle, `Resume` CTA button, and responsive mobile drawer
-- `Footer/Footer.tsx` (225 lines) — Glass-mint 3-column footer (Brand Summary, Explore, Journey, Connect buttons), discreet `Admin` lock link (`/admin`), and `Back to top` button (omits redundant Resume button)
-- `CommandPalette/CommandPalette.tsx` (295 lines) — `Cmd/Ctrl+K` quick launcher searching navigation routes, all projects, theme toggle, and resume download with keyboard navigation
-- `Chat/SafeMarkdown.tsx` (114 lines) — Safe markdown renderer for Ask AI responses preventing raw HTML injection
-- `Modals/ActionModals.tsx` (229 lines) — Resume PDF modal fallback + unconfigured external link fallback dialog
-- `Modals/ProjectDetailsModal.tsx` (258 lines) — Quick preview modal synced with URL query `?project=<slug>`
-- `Modals/CertificateViewerModal.tsx` (248 lines) — Credential proof & verification viewer modal
-- `Modals/SkillDetailsModal.tsx` (151 lines) — Interactive skill detail dialog linking directly to related projects
-- `Visuals/PortraitOrAbstractFrame.tsx` (344 lines) — Interactive 3D tilt & levitating hero/about frame (`ajij.workspace.ts` snippet, animated *Signal & Insights* bars, halo ring, floating `Data Science`, `AI / ML`, `Full-Stack`, `</>` badges)
-- `Visuals/ProjectThumbnails.tsx` (240 lines) — `9` bespoke inline SVG project artworks (`vyapaar`, `eurekax`, `aqi`, `travel`, `mentor`, `movie`, `queue`, `pollution`, `marketplace`)
-- `Visuals/SkillIcon.tsx` (189 lines) — Uniform color-keyed icon badge library (`48`+ skill icon mappings)
-- `SEO/RouteMeta.tsx` (129 lines) — Dynamic route-aware `document.title`, `meta[name="description"]`, Open Graph, Twitter cards, canonical link, and `robots` directives (`noindex, follow` on 404s; `noindex, nofollow` on `/admin`)
-- `ErrorBoundary.tsx` (37 lines) — Top-level React error boundary with reload recovery
-
-### Data Layer (`src/data/`)
-- `src/data/overrides.json` & `src/data/overrides.ts` (320 lines) — GitHub-backed CMS override payload & typed merge helpers (`applyProfileOverrides`, `applyProjectOverrides`, `applySkillOverrides`, `applyAchievementOverrides`, `createProjectRecordFromCustom`)
-- `src/data/profile.ts` (153 lines) — Verified identity, bio, `animatedRoles`, `heroShowcaseBadge` (`Data / Science`), `resumeUrl` (`/assets/Ajij-Shaikh-Resume.pdf`), social links (`github`, `linkedin`, `email`, `hackerrank`, `unstop`, **phone omitted from web**), `currentlyExploringHome`
-- `src/data/about.ts` (225 lines) — Personal introduction, 4 info cards, motivation cards, interactive 4-step engineering approach, personal interests
-- `src/data/projects.ts` (1453 lines) — `9` rich projects + structured `caseStudy` objects + `findProjectBySlug` (supports slug aliases such as `/projects/mentor-connect`)
-- `src/data/skills.ts` (648 lines) — `48` skills across `8` categories + `7` `currentlyExploringSkills` topics + `getSkillStage` helper
-- `src/data/achievements.ts` (286 lines) — `8` verified credentials/achievements + `4` `learningMilestones`
-- `src/data/education.ts` (235 lines) — B.Tech profile (`Expected Graduation: 2028`, Distinction), `priorQualifications` (HSC 12th Grade `A`, SSC 10th Grade `A+`), 3-year progression timeline, academic interests, beyond-classroom learning
-- `src/data/experience.ts` (217 lines) — Transparent record: empty verified employment (`[]`), `3` tracked internship applications (`Jio`, `Bharat Academix`, `AICTE`), technical exposure mapping, growth themes
-- `src/data/journey.ts` (214 lines) — `7`-step interactive milestone timeline (`01`–`07`) + future focus areas
-- `src/data/navigation.ts` (39 lines) — Main navigation structure including nested `Skills` dropdown
-- `src/data/askAI.ts` (72 lines) — Suggested prompts, quick sidebar questions, contextual internal link inference
-- `src/data/contact.ts` (64 lines) — Contact page config, inquiry types, `/api/contact` endpoints
-
-### Routed Pages (`src/pages/`)
-13 lazily loaded route components (`12` public/portfolio routes + `Admin`):
-- `Home/HomePage.tsx` (171 lines) — Minimalist single-viewport hero (`HELLO, I'M`, `AJIJ SHAIKH`, `B.Tech Computer Engineering Student`, `TypewriterRoles`, bio, `GitHub`/`LinkedIn`/`Email` pills, interactive `PortraitOrAbstractFrame`, scroll cue + `WaveDivider`)
-- `About/AboutPage.tsx` (448 lines) — Bio, info cards, values, focus areas, interactive 4-step approach tabs, exploring grid, personal interests
-- `Projects/ProjectsPage.tsx` (552 lines) — Featured spotlight, category filter tabs (`All`, `Web Development`, `Data Analytics`, `Python`, `AI / ML`, `IoT`), search, technology filter badges, Quick Preview modal trigger, and case study navigation
-- `Projects/ProjectCaseStudyPage.tsx` (712 lines) — Deep structured breakdown (`Overview`, `Problem`, `Solution`, `Features`, categorized stack, `Architecture` nodes, development process, challenges/learnings, related projects, prev/next navigation)
-- `Skills/SkillsPage.tsx` (637 lines) — 8 grouped category overview cards, domain filters, stage distinction toggle (`All Stages`, `Project & Coursework`, `Active Exploration`), search, interactive skill modal, Currently Exploring section
-- `Achievements/AchievementsPage.tsx` (622 lines) — Featured spotlight (*National Finalist – DATA SPRINT 2026*), category filter tabs, search, certificate proof viewer modal, learning milestones
-- `Education/EducationPage.tsx` (523 lines) — Academic snapshot (B.Tech + HSC/SSC), interactive progression timeline switcher, coursework interests, beyond-classroom cards, learning philosophy
-- `Experience/ExperiencePage.tsx` (616 lines) — Empty-state transparency for verified employment + filterable/expandable internship application tracker + technical exposure links
-- `Journey/JourneyPage.tsx` (532 lines) — Category-filterable `01`–`07` milestone timeline with expandable details & internal deep links
-- `AskAI/AskAIPage.tsx` (925 lines) — 3-panel AI chat workspace with conversation history (`localStorage`), saved answers, search chats, suggested prompts, live SSE streaming reader, provider readiness banner, contextual internal link chips, retry/stop/clear/export actions
-- `Contact/ContactPage.tsx` (765 lines) — Copyable email & verified links, delivery status indicator, inquiry category selector, client + server validation, live delivery feedback
-- `NotFound/NotFoundPage.tsx` (173 lines) — Custom `404` handler displaying attempted path, quick navigation cards, and `noindex, follow` SEO meta
-- `Admin/AdminPage.tsx` (410 lines), `AdminLoginCard.tsx` (154 lines), `AdminEditors.tsx` (1202 lines) — Protected `/admin` CMS UI (`Profile & Resume` including direct PDF upload, `Links & Contact`, `About & Education`, `Projects`, `Skills & Certs`, `JSON` inspector/download fallback)
+### Frontend Architecture (`src/`)
+- **Core & Hooks:** `App.tsx` (`ErrorBoundary`, `MotionConfig reducedMotion="user"`, `ThemeProvider`, `UIProvider`, `RouteMeta`, skip link, lazy routes), `hooks/useDialogA11y.ts` (modal focus trapping, `Escape` handling, and trigger focus restoration).
+- **UI & Visuals (`src/components/`):** `Navbar.tsx`, `Footer.tsx`, `CommandPalette.tsx` (`Ctrl+K`), `Chat/SafeMarkdown.tsx`, `Modals/` (`ActionModals.tsx`, `ProjectDetailsModal.tsx`, `CertificateViewerModal.tsx` with error fallback, `SkillDetailsModal.tsx`), `Visuals/` (`PortraitOrAbstractFrame.tsx` with `onError` canvas fallback and focal `objectPosition` support, `ProjectThumbnails.tsx`, `SkillIcon.tsx`), `SEO/RouteMeta.tsx` (dynamic Open Graph images + JSON-LD `Person` schema).
+- **Data (`src/data/`):** `overrides.json` + `overrides.ts` (`sanitizeHref`, `orderByList`, typed override helpers), `profile.ts`, `about.ts`, `projects.ts` (`9` projects), `skills.ts` (`48` skills across `8` categories), `achievements.ts` (`8` credentials/achievements), `education.ts`, `experience.ts` (verified roles separated strictly from `3` tracked applications), `journey.ts`, `navigation.ts`, `askAI.ts`, `contact.ts`.
+- **Pages (`src/pages/`):** 13 lazy-loaded pages — `Home`, `About`, `Projects`, `ProjectCaseStudy`, `Skills`, `Achievements`, `Education`, `Experience`, `Journey`, `AskAI` (with `AbortController` **Stop** stream cancellation), `Contact`, `NotFound`, and the modular **12-Tab `/admin` CMS** (`AdminPage.tsx`, `AdminLoginCard.tsx`, `PhotoManagerCard.tsx`, `AdminSectionsA.tsx`, `AdminSectionsB.tsx`, `AdminSectionsC.tsx`, `AdminPrimitives.tsx`, `types.ts`).
 
 ---
 
-## 5. Visual Design System & Motion Details
+## 5. Portfolio Admin CMS & Profile Photo Guide (`/admin`)
 
-### Color Tokens (`src/styles/tokens.css`)
-- **Light Mode (`:root`)**:
-  - Brand greens: `--color-primary: #087443`, `--color-secondary: #064E3B`, `--color-button: #047857`, `--color-button-hover: #065F46`, `--color-mint: #D1FAE5`, `--color-mint-soft: #ECFDF5`
-  - Surfaces: `--color-bg: #FFFFFF`, `--color-section-bg: #F0FDF4`, `--color-surface: #FFFFFF`, `--color-glass: rgba(255, 255, 255, 0.65)`, `--color-glass-strong: rgba(255, 255, 255, 0.88)`
-  - Text: `--color-text: #111827`, `--color-text-secondary: #475569`, `--color-text-muted: #64748B`, `--color-border: #E5E7EB`
-- **Dark Mode (`[data-theme='dark']`)**:
-  - Brand greens: `--color-primary: #10B981`, `--color-secondary: #34D399`, `--color-button: #059669`, `--color-button-hover: #047857`
-  - Surfaces: `--color-bg: #070E0B`, `--color-section-bg: #0B1611`, `--color-surface: #0F1D17`, `--color-glass: rgba(12, 24, 19, 0.72)`
-  - Text: `--color-text: #F8FAFC`, `--color-text-secondary: #CBD5E1`, `--color-text-muted: #94A3B8`
+Access `/admin` via the discreet **`Admin`** link in the footer (`noindex, nofollow`). After 5 failed login attempts in 15 minutes from one IP, login is paused (`429 RATE_LIMITED`). Signed `HttpOnly` sessions last **24 hours**.
 
-### Glass & Effect Classes (`src/styles/global.css`)
-- **Glass Utilities:** `.glass-surface`, `.glass-frosted`, `.glass-white`, `.glass-mint`, `.glass-panel`, `.glass-card` (hover lift + emerald border glow), `.glass-badge`, `.glass-btn`, `.glass-modal`.
-- **Performance & Accessibility:** Blur softens automatically to `blur(10px)` on mobile (`max-width: 640px`), and `@media (prefers-reduced-motion: reduce)` disables ambient keyframes (`floatSlow`, `blobDrift`, `waveFloat`, `pulseRing`, `textShimmer`) and reduces transitions to `0.01ms`.
+### Updating Your Profile Photo (`Profile & Photo` Tab)
+1. Sign in to `/admin` and select **`Profile & Photo`**.
+2. Click **`Choose Photo`** (or **`Replace Photo`**) and pick a **JPG, PNG, or WebP** file (`<= 10 MB`; SVG is blocked for XSS safety).
+3. **Drag** inside the square frame or adjust **Zoom (`1.00×–2.20×`)**, **Horizontal (X%)**, and **Vertical (Y%)** sliders while inspecting the live **Desktop Hero Preview** and **Mobile & About Frame** cards side by side.
+4. Click **`Upload & Publish Photo`**. The browser compresses to `800×800` JPEG (~`80–160 KB`), the backend verifies binary magic bytes, commits `public/assets/ajij-portrait.<ext>` + `src/data/overrides.json` to GitHub, and Vercel deploys the update in ~20–45 seconds.
+5. **Restoring Abstract Canvas:** Click **`Remove Photo` → `Confirm Remove?`** to remove portrait assets from GitHub and revert cleanly to the interactive code card.
 
----
+### All 12 CMS Tabs
+- **Overview:** Counts of Projects, Skills, Achievements, Experience records, Portrait mode, and platform posture.
+- **Profile & Photo:** Portrait Crop/Upload manager + Name, Headline, Degree, College, Location, Floating Badge, Animated Roles, Focus Tracks.
+- **About:** Hero subtitle, Intro heading/paragraphs, 4 Info Cards, 4 Mindset Pillars, `Outside the Editor`, Closing CTA.
+- **Projects:** Full CRUD + Case Study fields (problem, solution, features, architecture) + Up/Down Reorder + Duplicate slug validation + Delete/Hide confirmation.
+- **Skills:** Full CRUD + Up/Down Reorder + Qualitative stage labels (no fake percentages) + Delete/Hide confirmation.
+- **Achievements:** Full CRUD + **Direct Certificate Upload (`PDF`/`JPG`/`PNG`/`WebP`, <=2 MB)** + Reorder + Delete/Hide confirmation.
+- **Education:** Degree details, B.Tech Year Progression (`First/Second/Third Year`), Prior Qualifications (`12th`/`10th`), Interests.
+- **Experience:** Strict two-tier separation: **Verified Roles & Completed Internships** vs **Internship Applications & Onboarding Tracker** (`Application in Progress`, `Offer Received`, etc.).
+- **Resume:** Embedded live PDF preview frame + `%PDF-` validated replacement uploader (`<= 2.5 MB`).
+- **Contact & Links:** Public email, GitHub, LinkedIn, HackerRank, Unstop, YouTube, Contact closing banner.
+- **Site Settings:** Customizable Home tab title, default SEO description, Footer tagline, Default Light/Dark visitor theme.
+- **Security & Health:** Real-time non-secret diagnostics (`scrypt`, session/CSRF checks, runtime, AI/Contact integration flags, asset sizes) + Raw `overrides.json` editor/reset.
 
-## 6. Verified Portfolio Data Summary
-
-### Projects (`9` Total in `src/data/projects.ts`)
-1. **Vyapaar Insights** (`vyapaar-insights`) — *Completed* (`AI / ML`, `Data Analytics`, `Python`) — Railway live demo (`https://vyapar-project-production.up.railway.app/`)
-2. **EurekaX – Local LLM Assistant** (`eurekax-local-llm-assistant`) — *Completed* (`AI / ML`, `Python`, `Web Development`) — Offline LLM (`Ollama`, `Qwen3 8B`), RAG (`LangChain`, `BGE embeddings`, `Qdrant`), `LangGraph` multi-agent system, hardened `FastAPI` API (`JWT`, `RBAC`, audit logs, query sanitization, prompt guardrails), `Next.js` streaming workspace
-3. **AQI Prediction System** (`aqi-prediction-system`) — *Completed* (`AI / ML`, `Data Analytics`, `Python` / `Scikit-learn`)
-4. **Movie Analytics Dashboard** (`movie-analytics-dashboard`) — *Concept* / Featured Spotlight (`Data Analytics` / Power BI)
-5. **Travel Itinerary Planner** (`travel-itinerary-planner`) — *Concept* (`Python` / Geopy)
-6. **Mentor Connect App** (`mentor-connect-app`, alias `mentor-connect`) — *Concept* (`Web Development`)
-7. **Smart Queue Management System** (`smart-queue-management-system`) — *Concept* (`Web Development`)
-8. **Air Pollution Micro-Monitoring Network** (`air-pollution-micro-monitoring-network`) — *Concept* (`IoT` / ESP8266)
-9. **Student Marketplace** (`student-marketplace`) — *Concept* (`Web Development`)
-
-### Achievements & Certifications (`8` Total in `src/data/achievements.ts`)
-- **National Finalist – DATA SPRINT 2026** (Featured Achievement, 2026)
-- **Databases and SQL for Data Science with Python** — IBM (Coursera) (`https://coursera.org/share/b947498e019b8f6bd769c0d126d98141`)
-- **AWS Cloud Practitioner Essentials** — Amazon Web Services (Coursera) (`https://coursera.org/share/ad1f1d21ba70c3c87982cbf5af897d4c`)
-- **C for Everyone: Programming Fundamentals** — UC Santa Cruz (Coursera) (`https://lnkd.in/eccigv79`)
-- **Python for Data Science, AI & Development** — IBM (Coursera) (`https://lnkd.in/ef2fk-yt`)
-- **HackerRank 5-Star Ratings in C++, Python, MongoDB & SQL** (`https://hackerrank.com/profile/Its_Ajij_Shaikh`)
-- **Technical Hackathon Participation** (`https://unstop.com/u/ajijsha96447`)
-- **Real-World Project Collaboration & Leadership** (Milestone)
+**Publishing Controls:** Top toolbar provides an **Unsaved draft edits** indicator, **Preview Draft** JSON dialog, **Discard Draft** confirmation, **Download JSON** fallback, and **Save & Publish to GitHub**.
 
 ---
 
-## 7. Backend API Specification (`server/index.js` & `server/adminRoutes.js`)
+## 6. Security Posture & API Endpoint Specification
 
-| Method & Path | Purpose | Security, Limits & Behavior |
+### Security Hardening Summary
+- **Authentication & Sessions:** 16-byte salted `scrypt` (`ADMIN_PASSWORD_HASH`) + `crypto.timingSafeEqual`, `24h` HMAC-SHA256 `HttpOnly` `SameSite=Lax` cookie (`Secure` on HTTPS), malformed cookie DoS resilience (`Object.create(null)` + `try/catch`).
+- **CSRF Protection:** `verifyAdminCsrf` enforces `Sec-Fetch-Site` check, `Origin`/`Referer` host match, and required `X-Admin-Action: 1` header on every mutating admin request.
+- **XSS & Injection Defense:** `SafeMarkdown` strips raw HTML/unsafe links; server `deepSanitizeOverrides` & client `sanitizeHref` block `javascript:` / `data:` URLs and strip `__proto__` / `constructor` / `prototype`. Zero `dangerouslySetInnerHTML` in codebase.
+- **Upload Safety:** Magic-byte verification for PDF (`%PDF-`), JPEG (`FF D8 FF`), PNG, WebP (SVG blocked); slugged filenames under `public/certificates/`.
+- **Supply Chain:** `npm audit --json` verified **0 vulnerabilities** across 243 packages.
+
+### Backend API Endpoints
+| Method & Path | Purpose | Limits & Protection |
 | :--- | :--- | :--- |
-| `GET /api/health` | Health probe | Returns `{ ok: true, status: 'healthy', timestamp }` |
-| `GET /api/ai/status` | AI readiness status | Exposes `configured`, active `provider`, `model`, `requiredEnvVars` (zero secret leakage) |
-| `POST /api/ai/chat` | Grounded AI assistant SSE chat | `32kb` JSON limit, max `1200` char message, last `10` turns history, `20` req/min per-IP limit (`429`), `25s` timeout, streams Gemini or OpenAI/Groq SSE with `beginSseStream`; returns `503 AI_NOT_CONFIGURED` if no LLM key set |
-| `GET /api/contact/status` | Contact transport status | Reports `configured` & active transport (`resend` or `webhook`) |
-| `POST /api/contact` | Contact form delivery | `32kb` JSON limit, field sanitization (`<`/`>` stripped), `10` req / 15 min per-IP limit, `60s` duplicate payload dedupe, Resend API or Webhook delivery; returns `503 CONTACT_NOT_CONFIGURED` if unconfigured |
-| `GET /api/admin/status` | Admin auth & GitHub readiness | Returns `authConfigured`, `githubConfigured`, `configured`, `authenticated`, `username`, `githubTarget` |
-| `POST /api/admin/login` | Admin sign-in | `16kb` JSON limit, brute-force guard (`5` failed attempts / 15 min → `429`), constant-time `scrypt` or SHA-256 verification, issues signed HMAC-SHA256 `HttpOnly` `SameSite=Lax` cookie (`24h` TTL) |
-| `POST /api/admin/logout` | Admin sign-out | Clears `ajij_admin_session` cookie (`Max-Age=0`) |
-| `GET /api/admin/content` | Read live overrides | Authenticated only (`401` otherwise). Reads latest `src/data/overrides.json` + SHA from GitHub Contents API (falls back to local file when `GITHUB_TOKEN` unset) |
-| `PUT /api/admin/content` | Save & publish portfolio edits | Authenticated only, `256kb` JSON limit. Commits formatted JSON to `src/data/overrides.json` on GitHub (`PUT` with `409` SHA-conflict retry once) |
-| `POST /api/admin/upload-resume` | Replace resume PDF | Authenticated only, `4mb` JSON limit (decoded PDF `100 B – 2.5 MB`), verifies `%PDF-` magic header, commits to `public/assets/Ajij-Shaikh-Resume.pdf` |
-| `GET /sitemap.xml` | Dynamic XML sitemap | Generates full URL list using `req.protocol` + `req.get('host')` + `getSitemapProjectSlugs()` |
-| `* /api/*` | Unmapped API guard | Always returns JSON `404 { errorCode: 'NOT_FOUND' }` instead of SPA HTML |
+| `GET /api/health` | Service health probe | Non-secret status + integration booleans |
+| `GET /api/ai/status` & `POST /api/ai/chat` | Grounded AI SSE stream | `32kb` JSON, `1200` char max, `20` req/min/IP, `25s` abort timeout |
+| `GET /api/contact/status` & `POST /api/contact` | Resend / webhook contact mailer | `32kb` JSON, `<`/`>` sanitized, `10` req/15m/IP, `60s` dedupe |
+| `GET /api/admin/status` & `GET /api/admin/diagnostics` | Auth/CSRF/system health flags | Non-secret diagnostics (`/diagnostics` requires session) |
+| `POST /api/admin/login` & `POST /api/admin/logout` | Session sign-in/out | `verifyAdminCsrf`, `16kb` JSON, `5` fails/15m lockout |
+| `GET/PUT /api/admin/content` | Read/publish `overrides.json` | Auth + `verifyAdminCsrf` + `deepSanitizeOverrides` + `512kb` JSON |
+| `POST /api/admin/upload-resume` | Replace `Ajij-Shaikh-Resume.pdf` | Auth + `verifyAdminCsrf` + `4mb` JSON (`%PDF-` <= `2.5 MB`) |
+| `POST /api/admin/upload-photo` & `DELETE /api/admin/photo` | Upload/remove `ajij-portrait.<ext>` | Auth + `verifyAdminCsrf` + `3mb` JSON (JPG/PNG/WebP <= `1.5 MB`) |
+| `POST /api/admin/upload-certificate` | Upload cert to `public/certificates/` | Auth + `verifyAdminCsrf` + `4mb` JSON (PDF/Image <= `2.0 MB`) |
+| `GET /sitemap.xml` & `* /api/*` | Dynamic XML sitemap & API 404 | Host-sanitized XML escaping; JSON `404` for unmapped `/api/*` |
 
 ---
 
-## 8. Environment Variables & Production Status
+## 7. Verified Test Coverage (Post-Final-Edit)
 
-### Already Configured on Vercel (`ajij-shaikh-portfolio`)
-Verified via `vercel env ls`:
-- `ADMIN_USERNAME` (`ajij`) — Production, Preview, Development (Config)
-- `ADMIN_PASSWORD_HASH` (salted `scrypt` hash) — Production, Preview (Sensitive)
-- `ADMIN_SESSION_SECRET` (random 32-byte HMAC secret) — Production, Preview (Sensitive)
-- `GITHUB_TOKEN` (OAuth token authorized by `Ajijars`) — Production, Preview (Sensitive)
+- **TypeScript & Bundle:** `npm run typecheck` (`0` errors) and `npm run build` (`2,061` modules, `6.67s`; `index` `94.15 kB` gzip, `AdminPage` isolated chunk `21.47 kB` gzip).
+- **Admin Security Suite (`verify-admin-api.mjs`):** **13 / 13 checks passed** (unauth `401`, malformed cookie `200`, missing `X-Admin-Action` `403`, cross-origin `403`, `scrypt` cookie flags, `/diagnostics`, `javascript:` URL blocked `400`, SVG/path-traversal upload blocked `400`, valid JPEG magic-byte verification, brute-force `429`).
+- **Full Browser QA (`qa-check.mjs` & `verify-extended-qa.mjs` via Chrome CDP):**
+  - **117 / 117** responsive checks across desktop (`1440×900`, `1366×650` laptop fold), tablet, and mobile: `0` horizontal overflows, `0` duplicate/missing `<h1>`, `0` console errors.
+  - Verified modal `Escape` closing + focus restoration (`focusRestoredOnEsc: true`), `Person` JSON-LD schema, all **12 Admin CMS tabs**, interactive Photo Manager UI, Preview Draft modal, and mobile `/admin` zero-overflow.
+  - **Runtime Note:** External LLM (`GEMINI_API_KEY` / `OPENAI_API_KEY`) and Contact email (`RESEND_API_KEY` + `CONTACT_RECEIVER_EMAIL`) are optional runtime secrets not yet set in Vercel env (`503` honest setup indicators until configured).
 
-*(Admin sign-in, GitHub read/write sync, and Footer `/admin` navigation were tested live on `https://ajij-shaikh-portfolio.vercel.app` and verified returning HTTP `200` with `source: "github"`.)*
+---
+
+## 8. Environment Variables & Local Quick Start
+
+### Required on Vercel (`ajij-shaikh-portfolio`) for `/admin` CMS
+- `ADMIN_USERNAME` (Config)
+- `ADMIN_PASSWORD_HASH` (Salted `scrypt` hash — Sensitive)
+- `ADMIN_SESSION_SECRET` (Random HMAC secret — Sensitive)
+- `GITHUB_TOKEN` (GitHub Contents Read & Write — Sensitive)
 
 ### Optional Runtime Variables (`.env.example`)
-Add these in **Vercel Project → Settings → Environment Variables** (or local `.env`) and redeploy to activate live Ask AI and Contact form emails:
-- **Ask AI:** `AI_PROVIDER` (`gemini` | `openai` | `groq`), `GEMINI_API_KEY` + `GEMINI_MODEL` (`gemini-2.5-flash`), or `OPENAI_API_KEY` + `OPENAI_BASE_URL` + `OPENAI_MODEL`
-- **Contact Form:** Either (`RESEND_API_KEY` + `CONTACT_RECEIVER_EMAIL` + optional `CONTACT_FROM_EMAIL`) **or** `CONTACT_WEBHOOK_URL`
-- **Optional GitHub Target Overrides:** `GITHUB_OWNER` (defaults to `Ajijars`), `GITHUB_REPO` (defaults to `Ajij-Portfolio`), `GITHUB_BRANCH` (defaults to `main`)
+- **Ask AI (`/ask-ai`):** `AI_PROVIDER` (`gemini` | `openai` | `groq`), `GEMINI_API_KEY` + `GEMINI_MODEL`, or `OPENAI_API_KEY` + `OPENAI_BASE_URL` + `OPENAI_MODEL`
+- **Contact Form (`/contact`):** (`RESEND_API_KEY` + `CONTACT_RECEIVER_EMAIL` + optional `CONTACT_FROM_EMAIL`) **or** `CONTACT_WEBHOOK_URL`
 
----
-
-## 9. Local Development Quick Start
-
+### Local Development Commands
 ```powershell
-# 1. Install dependencies
 npm install
-
-# 2. Run Express API backend (http://127.0.0.1:3001)
-npm run server
-
-# 3. In a second terminal, run Vite frontend (http://localhost:5173)
-npm run dev
-
-# 4. Validate TypeScript + Production Build
 npm run typecheck
 npm run build
+# Production preview serving dist/ + /api/* on http://127.0.0.1:3001:
+$env:NODE_ENV="production"; npm run server
 ```
-
-*(Production build outputs to `dist/`. When running standalone without Vercel, launch `NODE_ENV=production node server/index.js`.)*

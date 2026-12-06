@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUp, Github, Linkedin, Lock, Mail, MapPin, Sparkles } from 'lucide-react';
 import { profile } from '../../data/profile';
+import { portfolioOverrides } from '../../data/overrides';
 import { useUI } from '../../context/UIContext';
 
 export const Footer: React.FC = () => {
@@ -28,8 +29,8 @@ export const Footer: React.FC = () => {
               <span className="font-[family-name:var(--font-display)]">{profile.name}</span>
             </Link>
             <p className="max-w-md text-sm leading-relaxed text-[var(--color-text-secondary)]">
-              {profile.degree} student at {profile.college}. Focused on Data Analytics, AI/ML,
-              Full-Stack Development, and Cloud Computing.
+              {portfolioOverrides.siteSettings?.footerTagline ||
+                `${profile.degree} student at ${profile.college}. Focused on Data Analytics, AI/ML, Full-Stack Development, and Cloud Computing.`}
             </p>
             <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-muted)]">
               <MapPin className="h-3.5 w-3.5 text-[var(--color-primary)]" />

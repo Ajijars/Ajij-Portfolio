@@ -15,6 +15,7 @@ const HOST = process.env.HOST || (process.env.NODE_ENV === 'production' ? '0.0.0
 const REQUEST_TIMEOUT_MS = 25_000;
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_REQUESTS = 20;
+const MAX_TRACKED_KEYS = 2000;
 
 const ipBuckets = new Map();
 const contactIpBuckets = new Map();
@@ -23,11 +24,29 @@ const CONTACT_RATE_WINDOW_MS = 15 * 60_000;
 const CONTACT_RATE_MAX = 10;
 const CONTACT_DEDUPE_WINDOW_MS = 60_000;
 
+function pruneTimestampBucketMap(map, windowMs, now) {
+  for (const [key, timestamps] of map.entries()) {
+    const active = timestamps.filter((ts) => now - ts < windowMs);
+    if (active.length === 0) {
+      map.delete(key);
+    } else if (active.length !== timestamps.length) {
+      map.set(key, active);
+    }
+  }
+  while (map.size > MAX_TRACKED_KEYS) {
+    const oldest = map.keys().next().value;
+    if (!oldest) break;
+    map.delete(oldest);
+  }
+}
+
 // Security headers
-app.use((_, res, next) => {
+app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('X-Frame-Options', req.path.startsWith('/api') ? 'DENY' : 'SAMEORIGIN');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  res.setHeader('X-DNS-Prefetch-Control', 'off');
   next();
 });
 
@@ -75,6 +94,7 @@ function resolveProviderConfig() {
 
 function checkRateLimit(ip) {
   const now = Date.now();
+  pruneTimestampBucketMap(ipBuckets, RATE_LIMIT_WINDOW_MS, now);
   const entries = (ipBuckets.get(ip) || []).filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
   if (entries.length >= RATE_LIMIT_MAX_REQUESTS) {
     const retryAfterSec = Math.ceil((RATE_LIMIT_WINDOW_MS - (now - entries[0])) / 1000);
@@ -209,6 +229,7 @@ function validateContactPayload(body) {
 
 function checkContactRateLimit(ip) {
   const now = Date.now();
+  pruneTimestampBucketMap(contactIpBuckets, CONTACT_RATE_WINDOW_MS, now);
   const entries = (contactIpBuckets.get(ip) || []).filter(
     (ts) => now - ts < CONTACT_RATE_WINDOW_MS,
   );
@@ -254,8 +275,11 @@ app.post('/api/contact', async (req, res) => {
   // Prevent accidental duplicate submissions within 60 seconds
   const { fullName, email, inquiryType, subject, message } = validation.data;
   const dedupeKey = `${email.toLowerCase()}::${subject}::${message.slice(0, 120)}`;
-  const lastSubmittedAt = recentContactHashes.get(dedupeKey);
   const now = Date.now();
+  for (const [k, ts] of recentContactHashes.entries()) {
+    if (now - ts >= CONTACT_DEDUPE_WINDOW_MS) recentContactHashes.delete(k);
+  }
+  const lastSubmittedAt = recentContactHashes.get(dedupeKey);
   if (lastSubmittedAt && now - lastSubmittedAt < CONTACT_DEDUPE_WINDOW_MS) {
     return res.status(409).json({
       errorCode: 'DUPLICATE_SUBMISSION',
@@ -549,17 +573,31 @@ app.post('/api/ai/chat', async (req, res) => {
 });
 
 app.get('/api/health', (_, res) => {
+  const ai = resolveProviderConfig();
+  const contact = resolveContactTransport();
   res.json({
     ok: true,
     status: 'healthy',
+    aiConfigured: ai.configured,
+    contactConfigured: contact.configured,
     timestamp: new Date().toISOString(),
   });
 });
 
-// Dynamic XML sitemap using actual request origin (zero fabricated domains)
+function escapeXml(text) {
+  return String(text || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+// Dynamic XML sitemap using sanitized request origin (zero fabricated domains)
 app.get('/sitemap.xml', (req, res) => {
-  const origin = `${req.protocol}://${req.get('host')}`;
-  const projectRoutes = getSitemapProjectSlugs().map((slug) => `/projects/${slug}`);
+  const rawHost = String(req.get('host') || 'localhost').replace(/[^a-zA-Z0-9.:-]/g, '');
+  const origin = `${req.protocol === 'https' ? 'https' : 'http'}://${rawHost}`;
+  const projectRoutes = getSitemapProjectSlugs().map((slug) => `/projects/${encodeURIComponent(slug)}`);
   const paths = [
     '/',
     '/about',
@@ -574,7 +612,7 @@ app.get('/sitemap.xml', (req, res) => {
     '/contact',
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths
-    .map((p) => `  <url><loc>${origin}${p}</loc></url>`)
+    .map((p) => `  <url><loc>${escapeXml(`${origin}${p}`)}</loc></url>`)
     .join('\n')}\n</urlset>`;
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');

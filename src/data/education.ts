@@ -237,6 +237,18 @@ export const educationData = {
     ...baseEducationData.mainProfile,
     ...(eduOv?.mainProfile || {}),
   },
+  academicProgression: baseEducationData.academicProgression.map((entry) => {
+    const patch = eduOv?.timelineEntries?.find((t) => t.id === entry.id);
+    return patch ? { ...entry, ...patch } : entry;
+  }),
+  areasOfInterest:
+    eduOv?.areasOfInterest && eduOv.areasOfInterest.length > 0
+      ? eduOv.areasOfInterest.map((title, idx) => ({
+          id: `custom-interest-${idx}`,
+          title,
+          icon: baseEducationData.areasOfInterest[idx % baseEducationData.areasOfInterest.length].icon,
+        }))
+      : baseEducationData.areasOfInterest,
   priorQualifications:
     eduOv?.priorQualifications && eduOv.priorQualifications.length > 0
       ? eduOv.priorQualifications

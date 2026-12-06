@@ -227,6 +227,26 @@ export const aboutData = {
     const patch = aboutOv?.infoCards?.find((c) => c.id === card.id);
     return patch?.value ? { ...card, value: patch.value } : card;
   }),
+  whoIAmCards: baseAboutData.whoIAmCards.map((card) => {
+    const patch = aboutOv?.whoIAmCards?.find((c) => c.id === card.id);
+    return patch
+      ? {
+          ...card,
+          title: patch.title || card.title,
+          description: patch.description || card.description,
+        }
+      : card;
+  }),
+  personalInterests: baseAboutData.personalInterests.map((item, idx) => {
+    const patch = aboutOv?.personalInterests?.[idx];
+    return patch
+      ? {
+          ...item,
+          title: patch.title || item.title,
+          subtitle: patch.subtitle || item.subtitle,
+        }
+      : item;
+  }),
   closing: {
     heading: aboutOv?.closing?.heading || baseAboutData.closing.heading,
     description: aboutOv?.closing?.description || baseAboutData.closing.description,

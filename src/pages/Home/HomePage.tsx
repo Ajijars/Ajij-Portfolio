@@ -99,11 +99,10 @@ export const HomePage: React.FC = () => {
                     }
                     aria-label="GitHub"
                     title={profile.social.github ? 'Open GitHub' : 'GitHub link pending configuration'}
-                    className={`glass-btn inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold sm:text-sm ${
-                      profile.social.github
+                    className={`glass-btn inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold sm:text-sm ${profile.social.github
                         ? 'text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]'
                         : 'border-dashed text-[var(--color-text-muted)]'
-                    }`}
+                      }`}
                   >
                     <Github className="h-4 w-4" />
                     <span>GitHub</span>
@@ -122,11 +121,10 @@ export const HomePage: React.FC = () => {
                     title={
                       profile.social.linkedin ? 'Open LinkedIn' : 'LinkedIn link pending configuration'
                     }
-                    className={`glass-btn inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold sm:text-sm ${
-                      profile.social.linkedin
+                    className={`glass-btn inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold sm:text-sm ${profile.social.linkedin
                         ? 'text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]'
                         : 'border-dashed text-[var(--color-text-muted)]'
-                    }`}
+                      }`}
                   >
                     <Linkedin className="h-4 w-4" />
                     <span>LinkedIn</span>
@@ -143,11 +141,10 @@ export const HomePage: React.FC = () => {
                     }
                     aria-label="Email"
                     title={profile.social.email ? profile.social.email : 'Email pending configuration'}
-                    className={`glass-btn inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold sm:text-sm ${
-                      profile.social.email
+                    className={`glass-btn inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold sm:text-sm ${profile.social.email
                         ? 'text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]'
                         : 'border-dashed text-[var(--color-text-muted)]'
-                    }`}
+                      }`}
                   >
                     <Mail className="h-4 w-4" />
                     <span>Email</span>

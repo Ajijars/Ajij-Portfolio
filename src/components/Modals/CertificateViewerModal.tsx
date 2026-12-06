@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Award,
@@ -14,6 +14,8 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { CredentialRecord } from '../../data/achievements';
+import { sanitizeHref } from '../../data/overrides';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 interface CertificateViewerModalProps {
   record: CredentialRecord | null;
@@ -25,23 +27,21 @@ export const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
   onClose,
 }) => {
   const [zoom, setZoom] = useState(1);
+  const [assetError, setAssetError] = useState(false);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setZoom(1);
+    setAssetError(false);
   }, [record]);
 
-  useEffect(() => {
-    if (!record) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [record, onClose]);
+  useDialogA11y(Boolean(record), dialogRef, onClose);
 
+  const safeCertPath = sanitizeHref(record?.certificateFilePath);
+  const safeVerifyUrl = sanitizeHref(record?.verificationUrl);
   const isPdf =
     record?.certificateFileType === 'pdf' ||
-    record?.certificateFilePath?.toLowerCase().endsWith('.pdf');
+    Boolean(safeCertPath && safeCertPath.toLowerCase().endsWith('.pdf'));
 
   return (
     <AnimatePresence>
@@ -54,6 +54,8 @@ export const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
           onClick={onClose}
         >
           <motion.div
+            ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-labelledby="certificate-viewer-title"
@@ -122,7 +124,7 @@ export const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
 
             {/* Certificate Document Viewer Area */}
             <div className="mt-5 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-section-bg)]">
-              {record.certificateFilePath ? (
+              {safeCertPath && !assetError ? (
                 <div>
                   {/* Toolbar */}
                   {!isPdf && (
@@ -164,14 +166,15 @@ export const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
                   {isPdf ? (
                     <iframe
                       title={`${record.title} PDF preview`}
-                      src={record.certificateFilePath}
+                      src={safeCertPath}
                       className="h-[420px] w-full border-0"
                     />
                   ) : (
                     <div className="max-h-[420px] overflow-auto p-4 text-center">
                       <img
-                        src={record.certificateFilePath}
+                        src={safeCertPath}
                         alt={record.title}
+                        onError={() => setAssetError(true)}
                         style={{ transform: `scale(${zoom})`, transformOrigin: 'top center' }}
                         className="mx-auto max-h-[380px] rounded-xl object-contain transition-transform duration-200"
                       />
@@ -184,21 +187,14 @@ export const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
                     <FileWarning className="h-6 w-6" />
                   </div>
                   <h3 className="mt-4 text-base font-bold text-[var(--color-text)]">
-                    Original Certificate File Not Yet Uploaded
+                    {assetError
+                      ? 'Certificate File Could Not Be Loaded'
+                      : 'Original Certificate File Not Yet Uploaded'}
                   </h3>
                   <p className="mt-2 max-w-md text-xs leading-relaxed text-[var(--color-text-secondary)]">
-                    No fake certificate graphic is generated. Place the original image or PDF
-                    inside{' '}
+                    No fake certificate graphic is generated. Upload a certificate image or PDF via{' '}
                     <code className="rounded bg-[var(--color-mint)] px-1.5 py-0.5 font-mono text-[var(--color-primary)]">
-                      public/certificates/
-                    </code>{' '}
-                    and set{' '}
-                    <code className="rounded bg-[var(--color-mint)] px-1.5 py-0.5 font-mono text-[var(--color-primary)]">
-                      certificateFilePath
-                    </code>{' '}
-                    in{' '}
-                    <code className="rounded bg-[var(--color-mint)] px-1.5 py-0.5 font-mono text-[var(--color-primary)]">
-                      src/data/achievements.ts
+                      /admin
                     </code>{' '}
                     to render and download it here.
                   </p>
@@ -223,9 +219,9 @@ export const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
             {/* Footer Controls */}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border)] pt-5">
               <div className="flex flex-wrap items-center gap-2.5">
-                {record.certificateFilePath && (
+                {safeCertPath && !assetError && (
                   <a
-                    href={record.certificateFilePath}
+                    href={safeCertPath}
                     download
                     className="inline-flex items-center gap-2 rounded-full bg-[var(--color-button)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-button-hover)]"
                   >
@@ -234,9 +230,9 @@ export const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
                   </a>
                 )}
 
-                {record.verificationUrl && (
+                {safeVerifyUrl && (
                   <a
-                    href={record.verificationUrl}
+                    href={safeVerifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)]"

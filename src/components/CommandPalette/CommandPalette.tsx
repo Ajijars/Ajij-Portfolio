@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -22,6 +22,7 @@ import {
 import { useUI } from '../../context/UIContext';
 import { useTheme } from '../../context/ThemeContext';
 import { projectsData } from '../../data/projects';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 interface CommandItem {
   id: string;
@@ -38,12 +39,15 @@ export const CommandPalette: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
 
   const close = useCallback(() => {
     setCommandPaletteOpen(false);
     setQuery('');
     setActiveIndex(0);
   }, [setCommandPaletteOpen]);
+
+  useDialogA11y(isCommandPaletteOpen, dialogRef, close);
 
   const items: CommandItem[] = useMemo(() => {
     const go = (path: string) => {
@@ -220,6 +224,8 @@ export const CommandPalette: React.FC = () => {
           onClick={close}
         >
           <motion.div
+            ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-label="Quick navigation command menu"
@@ -234,6 +240,7 @@ export const CommandPalette: React.FC = () => {
               <Search className="h-4 w-4 text-[var(--color-primary)]" />
               <input
                 type="text"
+                data-autofocus
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}

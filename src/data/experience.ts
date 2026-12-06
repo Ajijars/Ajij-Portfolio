@@ -1,3 +1,5 @@
+import { portfolioOverrides, sanitizeHref } from './overrides';
+
 export type ExperienceType =
   | 'Internship'
   | 'Employment'
@@ -59,7 +61,7 @@ export interface GrowthTheme {
   icon: 'puzzle' | 'bookOpen' | 'users' | 'messageSquare' | 'refreshCw' | 'trendingUp';
 }
 
-export const experienceData = {
+export const baseExperienceData = {
   heroBadge: 'Experience',
   heroHeading: 'Experience',
   heroSubtitle:
@@ -226,5 +228,46 @@ export const experienceData = {
     heading: 'Open to New Opportunities',
     description:
       "I'm interested in meaningful opportunities where I can learn, contribute and develop practical technology solutions.",
+  },
+};
+
+const expOv = portfolioOverrides.experience;
+const siteSettings = portfolioOverrides.siteSettings;
+
+export const experienceData = {
+  ...baseExperienceData,
+  heroSubtitle: expOv?.heroSubtitle || baseExperienceData.heroSubtitle,
+  professionalExperiences: (
+    expOv?.professionalExperiences && expOv.professionalExperiences.length > 0
+      ? expOv.professionalExperiences
+      : baseExperienceData.professionalExperiences
+  ).map((item) => ({
+    ...item,
+    supportingLinks: (item.supportingLinks || [])
+      .map((l) => ({ ...l, url: sanitizeHref(l.url) || '' }))
+      .filter((l) => Boolean(l.url)),
+  })),
+  professionalEmptyState: {
+    heading: expOv?.professionalEmptyState?.heading || baseExperienceData.professionalEmptyState.heading,
+    description:
+      expOv?.professionalEmptyState?.description || baseExperienceData.professionalEmptyState.description,
+  },
+  internshipRecords: (
+    expOv?.internshipRecords && expOv.internshipRecords.length > 0
+      ? expOv.internshipRecords
+      : baseExperienceData.internshipRecords
+  ).map((rec) => ({
+    ...rec,
+    documentationUrl: sanitizeHref(rec.documentationUrl),
+  })),
+  availabilityBadge:
+    siteSettings?.showAvailabilityBadge === false
+      ? null
+      : expOv?.availabilityBadge !== undefined
+        ? expOv.availabilityBadge
+        : baseExperienceData.availabilityBadge,
+  closing: {
+    heading: expOv?.closing?.heading || baseExperienceData.closing.heading,
+    description: expOv?.closing?.description || baseExperienceData.closing.description,
   },
 };

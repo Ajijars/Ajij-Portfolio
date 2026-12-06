@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { ProjectRecord } from '../../data/projects';
 import { ProjectThumbnail } from '../Visuals/ProjectThumbnails';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 interface ProjectDetailsModalProps {
   project: ProjectRecord | null;
@@ -21,14 +22,8 @@ interface ProjectDetailsModalProps {
 }
 
 export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ project, onClose }) => {
-  useEffect(() => {
-    if (!project) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [project, onClose]);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  useDialogA11y(Boolean(project), dialogRef, onClose);
 
   return (
     <AnimatePresence>
@@ -41,6 +36,8 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ projec
           onClick={onClose}
         >
           <motion.div
+            ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"

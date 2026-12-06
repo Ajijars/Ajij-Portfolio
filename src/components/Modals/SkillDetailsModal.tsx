@@ -1,10 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Compass, FolderGit2, Layers, X } from 'lucide-react';
 import { getSkillStage, SkillItem, skillCategories } from '../../data/skills';
 import { projectsData } from '../../data/projects';
 import { SkillIcon } from '../Visuals/SkillIcon';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 interface SkillDetailsModalProps {
   skill: SkillItem | null;
@@ -12,14 +13,8 @@ interface SkillDetailsModalProps {
 }
 
 export const SkillDetailsModal: React.FC<SkillDetailsModalProps> = ({ skill, onClose }) => {
-  useEffect(() => {
-    if (!skill) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [skill, onClose]);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  useDialogA11y(Boolean(skill), dialogRef, onClose);
 
   const relatedProjects = skill
     ? projectsData.filter((p) => skill.relatedProjectSlugs.includes(p.slug))
@@ -42,6 +37,8 @@ export const SkillDetailsModal: React.FC<SkillDetailsModalProps> = ({ skill, onC
           onClick={onClose}
         >
           <motion.div
+            ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-labelledby="skill-modal-title"
