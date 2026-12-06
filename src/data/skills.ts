@@ -1,3 +1,5 @@
+import { applySkillOverrides } from './overrides';
+
 export type SkillCategoryId =
   | 'programming'
   | 'frontend'
@@ -93,7 +95,7 @@ export const skillCategories: SkillCategoryMeta[] = [
   },
 ];
 
-export const skillsData: SkillItem[] = [
+export const baseSkillsData: SkillItem[] = [
   // A. Programming Languages
   {
     id: 'c',
@@ -601,3 +603,5 @@ export const currentlyExploringSkills: ExploringSkillTopic[] = [
     note: 'Core cloud compute, storage, and deployment fundamentals',
   },
 ];
+
+export const skillsData: SkillItem[] = applySkillOverrides(baseSkillsData);

@@ -1,3 +1,5 @@
+import { applyAchievementOverrides } from './overrides';
+
 export type AchievementCategory =
   | 'Competitions & Hackathons'
   | 'Technical Certifications'
@@ -106,7 +108,7 @@ export const categoryOverviews: CategoryOverview[] = [
  * Upload real image/PDF certificates into `public/certificates/` and set
  * `certificateFilePath`, `certificateId`, and `verificationUrl` when ready.
  */
-export const achievementsData: CredentialRecord[] = [
+export const baseAchievementsData: CredentialRecord[] = [
   {
     id: 'data-sprint-2026',
     title: 'National Finalist – DATA SPRINT 2026',
@@ -251,3 +253,5 @@ export const learningMilestones: LearningMilestone[] = [
     note: 'Ongoing exploration across Python, LangChain, AWS, and Azure',
   },
 ];
+
+export const achievementsData: CredentialRecord[] = applyAchievementOverrides(baseAchievementsData);

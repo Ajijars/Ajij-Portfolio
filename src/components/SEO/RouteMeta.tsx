@@ -63,6 +63,10 @@ const staticRouteMeta: Record<string, MetaEntry> = {
     description:
       'Contact Ajij Shaikh for technical discussions, collaborations, project ideas, or internship opportunities.',
   },
+  '/admin': {
+    title: 'Portfolio Admin | Ajij Shaikh',
+    description: 'Private admin portal for managing Ajij Shaikh portfolio content.',
+  },
 };
 
 function upsertMetaTag(attrName: 'name' | 'property', attrValue: string, content: string) {
@@ -114,11 +118,16 @@ export const RouteMeta: React.FC = () => {
       };
     }
 
+    const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/');
     const isNotFound = meta.title.startsWith('404 —') || meta.title.startsWith('Project Not Found');
 
     document.title = meta.title;
     upsertMetaTag('name', 'description', meta.description);
-    upsertMetaTag('name', 'robots', isNotFound ? 'noindex, follow' : 'index, follow');
+    upsertMetaTag(
+      'name',
+      'robots',
+      isAdminRoute ? 'noindex, nofollow' : isNotFound ? 'noindex, follow' : 'index, follow',
+    );
     upsertMetaTag('property', 'og:title', meta.title);
     upsertMetaTag('property', 'og:description', meta.description);
     upsertMetaTag('property', 'og:url', window.location.href);

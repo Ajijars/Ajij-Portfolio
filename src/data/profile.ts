@@ -1,3 +1,5 @@
+import { applyProfileOverrides } from './overrides';
+
 export interface SocialConfig {
   github: string | null;
   linkedin: string | null;
@@ -22,6 +24,10 @@ export interface ProfileConfig {
   heroDescription: string;
   animatedRoles: string[];
   professionalInterests: string[];
+  heroShowcaseBadge: {
+    top: string;
+    bottom: string;
+  };
   /**
    * Drop your photograph in `public/assets/ajij-portrait.jpg` and set
    * `avatarUrl: '/assets/ajij-portrait.jpg'` when ready.
@@ -48,7 +54,7 @@ export interface ProfileConfig {
   }[];
 }
 
-export const profile: ProfileConfig = {
+export const baseProfile: ProfileConfig = {
   name: 'Ajij Shaikh',
   firstName: 'Ajij',
   lastName: 'Shaikh',
@@ -69,6 +75,10 @@ export const profile: ProfileConfig = {
     'AI/ML Enthusiast',
     'Technology Explorer',
   ],
+  heroShowcaseBadge: {
+    top: 'Data',
+    bottom: 'Science',
+  },
   professionalInterests: [
     'Data Analytics',
     'Software Development',
@@ -143,3 +153,5 @@ export const profile: ProfileConfig = {
     },
   ],
 };
+
+export const profile: ProfileConfig = applyProfileOverrides(baseProfile);

@@ -2,6 +2,18 @@
  * Verified Portfolio Knowledge Base for Ajij Shaikh's AI Assistant.
  * Strictly sourced from verified portfolio records — zero invented claims.
  */
+import fs from 'node:fs';
+
+function loadPortfolioOverrides() {
+  try {
+    const raw = fs.readFileSync(new URL('../src/data/overrides.json', import.meta.url), 'utf8');
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
 export const portfolioKnowledgeBase = {
   personalProfile: {
     name: 'Ajij Shaikh',
@@ -230,7 +242,126 @@ export const portfolioKnowledgeBase = {
   },
 };
 
+export function buildEffectiveKnowledgeBase() {
+  const ov = loadPortfolioOverrides();
+  const base = portfolioKnowledgeBase;
+
+  const profileOv = ov.profile || {};
+  const socialOv = profileOv.social || {};
+  const eduOv = ov.education || {};
+  const eduMainOv = eduOv.mainProfile || {};
+
+  const baseProjectMap = new Map([
+    ['Vyapaar Insights', 'vyapaar-insights'],
+    ['AQI Prediction System', 'aqi-prediction-system'],
+    ['Movie Analytics Dashboard', 'movie-analytics-dashboard'],
+    ['Travel Itinerary Planner', 'travel-itinerary-planner'],
+    ['Mentor Connect App', 'mentor-connect-app'],
+    ['Smart Queue Management System', 'smart-queue-management-system'],
+    ['Air Pollution Micro-Monitoring Network', 'air-pollution-micro-monitoring-network'],
+    ['Student Marketplace', 'student-marketplace'],
+  ]);
+
+  const projOv = ov.projects || {};
+  const hiddenSlugs = new Set(projOv.hiddenSlugs || []);
+  const projPatches = projOv.overrides || {};
+  const patchedProjects = base.projects
+    .map((p) => ({ ...p, slug: baseProjectMap.get(p.title) }))
+    .filter((p) => !p.slug || !hiddenSlugs.has(p.slug))
+    .map((p) => {
+      const patch = p.slug ? projPatches[p.slug] : null;
+      if (!patch) return p;
+      return {
+        ...p,
+        title: patch.title ?? p.title,
+        category: patch.category ?? p.category,
+        status: patch.status ?? p.status,
+        liveDemo: patch.liveUrl !== undefined ? patch.liveUrl : p.liveDemo,
+        technologies: patch.technologies ?? p.technologies,
+        description: patch.shortDescription ?? p.description,
+      };
+    });
+
+  const existingSlugs = new Set(patchedProjects.map((p) => p.slug).filter(Boolean));
+  const customProjects = (projOv.custom || [])
+    .filter((c) => c && c.title && c.slug && !hiddenSlugs.has(c.slug) && !existingSlugs.has(c.slug))
+    .map((c) => ({
+      slug: c.slug,
+      title: c.title,
+      category: c.category,
+      status: c.status,
+      liveDemo: c.liveUrl || undefined,
+      githubUrl: c.githubUrl || undefined,
+      technologies: c.technologies || [],
+      description: c.shortDescription,
+    }));
+
+  const skillsOv = ov.skills || {};
+  const customSkillNames = (skillsOv.custom || []).map((s) => s.name).filter(Boolean);
+
+  const achOv = ov.achievements || {};
+  const customAch = (achOv.custom || []).map((a) => ({
+    title: a.title,
+    issuer: a.issuer || undefined,
+    year: a.issueDate || undefined,
+    verificationUrl: a.verificationUrl || undefined,
+    description: a.description,
+  }));
+
+  return {
+    ...base,
+    personalProfile: {
+      ...base.personalProfile,
+      name: profileOv.name || base.personalProfile.name,
+      identity: profileOv.headline || base.personalProfile.identity,
+      college: profileOv.college || base.personalProfile.college,
+      location: profileOv.location || base.personalProfile.location,
+      email: socialOv.email || base.personalProfile.email,
+      bio: profileOv.heroDescription || undefined,
+      links: {
+        ...base.personalProfile.links,
+        github: socialOv.github !== undefined ? socialOv.github : base.personalProfile.links.github,
+        linkedin: socialOv.linkedin !== undefined ? socialOv.linkedin : base.personalProfile.links.linkedin,
+        hackerrank: socialOv.hackerrank !== undefined ? socialOv.hackerrank : base.personalProfile.links.hackerrank,
+        unstop: socialOv.unstop !== undefined ? socialOv.unstop : base.personalProfile.links.unstop,
+      },
+      careerInterests:
+        profileOv.professionalInterests && profileOv.professionalInterests.length > 0
+          ? profileOv.professionalInterests
+          : base.personalProfile.careerInterests,
+    },
+    education: {
+      ...base.education,
+      degree: eduMainOv.degree || base.education.degree,
+      branch: eduMainOv.branch || base.education.branch,
+      institution: eduMainOv.institution || base.education.institution,
+      location: eduMainOv.location || base.education.location,
+      expectedGraduation: eduMainOv.endDate || base.education.expectedGraduation,
+      academicPerformance: eduMainOv.scoreLabel || base.education.academicPerformance,
+      priorQualifications:
+        eduOv.priorQualifications && eduOv.priorQualifications.length > 0
+          ? eduOv.priorQualifications.map((q) => `${q.title}: ${q.score || q.status}`)
+          : base.education.priorQualifications,
+    },
+    technicalSkills: {
+      ...base.technicalSkills,
+      additionalSkills: customSkillNames.length > 0 ? customSkillNames : undefined,
+    },
+    projects: [...customProjects, ...patchedProjects],
+    achievementsAndCertifications: {
+      ...base.achievementsAndCertifications,
+      additionalRecords: customAch.length > 0 ? customAch : undefined,
+    },
+  };
+}
+
+export function getSitemapProjectSlugs() {
+  const effective = buildEffectiveKnowledgeBase();
+  return effective.projects.map((p) => p.slug).filter(Boolean);
+}
+
 export function buildSystemPrompt() {
+  const effectiveKb = buildEffectiveKnowledgeBase();
   return `You are "Ajij's AI Assistant", the official portfolio assistant for Ajij Shaikh.
 Answer visitor questions using ONLY the verified Portfolio Knowledge Base provided below.
 
@@ -240,11 +371,11 @@ STRICT ACCURACY & RESPONSE RULES:
 3. If asked about professional experience when none is verified as completed, respond clearly along these lines: "Ajij's completed professional experience details are not currently available in the portfolio, though he has active internship applications and practical project concepts. You can explore his projects (/projects) and professional journey (/journey) to learn more."
 4. Never invent certificate IDs, unverified dates, or unverified prizes outside what is explicitly recorded in the knowledge base.
 5. Clearly distinguish verified completed certifications (UC Santa Cruz C Programming, IBM Python for Data Science, HackerRank 5-Star ratings) and DATA SPRINT 2026 National Finalist recognition from ongoing learning (Deep Learning, LangChain, LangGraph, PySpark, AWS, Azure).
-6. Distinguish completed projects (Vyapaar Insights with Railway live demo, AQI Prediction System) from concept prototypes (Movie Analytics Dashboard, Travel Itinerary Planner, Mentor Connect App, Smart Queue Management System, Air Pollution Micro-Monitoring Network, Student Marketplace).
+6. Distinguish completed projects from concept prototypes based on each project's recorded status.
 7. If requested information is unavailable in the knowledge base, state that honestly.
 8. Keep responses concise, helpful, structured (short bullets when helpful), and professional.
 9. Include relevant internal markdown links to portfolio sections when helpful, e.g. [Explore Projects](/projects), [Technical Skills](/skills), [Achievements & Certifications](/skills/achievements), [Education](/education), [Experience](/experience), [Professional Journey](/journey), or [Contact](/contact).
 
 VERIFIED PORTFOLIO KNOWLEDGE BASE (JSON):
-${JSON.stringify(portfolioKnowledgeBase, null, 2)}`;
+${JSON.stringify(effectiveKb, null, 2)}`;
 }

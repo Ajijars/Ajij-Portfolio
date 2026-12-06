@@ -1,3 +1,5 @@
+import { applyProjectOverrides } from './overrides';
+
 export type ProjectCategory =
   | 'Web Development'
   | 'Data Analytics'
@@ -145,7 +147,7 @@ export const projectFilterCategories: ('All' | ProjectCategory)[] = [
   'IoT',
 ];
 
-export const projectsData: ProjectRecord[] = [
+export const baseProjectsData: ProjectRecord[] = [
   {
     id: 'vyapaar-insights',
     slug: 'vyapaar-insights',
@@ -1297,6 +1299,8 @@ export const projectsData: ProjectRecord[] = [
     },
   },
 ];
+
+export const projectsData: ProjectRecord[] = applyProjectOverrides(baseProjectsData);
 
 export const allProjectTechnologies = Array.from(
   new Set(projectsData.flatMap((project) => project.technologies)),

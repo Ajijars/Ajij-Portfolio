@@ -1,4 +1,5 @@
 import { profile } from './profile';
+import { portfolioOverrides } from './overrides';
 
 export type InquiryType =
   | 'General Inquiry'
@@ -58,8 +59,9 @@ export const contactConfig = {
     return profile.social.unstop;
   },
   closing: {
-    heading: 'Have Something in Mind?',
+    heading: portfolioOverrides.contactClosing?.heading || 'Have Something in Mind?',
     description:
+      portfolioOverrides.contactClosing?.description ||
       "Let's discuss ideas, explore opportunities and build something meaningful.",
   },
 };

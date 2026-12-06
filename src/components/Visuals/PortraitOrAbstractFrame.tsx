@@ -318,9 +318,11 @@ export const PortraitOrAbstractFrame: React.FC<PortraitOrAbstractFrameProps> = (
               <BarChart3 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </span>
             <div className="text-left leading-tight">
-              <div className="text-[10px] font-bold text-[var(--color-text)] sm:text-[11px]">Data</div>
+              <div className="text-[10px] font-bold text-[var(--color-text)] sm:text-[11px]">
+                {profile.heroShowcaseBadge.top}
+              </div>
               <div className="text-[10px] font-semibold text-[var(--color-text-secondary)] sm:text-[11px]">
-                Science
+                {profile.heroShowcaseBadge.bottom}
               </div>
             </div>
           </motion.div>

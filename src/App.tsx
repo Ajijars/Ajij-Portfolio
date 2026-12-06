@@ -51,6 +51,9 @@ const ContactPage = lazy(() =>
 const NotFoundPage = lazy(() =>
   import('./pages/NotFound/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
 );
+const AdminPage = lazy(() =>
+  import('./pages/Admin/AdminPage').then((m) => ({ default: m.AdminPage })),
+);
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -92,6 +95,7 @@ const AnimatedRoutes: React.FC = () => {
             <Route path="/journey" element={<JourneyPage />} />
             <Route path="/ask-ai" element={<AskAIPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/admin" element={<AdminPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>

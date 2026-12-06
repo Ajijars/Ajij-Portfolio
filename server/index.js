@@ -2,7 +2,8 @@ import 'dotenv/config';
 import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildSystemPrompt } from './knowledgeBase.js';
+import { buildSystemPrompt, getSitemapProjectSlugs } from './knowledgeBase.js';
+import { createAdminRouter } from './adminRoutes.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -29,6 +30,9 @@ app.use((_, res, next) => {
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   next();
 });
+
+// Mount /api/admin before global 32kb parser so /api/admin/content & PDF upload enforce tailored limits
+app.use('/api/admin', createAdminRouter());
 
 app.use(express.json({ limit: '32kb' }));
 
@@ -555,18 +559,12 @@ app.get('/api/health', (_, res) => {
 // Dynamic XML sitemap using actual request origin (zero fabricated domains)
 app.get('/sitemap.xml', (req, res) => {
   const origin = `${req.protocol}://${req.get('host')}`;
+  const projectRoutes = getSitemapProjectSlugs().map((slug) => `/projects/${slug}`);
   const paths = [
     '/',
     '/about',
     '/projects',
-    '/projects/vyapaar-insights',
-    '/projects/aqi-prediction-system',
-    '/projects/movie-analytics-dashboard',
-    '/projects/travel-itinerary-planner',
-    '/projects/mentor-connect-app',
-    '/projects/smart-queue-management-system',
-    '/projects/air-pollution-micro-monitoring-network',
-    '/projects/student-marketplace',
+    ...projectRoutes,
     '/skills',
     '/skills/achievements',
     '/education',

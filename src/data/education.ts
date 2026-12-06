@@ -1,3 +1,5 @@
+import { portfolioOverrides } from './overrides';
+
 export type AcademicProgressionStatus = 'Completed Progression' | 'Current Level' | 'Upcoming';
 
 export type LearningActivityCategory =
@@ -66,7 +68,7 @@ export interface BeyondClassroomTopic {
   summary: string;
 }
 
-export const educationData = {
+export const baseEducationData = {
   heroBadge: 'Academic Journey',
   heroHeading: 'My Education',
   heroSubtitle:
@@ -223,5 +225,28 @@ export const educationData = {
     heading: 'Education Is a Continuous Journey.',
     description:
       'Every new concept and practical experience contributes to my growth as an engineer.',
+  },
+};
+
+const eduOv = portfolioOverrides.education;
+
+export const educationData = {
+  ...baseEducationData,
+  heroSubtitle: eduOv?.heroSubtitle || baseEducationData.heroSubtitle,
+  mainProfile: {
+    ...baseEducationData.mainProfile,
+    ...(eduOv?.mainProfile || {}),
+  },
+  priorQualifications:
+    eduOv?.priorQualifications && eduOv.priorQualifications.length > 0
+      ? eduOv.priorQualifications
+      : baseEducationData.priorQualifications,
+  philosophy: {
+    heading: eduOv?.philosophy?.heading || baseEducationData.philosophy.heading,
+    description: eduOv?.philosophy?.description || baseEducationData.philosophy.description,
+  },
+  closing: {
+    heading: eduOv?.closing?.heading || baseEducationData.closing.heading,
+    description: eduOv?.closing?.description || baseEducationData.closing.description,
   },
 };

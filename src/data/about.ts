@@ -1,3 +1,5 @@
+import { portfolioOverrides } from './overrides';
+
 export interface AboutInfoCard {
   id: string;
   label: string;
@@ -41,7 +43,7 @@ export interface PersonalInterest {
   icon: 'trophy' | 'compass' | 'bookOpen' | 'layers';
 }
 
-export const aboutData = {
+export const baseAboutData = {
   heroBadge: 'About Me',
   heroHeading: 'About Me',
   heroSubtitle: 'Get to know the person behind the projects, ideas and technology.',
@@ -208,5 +210,25 @@ export const aboutData = {
     heading: 'Always Learning. Always Building.',
     description:
       'Every project, experiment and learning experience is another step toward becoming a better engineer.',
+  },
+};
+
+const aboutOv = portfolioOverrides.about;
+
+export const aboutData = {
+  ...baseAboutData,
+  heroSubtitle: aboutOv?.heroSubtitle || baseAboutData.heroSubtitle,
+  introHeading: aboutOv?.introHeading || baseAboutData.introHeading,
+  introParagraphs:
+    aboutOv?.introParagraphs && aboutOv.introParagraphs.length > 0
+      ? aboutOv.introParagraphs
+      : baseAboutData.introParagraphs,
+  infoCards: baseAboutData.infoCards.map((card) => {
+    const patch = aboutOv?.infoCards?.find((c) => c.id === card.id);
+    return patch?.value ? { ...card, value: patch.value } : card;
+  }),
+  closing: {
+    heading: aboutOv?.closing?.heading || baseAboutData.closing.heading,
+    description: aboutOv?.closing?.description || baseAboutData.closing.description,
   },
 };
