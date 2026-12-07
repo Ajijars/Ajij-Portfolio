@@ -41,7 +41,7 @@ export const PortraitOrAbstractFrame: React.FC<PortraitOrAbstractFrameProps> = (
   );
   const useCutout = isDefaultAjijPhoto && !cutoutFailed;
   const resolvedImage = useCutout
-    ? '/assets/ajij-portrait-cutout.png'
+    ? '/assets/ajij-portrait-cutout.png?v=3'
     : profile.avatarUrl || undefined;
 
   return (
