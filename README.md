@@ -1,0 +1,100 @@
+# Ajij Shaikh — Personal Portfolio
+
+Official personal developer portfolio of **Ajij Shaikh (Shaikh Ajij Rafik)**, a Bachelor of Technology (B.Tech) Computer Engineering student at **Sanjivani College of Engineering, Kopargaon**, Maharashtra, India.
+
+[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-ajij--shaikh--portfolio.vercel.app-087443?style=for-the-badge)](https://ajij-shaikh-portfolio.vercel.app/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-ajij--shaikh-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ajij-shaikh)
+[![GitHub](https://img.shields.io/badge/GitHub-Ajijars-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ajijars)
+
+![Ajij Shaikh Portfolio Preview](public/og-image.png)
+
+---
+
+## About
+
+I am **Ajij Shaikh**, pursuing a **B.Tech in Computer Engineering** at **Sanjivani College of Engineering, Kopargaon** (expected graduation: `2028`). Alongside core computer science coursework, I design and build data-driven software systems, interactive web applications, and applied AI/ML tools.
+
+- **Portfolio:** https://ajij-shaikh-portfolio.vercel.app/
+- **LinkedIn:** https://www.linkedin.com/in/ajij-shaikh
+- **GitHub:** https://github.com/Ajijars
+- **Contact Email:** ajijshaikh2005@gmail.com
+
+---
+
+## Education
+
+- **Bachelor of Technology (B.Tech) — Computer Engineering**  
+  Sanjivani College of Engineering, Kopargaon, Maharashtra, India (`2024 – 2028 Expected`)  
+  Academic standing: Distinction with consistent improvement  
+  Relevant coursework: Data Structures & Algorithms, Object-Oriented Programming, Database Management Systems, Computer Networks, Software Engineering
+- **Prior Qualifications:** Higher Secondary Certificate (12th Grade — Grade A), Secondary School Certificate (10th Grade — Grade A+)
+
+---
+
+## Areas of Interest
+
+- Artificial Intelligence & Machine Learning
+- Generative AI, LLMs & Retrieval-Augmented Generation (RAG)
+- Data Analytics & Data Science
+- Full-Stack Web & Software Development
+- Cloud Computing (AWS & Microsoft Azure)
+
+---
+
+## Technical Skills
+
+| Domain | Technologies |
+| :--- | :--- |
+| **Programming Languages** | C, C++, Python, Java, JavaScript, TypeScript, SQL, PHP |
+| **Frontend Development** | HTML, CSS, React, Next.js, Tailwind CSS, Responsive Web Design |
+| **Backend & APIs** | Node.js, Express, FastAPI, PHP, .NET, REST APIs |
+| **Databases & Vector Stores** | MySQL, MongoDB, Firebase, Qdrant |
+| **Data Analytics & Big Data** | Power BI, Tableau, Microsoft Excel, Pandas, NumPy, Exploratory Data Analysis (EDA), PySpark |
+| **AI & Machine Learning** | Scikit-learn, Machine Learning, Deep Learning, Generative AI, LangChain, LangGraph, Ollama (Qwen3 8B) |
+| **Cloud & Tooling** | AWS (Cloud Practitioner Essentials), Microsoft Azure, Docker, Git, GitHub, Vercel, VS Code, Jupyter Notebook |
+
+---
+
+## Featured Projects
+
+| Project | Status | Category | Stack & Highlights |
+| :--- | :--- | :--- | :--- |
+| [**Vyapaar Insights**](https://ajij-shaikh-portfolio.vercel.app/projects/vyapaar-insights) | Completed | AI / ML | Python, Machine Learning, Data Analysis — Business trend & churn forecasting with integrated AI assistant ([Live Demo](https://vyapar-project-production.up.railway.app/)) |
+| [**EurekaX – Local LLM Assistant**](https://ajij-shaikh-portfolio.vercel.app/projects/eurekax-local-llm-assistant) | Completed | AI / ML | Python, FastAPI, Next.js, LangGraph, Qdrant, Ollama — Offline multi-agent RAG assistant with Qwen3 8B and RBAC/guardrails |
+| [**AQI Prediction System**](https://ajij-shaikh-portfolio.vercel.app/projects/aqi-prediction-system) | Completed | AI / ML | Python, Scikit-learn — Time-series air quality preprocessing, feature scaling, and regression modeling |
+| [**Movie Analytics Dashboard**](https://ajij-shaikh-portfolio.vercel.app/projects/movie-analytics-dashboard) | Concept | Data Analytics | Power BI, Data Visualization — Interactive analytics dashboard exploring cinema metrics |
+| [**Travel Itinerary Planner**](https://ajij-shaikh-portfolio.vercel.app/projects/travel-itinerary-planner) | Concept | Python | Python, Geopy — Geolocation-assisted travel planning concept |
+| [**Mentor Connect App**](https://ajij-shaikh-portfolio.vercel.app/projects/mentor-connect-app) | Concept | Web Development | Web Development, Database — Student-senior-alumni mentorship platform concept |
+
+Explore all `9` projects (including *Smart Queue Management System*, *Air Pollution Micro-Monitoring Network*, and *Student Marketplace*) on [ajij-shaikh-portfolio.vercel.app/projects](https://ajij-shaikh-portfolio.vercel.app/projects).
+
+---
+
+## Verified Achievements & Certifications
+
+- **National Finalist – DATA SPRINT 2026**
+- **HackerRank 5-Star Ratings** (C++, Python, MongoDB & SQL) — [Profile](https://hackerrank.com/profile/Its_Ajij_Shaikh)
+- **C for Everyone: Programming Fundamentals** — University of California, Santa Cruz (Coursera)
+- **Python for Data Science, AI & Development** — IBM (Coursera)
+- **Databases and SQL for Data Science with Python** — IBM (Coursera)
+- **AWS Cloud Practitioner Essentials** — Amazon Web Services (Coursera)
+
+*(Experience policy note: No completed internships or formal employment are claimed; active internship applications are tracked transparently on the [Experience page](https://ajij-shaikh-portfolio.vercel.app/experience).)*
+
+---
+
+## Technologies Powering This Portfolio
+
+![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+
+- Multi-route SPA built with **React 19**, **TypeScript**, **React Router 7**, **Tailwind CSS v4**, **Framer Motion**, and **GSAP**.
+- **Technical SEO & AI Discoverability:** Pre-rendered non-JS route metadata shells (`scripts/build-seo.mjs`), Schema.org `@graph` JSON-LD (`Person`, `WebSite`, `ProfilePage`, `BreadcrumbList`, `SoftwareSourceCode`/`CreativeWork`), dynamic `/sitemap.xml`, `robots.txt`, `/llms.txt`, `/llms-full.txt`, Open Graph/Twitter Cards, and IndexNow automation (`npm run indexnow`).
+- **Backend & CMS:** Express API server (`server/index.js`) with optional streaming Ask AI (`/api/ai/chat`), Contact delivery, and an isolated `/admin` GitHub-backed CMS.
+
+See [PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md) for the complete architecture specification, API routes, environment variables, and local setup guide.

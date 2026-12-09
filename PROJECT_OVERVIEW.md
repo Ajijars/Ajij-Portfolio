@@ -2,7 +2,7 @@
 
 ## 1. Executive Summary
 
-A production-hardened, full-stack developer portfolio and GitHub-backed micro-CMS engineered for **Ajij Shaikh** (B.Tech Computer Engineering student at Sanjivani College of Engineering, Kopargaon, Expected Graduation: 2028) designed to run at **\$0/month on Vercel Hobby**.
+A production-hardened, full-stack developer portfolio and GitHub-backed micro-CMS engineered for **Ajij Shaikh (Shaikh Ajij Rafik)** (B.Tech Computer Engineering student at Sanjivani College of Engineering, Kopargaon, Expected Graduation: 2028) designed to run at **\$0/month on Vercel Hobby**.
 
 - **Live Production URL:** https://ajij-shaikh-portfolio.vercel.app
 - **GitHub Repository (`main`):** https://github.com/Ajijars/Ajij-Portfolio
@@ -32,7 +32,7 @@ flowchart TB
     end
     AI["POST /api/ai/chat (SSE Streaming)\nserver/knowledgeBase.js + overrides.json"]
     Contact["POST /api/contact\nResend / Webhook (10 req/15m, 60s Dedupe)"]
-    Sitemap["GET /sitemap.xml & GET /api/health"]
+    Sitemap["GET /sitemap.xml, /llms.txt,\n/llms-full.txt & GET /api/health"]
   end
 
   GitHub["GitHub Contents API\n(Ajijars/Ajij-Portfolio @ main)"]
@@ -47,7 +47,7 @@ flowchart TB
 ```
 
 ### Key Architectural Decisions (`\$0` Vercel Hobby Compatible)
-- **Single Unified Express Function (`api/index.js`):** All API endpoints and `/sitemap.xml` route through `api/index.js`, preserving consistent behavior locally (`npm run server`) and in serverless production. Unknown `/api/*` paths return JSON `404 { errorCode: 'NOT_FOUND' }` before Vercel's catch-all `/(.*) -> /index.html` rewrite.
+- **Single Unified Express Function (`api/index.js`):** All API endpoints, `/sitemap.xml`, `/llms.txt`, and `/llms-full.txt` route through `api/index.js`, preserving consistent behavior locally (`npm run server`) and in serverless production. Unknown `/api/*` paths return JSON `404 { errorCode: 'NOT_FOUND' }` before Vercel Edge CDN SEO shells and the catch-all `/(.*) -> /index.html` rewrite.
 - **Git-as-Database + CDN Assets (`src/data/overrides.json` + `public/*`):** Serverless functions cannot persist writes to local disk, so `/admin` commits structured JSON and binary assets directly to GitHub (`main`), triggering Vercel's free rebuild (~20–45 seconds) and serving static files globally via Vercel CDN.
 - **Why GitHub Contents API vs. Vercel Blob for Photos:** Client-side HTML5 `<canvas>` crops portraits to `800×800` JPEG (~`80–160 KB`) before upload, comfortably below Vercel Serverless Functions' `4.5 MB` payload ceiling. This requires zero extra storage accounts, keeps full Git rollback history, and cache-busts immediately with `?v=<timestamp>`.
 
@@ -76,6 +76,7 @@ flowchart TB
 ## 4. Directory & Module Inventory
 
 ### Root Config & Entrypoints
+- `README.md` — GitHub repository overview (Ajij Shaikh profile, education, technical skills, featured projects, achievements, official links)
 - `index.html` — Default SEO, Open Graph, Twitter Card meta, canonical link, `llms.txt` discovery hint, favicon, Google Fonts (`Plus Jakarta Sans`, `Inter`, `Manrope`, `JetBrains Mono`)
 - `vercel.json` — Production rewrites (`/api/(.*)`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`, optional `INDEXNOW_KEY` `*.txt` -> `/api/index.js`, per-route SEO shells `/_seo/*.html`, `/(.*)` -> `/index.html`) + CDN security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`, `/admin` & `/_seo/*` `X-Robots-Tag: noindex, nofollow`)
 - `api/index.js` — Vercel Serverless entrypoint exporting Express `app`
@@ -161,12 +162,13 @@ Access `/admin` via the discreet **`Admin`** link in the footer (`noindex, nofol
 
 ## 7. Verified Test Coverage (Post-Final-Edit)
 
-- **TypeScript & Bundle:** `npm run typecheck` (`0` errors) and `npm run build` (`2,063` modules, `23.62s`; `index` `94.23 kB` gzip, `AdminPage` isolated chunk `21.49 kB` gzip).
+- **TypeScript & Bundle:** `npm run typecheck` (`0` errors) and `npm run build` (`2,065` modules in `7.48s`; `index` `96.13 kB` gzip, `AdminPage` isolated chunk `21.49 kB` gzip; `scripts/build-seo.mjs` synced `public/llms*.txt` & `dist/llms*.txt` and pre-rendered `21` SEO HTML shells).
+- **SEO, Structured Data, Links & IndexNow Audit:** Verified `19/19` `/sitemap.xml` URLs (`HTTP 200`), `0` broken internal links, `Person` (`alternateName: "Shaikh Ajij Rafik"`), `WebSite`, `ProfilePage`, `BreadcrumbList`, and `SoftwareSourceCode`/`CreativeWork` JSON-LD schemas across routes, `og-image.png` (`1200×630` PNG), `ajij-portrait.jpg` (`800×800` JPEG), IndexNow key check (`200`, `0` secret leaks in JS bundles), and dry-run (`ok: true`).
 - **Admin Security Suite (`verify-admin-api.mjs`):** **13 / 13 checks passed** (unauth `401`, malformed cookie `200`, missing `X-Admin-Action` `403`, cross-origin `403`, `scrypt` cookie flags, `/diagnostics`, `javascript:` URL blocked `400`, SVG/path-traversal upload blocked `400`, valid JPEG magic-byte verification, brute-force `429`).
-- **Full Browser QA (`qa-check.mjs` & `verify-extended-qa.mjs` via Chrome CDP):**
-  - **117 / 117** responsive checks across desktop (`1440×900`, `1366×650` laptop fold), tablet, and mobile: `0` horizontal overflows, `0` duplicate/missing `<h1>`, `0` console errors.
-  - Verified modal `Escape` closing + focus restoration (`focusRestoredOnEsc: true`), `Person` JSON-LD schema, all **12 Admin CMS tabs**, interactive Photo Manager UI, Preview Draft modal, and mobile `/admin` zero-overflow.
-  - **Runtime Note:** External LLM (`GEMINI_API_KEY` / `OPENAI_API_KEY`) and Contact email (`RESEND_API_KEY` + `CONTACT_RECEIVER_EMAIL`) are optional runtime secrets not yet set in Vercel env (`503` honest setup indicators until configured).
+- **Full Browser QA (`qa-check.mjs` via Chrome CDP):**
+  - **117 / 117** responsive checks across desktop (`1920`, `1440`, `1280`, `1024`), tablet (`768`), and mobile (`430`, `390`, `375`, `360`) viewports on all routes: `0` horizontal overflows, `0` duplicate/missing `<h1>`, `0` console errors.
+  - Verified homepage title (`Ajij Shaikh | Computer Engineering Student | AI, ML & Data Science`), `index, follow` / `noindex, follow` (404) / `noindex, nofollow` (`/admin`) robots directives, modal & interactive state transitions, and persistent dark mode.
+  - **Runtime Note:** External LLM (`AI_PROVIDER` + `GEMINI_API_KEY` / `OPENAI_API_KEY`), Contact email (`RESEND_API_KEY` + `CONTACT_RECEIVER_EMAIL`), and GA4 (`VITE_GA_MEASUREMENT_ID`) remain unconfigured in Vercel env (`503` honest setup indicators until set).
 
 ---
 

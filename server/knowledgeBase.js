@@ -17,6 +17,7 @@ function loadPortfolioOverrides() {
 export const portfolioKnowledgeBase = {
   personalProfile: {
     name: 'Ajij Shaikh',
+    fullName: 'Shaikh Ajij Rafik',
     identity: 'AI/ML & Computer Engineering Student',
     college: 'Sanjivani College of Engineering, Kopargaon',
     location: 'Kopargaon, Maharashtra, India',
@@ -432,13 +433,13 @@ export function buildLlmsTxt(origin = '') {
   const lines = [
     `# ${personalProfile.name} Portfolio`,
     '',
-    `> Official personal portfolio website of ${personalProfile.name} (${origin}/) — ${personalProfile.identity} and ${education.degree} in ${education.branch} student at ${education.institution} (${personalProfile.location}). Focused on ${personalProfile.careerInterests.join(', ')}.`,
+    `> Official personal portfolio website of ${personalProfile.name} (${personalProfile.fullName || 'Shaikh Ajij Rafik'}) at ${origin}/ — ${personalProfile.identity} and ${education.degree} in ${education.branch} student at ${education.institution} (${personalProfile.location}). Focused on ${personalProfile.careerInterests.join(', ')}.`,
     '',
     `Website: ${origin}/ | Sitemap: ${origin}/sitemap.xml`,
     '',
     personalProfile.bio || personalProfile.objective,
     '',
-    'Accuracy note: Completed projects and verified Coursera/HackerRank/competition credentials are explicitly distinguished from concept prototypes and active internship applications (no completed internships or formal employment are claimed).',
+    'Accuracy & discovery note: Completed projects and verified Coursera/HackerRank/competition credentials are explicitly distinguished from concept prototypes and active internship applications (no completed internships or formal employment are claimed). This file summarizes verified public portfolio facts only and does not imply guaranteed indexing or search ranking.',
     '',
     '## Core Portfolio Pages',
     '',
@@ -553,7 +554,7 @@ export function buildLlmsFullTxt(origin = '') {
     '',
     '## 1. Profile & Contact',
     '',
-    `- **Name:** ${personalProfile.name}`,
+    `- **Name:** ${personalProfile.name}${personalProfile.fullName ? ` (${personalProfile.fullName})` : ''}`,
     `- **Headline:** ${personalProfile.identity}`,
     `- **Institution:** ${personalProfile.college}`,
     `- **Location:** ${personalProfile.location}`,

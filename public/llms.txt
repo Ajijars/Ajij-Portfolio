@@ -1,12 +1,12 @@
 # Ajij Shaikh Portfolio
 
-> Official personal portfolio website of Ajij Shaikh (https://ajij-shaikh-portfolio.vercel.app/) — AI/ML & Computer Engineering Student and Bachelor of Technology (B.Tech) in Computer Engineering student at Sanjivani College of Engineering, Kopargaon (Kopargaon, Maharashtra, India). Focused on Data Analytics, Software Development, Artificial Intelligence, Machine Learning, Full-Stack Development, Cloud Computing, Data Science.
+> Official personal portfolio website of Ajij Shaikh (Shaikh Ajij Rafik) at https://ajij-shaikh-portfolio.vercel.app/ — AI/ML & Computer Engineering Student and Bachelor of Technology (B.Tech) in Computer Engineering student at Sanjivani College of Engineering, Kopargaon (Kopargaon, Maharashtra, India). Focused on Data Analytics, Software Development, Artificial Intelligence, Machine Learning, Full-Stack Development, Cloud Computing, Data Science.
 
 Website: https://ajij-shaikh-portfolio.vercel.app/ | Sitemap: https://ajij-shaikh-portfolio.vercel.app/sitemap.xml
 
 To become a highly skilled technology engineer capable of building intelligent, scalable, data-driven solutions that solve real-world problems.
 
-Accuracy note: Completed projects and verified Coursera/HackerRank/competition credentials are explicitly distinguished from concept prototypes and active internship applications (no completed internships or formal employment are claimed).
+Accuracy & discovery note: Completed projects and verified Coursera/HackerRank/competition credentials are explicitly distinguished from concept prototypes and active internship applications (no completed internships or formal employment are claimed). This file summarizes verified public portfolio facts only and does not imply guaranteed indexing or search ranking.
 
 ## Core Portfolio Pages
 

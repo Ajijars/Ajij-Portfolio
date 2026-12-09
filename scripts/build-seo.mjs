@@ -17,9 +17,9 @@ const SEO_DIR = path.join(DIST_DIR, '_seo');
 const OVERRIDES_PATH = path.join(ROOT_DIR, 'src/data/overrides.json');
 
 const DEFAULT_ORIGIN = 'https://ajij-shaikh-portfolio.vercel.app';
-const HOME_TITLE = 'Ajij Shaikh | Computer Engineer | Software Developer & AI/ML Enthusiast';
+const HOME_TITLE = 'Ajij Shaikh | Computer Engineering Student | AI, ML & Data Science';
 const HOME_DESCRIPTION =
-  "Explore Ajij Shaikh's portfolio featuring software development, data analytics, artificial intelligence, machine learning, technical projects, and professional interests.";
+  'Official portfolio of Ajij Shaikh (Shaikh Ajij Rafik), B.Tech Computer Engineering student at Sanjivani College of Engineering, Kopargaon focused on AI, ML, Data Science, Software Development, and Cloud Computing.';
 
 function resolveConfiguredOrigin() {
   const raw = String(process.env.SITE_URL || process.env.VITE_SITE_URL || DEFAULT_ORIGIN).trim();
@@ -156,6 +156,7 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
     '@type': 'Person',
     '@id': `${origin}/#person`,
     name: personalProfile.name,
+    alternateName: personalProfile.fullName || 'Shaikh Ajij Rafik',
     url: `${origin}/`,
     ...(personalProfile.email ? { email: `mailto:${personalProfile.email}` } : {}),
     jobTitle: profileOv.subHeadline || 'B.Tech Computer Engineering Student',
@@ -508,14 +509,19 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
               { name: p.title, item: canonicalUrl },
             ]),
             {
-              '@type': p.githubUrl || techs.length > 0 ? 'SoftwareSourceCode' : 'CreativeWork',
+              '@type':
+                p.status === 'Completed' || Boolean(p.githubUrl)
+                  ? 'SoftwareSourceCode'
+                  : 'CreativeWork',
               '@id': `${canonicalUrl}#project`,
               name: p.title,
               description: p.description,
               url: canonicalUrl,
               author: { '@id': `${origin}/#person` },
               keywords: techs.join(', '),
-              ...(techs.length > 0 ? { programmingLanguage: techs } : {}),
+              ...((p.status === 'Completed' || Boolean(p.githubUrl)) && techs.length > 0
+                ? { programmingLanguage: techs }
+                : {}),
               ...(p.githubUrl ? { codeRepository: p.githubUrl } : {}),
               ...(p.liveDemo ? { sameAs: p.liveDemo } : {}),
             },

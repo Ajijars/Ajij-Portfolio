@@ -233,6 +233,7 @@ export const RouteMeta: React.FC = () => {
       '@type': 'Person',
       '@id': `${origin}/#person`,
       name: profile.name,
+      alternateName: 'Shaikh Ajij Rafik',
       url: `${origin}/`,
       ...(profile.social.email ? { email: `mailto:${profile.social.email}` } : {}),
       jobTitle: profile.subHeadline || 'B.Tech Computer Engineering Student',
@@ -306,16 +307,17 @@ export const RouteMeta: React.FC = () => {
     }
 
     if (matchedProject) {
-      const hasSoftwareKeywords = matchedProject.technologies.length > 0;
+      const useSourceCodeSchema =
+        matchedProject.status === 'Completed' || Boolean(matchedProject.githubUrl);
       graph.push({
-        '@type': matchedProject.githubUrl || hasSoftwareKeywords ? 'SoftwareSourceCode' : 'CreativeWork',
+        '@type': useSourceCodeSchema ? 'SoftwareSourceCode' : 'CreativeWork',
         '@id': `${canonicalUrl}#project`,
         name: matchedProject.title,
         description: matchedProject.shortDescription,
         url: canonicalUrl,
         author: { '@id': `${origin}/#person` },
         keywords: matchedProject.technologies.join(', '),
-        ...(matchedProject.technologies.length > 0
+        ...(useSourceCodeSchema && matchedProject.technologies.length > 0
           ? { programmingLanguage: matchedProject.technologies }
           : {}),
         ...(matchedProject.githubUrl ? { codeRepository: matchedProject.githubUrl } : {}),
