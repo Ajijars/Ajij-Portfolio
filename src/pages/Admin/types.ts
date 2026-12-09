@@ -1,5 +1,3 @@
-import type { PortfolioOverrides } from '../../data/overrides';
-
 export type AdminTabId =
   | 'overview'
   | 'profile'
@@ -73,9 +71,4 @@ export interface AdminFeedbackState {
   type: 'success' | 'error';
   text: string;
   commitUrl?: string | null;
-}
-
-export interface AdminSectionProps {
-  overrides: PortfolioOverrides;
-  onChange: (next: PortfolioOverrides) => void;
 }

@@ -192,6 +192,22 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
     })),
   });
 
+  const achievementsRouteBase = {
+    outFile: 'skills/achievements.html',
+    canonicalPath: '/skills/achievements',
+    title: `Achievements & Certifications | ${personalProfile.name}`,
+    description:
+      'Verified milestones, National Finalist DATA SPRINT 2026 recognition, HackerRank 5-star ratings, and Coursera certifications for Ajij Shaikh.',
+    keywords: 'DATA SPRINT 2026, HackerRank 5 Star, Coursera Certifications, IBM Python, AWS Cloud',
+    ogType: 'website',
+    robots: 'index, follow',
+    crumbs: [
+      { name: 'Home', item: `${origin}/` },
+      { name: 'Technical Skills', item: `${origin}/skills` },
+      { name: 'Achievements & Certifications', item: `${origin}/skills/achievements` },
+    ],
+  };
+
   const staticRoutes = [
     {
       outFile: '../index.html',
@@ -253,35 +269,10 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
       robots: 'index, follow',
       breadcrumbName: 'Technical Skills',
     },
+    achievementsRouteBase,
     {
-      outFile: 'skills/achievements.html',
-      canonicalPath: '/skills/achievements',
-      title: `Achievements & Certifications | ${personalProfile.name}`,
-      description:
-        'Verified milestones, National Finalist DATA SPRINT 2026 recognition, HackerRank 5-star ratings, and Coursera certifications for Ajij Shaikh.',
-      keywords: 'DATA SPRINT 2026, HackerRank 5 Star, Coursera Certifications, IBM Python, AWS Cloud',
-      ogType: 'website',
-      robots: 'index, follow',
-      crumbs: [
-        { name: 'Home', item: `${origin}/` },
-        { name: 'Technical Skills', item: `${origin}/skills` },
-        { name: 'Achievements & Certifications', item: `${origin}/skills/achievements` },
-      ],
-    },
-    {
+      ...achievementsRouteBase,
       outFile: 'achievements.html',
-      canonicalPath: '/skills/achievements',
-      title: `Achievements & Certifications | ${personalProfile.name}`,
-      description:
-        'Verified milestones, National Finalist DATA SPRINT 2026 recognition, HackerRank 5-star ratings, and Coursera certifications for Ajij Shaikh.',
-      keywords: 'DATA SPRINT 2026, HackerRank 5 Star, Coursera Certifications, IBM Python, AWS Cloud',
-      ogType: 'website',
-      robots: 'index, follow',
-      crumbs: [
-        { name: 'Home', item: `${origin}/` },
-        { name: 'Technical Skills', item: `${origin}/skills` },
-        { name: 'Achievements & Certifications', item: `${origin}/skills/achievements` },
-      ],
     },
     {
       outFile: 'education.html',

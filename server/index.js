@@ -61,11 +61,27 @@ app.use('/api/admin', createAdminRouter());
 
 app.use(express.json({ limit: '32kb' }));
 
+function parseSafeHttpUrl(rawUrl) {
+  if (typeof rawUrl !== 'string' || !rawUrl.trim()) return null;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if ((parsed.protocol === 'http:' || parsed.protocol === 'https:') && parsed.hostname) {
+      return parsed.toString();
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 function resolveProviderConfig() {
-  const provider = (process.env.AI_PROVIDER || 'gemini').toLowerCase().trim();
+  const explicitProvider = (process.env.AI_PROVIDER || '').toLowerCase().trim();
+  const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
+  const openAiKey = (process.env.OPENAI_API_KEY || '').trim();
+  const provider = explicitProvider || (geminiKey ? 'gemini' : openAiKey ? 'openai' : 'gemini');
 
   if (provider === 'gemini') {
-    const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+    const apiKey = geminiKey;
     const model = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
     return {
       configured: Boolean(apiKey),
@@ -76,7 +92,7 @@ function resolveProviderConfig() {
     };
   }
 
-  const apiKey = (process.env.OPENAI_API_KEY || '').trim();
+  const apiKey = openAiKey;
   const baseUrl = (
     process.env.OPENAI_BASE_URL ||
     (provider === 'groq' ? 'https://api.groq.com/openai/v1' : 'https://api.openai.com/v1')
@@ -171,11 +187,12 @@ function resolveContactTransport() {
     };
   }
 
-  if (webhookUrl) {
+  const validatedWebhookUrl = parseSafeHttpUrl(webhookUrl);
+  if (validatedWebhookUrl) {
     return {
       configured: true,
       transport: 'webhook',
-      webhookUrl,
+      webhookUrl: validatedWebhookUrl,
       requiredEnvVars: ['CONTACT_WEBHOOK_URL'],
     };
   }
@@ -353,7 +370,13 @@ app.post('/api/contact', async (req, res) => {
       }
     }
 
+    recentContactHashes.delete(dedupeKey);
     recentContactHashes.set(dedupeKey, now);
+    while (recentContactHashes.size > MAX_TRACKED_KEYS) {
+      const oldestKey = recentContactHashes.keys().next().value;
+      if (!oldestKey) break;
+      recentContactHashes.delete(oldestKey);
+    }
     return res.status(200).json({
       ok: true,
       message: 'Your message has been delivered successfully.',

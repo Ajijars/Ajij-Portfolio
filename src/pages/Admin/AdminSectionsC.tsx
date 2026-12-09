@@ -26,22 +26,15 @@ import {
 } from '../../data/experience';
 import { baseProfile } from '../../data/profile';
 import type { PortfolioOverrides } from '../../data/overrides';
-import { ConfirmActionButton, Field, INPUT_CLASS } from './AdminPrimitives';
+import { DEFAULT_HOME_DESCRIPTION, DEFAULT_HOME_TITLE } from '../../config/site';
+import {
+  ConfirmActionButton,
+  Field,
+  INPUT_CLASS,
+  splitCsv,
+  splitLines,
+} from './AdminPrimitives';
 import type { AdminDiagnosticsInfo, AdminStatusInfo } from './types';
-
-function splitCsv(val: string): string[] {
-  return val
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
-
-function splitLines(val: string): string[] {
-  return val
-    .split('\n')
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
 
 export const AdminEducationTab: React.FC<{
   overrides: PortfolioOverrides;
@@ -735,10 +728,10 @@ export const AdminSettingsTab: React.FC<{
   return (
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Home Page Browser Tab Title" hint="Default: Ajij Shaikh Portfolio">
+        <Field label="Home Page Browser Tab Title" hint={`Default: ${DEFAULT_HOME_TITLE}`}>
           <input
             type="text"
-            value={s.homeTitle ?? 'Ajij Shaikh Portfolio'}
+            value={s.homeTitle ?? DEFAULT_HOME_TITLE}
             onChange={(e) => setSettings({ homeTitle: e.target.value })}
             className={INPUT_CLASS}
           />
@@ -760,10 +753,7 @@ export const AdminSettingsTab: React.FC<{
       <Field label="Default Meta Description (SEO / Open Graph)">
         <textarea
           rows={2}
-          value={
-            s.siteDescription ??
-            'Personal developer portfolio of Ajij Shaikh — B.Tech Computer Engineering student focused on Data Analytics, AI/ML, Full-Stack Development, and Cloud Computing.'
-          }
+          value={s.siteDescription ?? DEFAULT_HOME_DESCRIPTION}
           onChange={(e) => setSettings({ siteDescription: e.target.value })}
           className={INPUT_CLASS}
         />

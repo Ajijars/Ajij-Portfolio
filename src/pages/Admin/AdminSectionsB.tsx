@@ -29,7 +29,14 @@ import {
   type CredentialStatus,
 } from '../../data/achievements';
 import type { CustomProjectInput, PortfolioOverrides } from '../../data/overrides';
-import { ConfirmActionButton, Field, INPUT_CLASS, moveOrderItem } from './AdminPrimitives';
+import {
+  ConfirmActionButton,
+  Field,
+  INPUT_CLASS,
+  moveOrderItem,
+  splitCsv,
+  splitLines,
+} from './AdminPrimitives';
 
 const PROJECT_CATEGORIES: ProjectCategory[] = [
   'AI / ML',
@@ -82,20 +89,6 @@ const SKILL_FAMILIARITY: SkillFamiliarity[] = [
   'Familiar',
   'Learning',
 ];
-
-function splitCsv(val: string): string[] {
-  return val
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
-
-function splitLines(val: string): string[] {
-  return val
-    .split('\n')
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
 
 function slugify(text: string): string {
   return text

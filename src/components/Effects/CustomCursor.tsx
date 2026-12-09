@@ -23,7 +23,7 @@ export const CustomCursor: React.FC = () => {
       cursorY.set(e.clientY);
       glowX.set(e.clientX);
       glowY.set(e.clientY);
-      if (!visible) setVisible(true);
+      setVisible((prev) => (prev ? prev : true));
 
       const target = e.target as HTMLElement | null;
       if (target) {
@@ -40,7 +40,7 @@ export const CustomCursor: React.FC = () => {
       window.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseleave', onLeave);
     };
-  }, [cursorX, cursorY, glowX, glowY, prefersReduced, visible]);
+  }, [cursorX, cursorY, glowX, glowY, prefersReduced]);
 
   if (!enabled || !visible) return null;
 

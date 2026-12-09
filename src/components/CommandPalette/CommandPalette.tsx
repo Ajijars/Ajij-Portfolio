@@ -240,6 +240,7 @@ export const CommandPalette: React.FC = () => {
               <Search className="h-4 w-4 text-[var(--color-primary)]" />
               <input
                 type="text"
+                aria-label="Search portfolio pages, projects, and skills"
                 data-autofocus
                 autoFocus
                 value={query}

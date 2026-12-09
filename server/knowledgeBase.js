@@ -302,6 +302,7 @@ export function buildEffectiveKnowledgeBase() {
         category: patch.category ?? p.category,
         status: patch.status ?? p.status,
         liveDemo: patch.liveUrl !== undefined ? patch.liveUrl : p.liveDemo,
+        githubUrl: patch.githubUrl !== undefined ? patch.githubUrl : p.githubUrl,
         technologies: patch.technologies ?? p.technologies,
         description: patch.shortDescription ?? p.description,
       };

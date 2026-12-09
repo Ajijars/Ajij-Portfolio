@@ -257,7 +257,7 @@ export function applyProfileOverrides(base: ProfileConfig): ProfileConfig {
   };
 }
 
-export function createProjectRecordFromCustom(item: CustomProjectInput): ProjectRecord {
+function createProjectRecordFromCustom(item: CustomProjectInput): ProjectRecord {
   const slug =
     item.slug
       .toLowerCase()

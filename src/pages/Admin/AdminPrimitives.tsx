@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { Trash2 } from 'lucide-react';
+import { sanitizeHref } from '../../data/overrides';
 
 export const INPUT_CLASS =
   'w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-2 text-sm text-[var(--color-text)] outline-none transition-colors focus:border-[var(--color-primary)]';
-
-export const LABEL_CLASS = 'mb-1.5 block text-xs font-semibold text-[var(--color-text-secondary)]';
 
 interface FieldProps {
   label: string;
@@ -107,14 +106,21 @@ export function fileToBase64(file: File | Blob): Promise<string> {
   });
 }
 
+export function splitCsv(val: string): string[] {
+  return val
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+export function splitLines(val: string): string[] {
+  return val
+    .split('\n')
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 export function isValidOptionalUrl(value: string | null | undefined): boolean {
   if (!value || !value.trim()) return true;
-  const trimmed = value.trim();
-  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
-  try {
-    const parsed = new URL(trimmed);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-  } catch {
-    return false;
-  }
+  return sanitizeHref(value) !== null;
 }

@@ -239,7 +239,23 @@ const URL_KEYS = new Set([
   'unstop',
   'website',
   'link',
+  'youtube',
+  'institutionLogoUrl',
 ]);
+
+const STRICT_BASE64_REGEX = /^[A-Za-z0-9+/]+={0,2}$/;
+
+function decodeStrictBase64(cleanedBase64) {
+  const compact = cleanedBase64.replace(/\s+/g, '');
+  if (!compact || compact.length % 4 === 1 || !STRICT_BASE64_REGEX.test(compact)) {
+    return null;
+  }
+  try {
+    return Buffer.from(compact, 'base64');
+  } catch {
+    return null;
+  }
+}
 
 function deepSanitizeOverrides(input, depth = 0) {
   if (depth > 8) return undefined;
@@ -287,7 +303,11 @@ function deepSanitizeOverrides(input, depth = 0) {
 }
 
 function verifyAdminCsrf(req, res, next) {
-  const host = (req.get('x-forwarded-host') || req.get('host') || '').toLowerCase();
+  const forwardedHost = req.get('x-forwarded-host');
+  const host = String(forwardedHost || req.get('host') || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
   const origin = req.headers.origin;
   const referer = req.headers.referer;
   const fetchSite = String(req.headers['sec-fetch-site'] || '').toLowerCase();
@@ -566,15 +586,26 @@ export function createAdminRouter() {
       ? fs.readdirSync(certDir).filter((f) => !f.startsWith('.')).length
       : 0;
 
-    const aiProvider = (process.env.AI_PROVIDER || 'gemini').toLowerCase().trim();
-    const aiConfigured =
-      aiProvider === 'gemini'
-        ? Boolean((process.env.GEMINI_API_KEY || '').trim())
-        : Boolean((process.env.OPENAI_API_KEY || '').trim());
+    const explicitProvider = (process.env.AI_PROVIDER || '').toLowerCase().trim();
+    const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
+    const openAiKey = (process.env.OPENAI_API_KEY || '').trim();
+    const aiProvider = explicitProvider || (geminiKey ? 'gemini' : openAiKey ? 'openai' : 'gemini');
+    const aiConfigured = aiProvider === 'gemini' ? Boolean(geminiKey) : Boolean(openAiKey);
     const resendConfigured = Boolean(
       (process.env.RESEND_API_KEY || '').trim() && (process.env.CONTACT_RECEIVER_EMAIL || '').trim(),
     );
-    const webhookConfigured = Boolean((process.env.CONTACT_WEBHOOK_URL || '').trim());
+    const rawWebhookUrl = (process.env.CONTACT_WEBHOOK_URL || '').trim();
+    let webhookConfigured = false;
+    if (rawWebhookUrl) {
+      try {
+        const parsedWebhook = new URL(rawWebhookUrl);
+        webhookConfigured =
+          (parsedWebhook.protocol === 'http:' || parsedWebhook.protocol === 'https:') &&
+          Boolean(parsedWebhook.hostname);
+      } catch {
+        webhookConfigured = false;
+      }
+    }
 
     return res.json({
       ok: true,
@@ -773,10 +804,8 @@ export function createAdminRouter() {
       });
     }
 
-    let pdfBuffer;
-    try {
-      pdfBuffer = Buffer.from(cleanedBase64, 'base64');
-    } catch {
+    const pdfBuffer = decodeStrictBase64(cleanedBase64);
+    if (!pdfBuffer) {
       return res.status(400).json({
         errorCode: 'INVALID_INPUT',
         message: 'Invalid base64 encoding.',
@@ -837,10 +866,8 @@ export function createAdminRouter() {
       });
     }
 
-    let imgBuffer;
-    try {
-      imgBuffer = Buffer.from(cleanedBase64, 'base64');
-    } catch {
+    const imgBuffer = decodeStrictBase64(cleanedBase64);
+    if (!imgBuffer) {
       return res.status(400).json({
         errorCode: 'INVALID_INPUT',
         message: 'Invalid base64 encoding.',
@@ -956,10 +983,8 @@ export function createAdminRouter() {
       });
     }
 
-    let fileBuffer;
-    try {
-      fileBuffer = Buffer.from(cleanedBase64, 'base64');
-    } catch {
+    const fileBuffer = decodeStrictBase64(cleanedBase64);
+    if (!fileBuffer) {
       return res.status(400).json({
         errorCode: 'INVALID_INPUT',
         message: 'Invalid base64 encoding.',

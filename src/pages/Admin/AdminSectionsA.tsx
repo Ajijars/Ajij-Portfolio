@@ -22,16 +22,9 @@ import {
   applySkillOverrides,
   type PortfolioOverrides,
 } from '../../data/overrides';
-import { Field, INPUT_CLASS } from './AdminPrimitives';
+import { Field, INPUT_CLASS, splitCsv } from './AdminPrimitives';
 import { PhotoManagerCard } from './PhotoManagerCard';
 import type { AdminDiagnosticsInfo, AdminStatusInfo, AdminTabId } from './types';
-
-function splitCsv(val: string): string[] {
-  return val
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
 
 interface OverviewProps {
   status: AdminStatusInfo;

@@ -97,6 +97,7 @@ function validateDraftOverrides(ov: PortfolioOverrides): string | null {
     ['Profile resume URL', ov.profile?.resumeUrl],
     ['GitHub social URL', ov.profile?.social?.github],
     ['LinkedIn social URL', ov.profile?.social?.linkedin],
+    ['YouTube social URL', ov.profile?.social?.youtube],
     ['HackerRank social URL', ov.profile?.social?.hackerrank],
     ['Unstop social URL', ov.profile?.social?.unstop],
   ];
