@@ -593,26 +593,68 @@ function escapeXml(text) {
     .replace(/'/g, '&apos;');
 }
 
+async function resolveSitemapLastmod() {
+  try {
+    const fs = await import('node:fs');
+    const minValidTs = Date.UTC(2025, 0, 1);
+    const candidates = [];
+    try {
+      const overridesUrl = new URL('../src/data/overrides.json', import.meta.url);
+      const raw = fs.readFileSync(overridesUrl, 'utf8');
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.updatedAt === 'string') {
+        const ts = Date.parse(parsed.updatedAt);
+        if (Number.isFinite(ts) && ts > minValidTs) candidates.push(ts);
+      }
+      const ovMtime = fs.statSync(overridesUrl).mtimeMs;
+      if (Number.isFinite(ovMtime) && ovMtime > minValidTs) candidates.push(ovMtime);
+    } catch {
+      // ignore if overrides.json is missing
+    }
+    try {
+      const serverMtime = fs.statSync(new URL(import.meta.url)).mtimeMs;
+      if (Number.isFinite(serverMtime) && serverMtime > minValidTs) candidates.push(serverMtime);
+    } catch {
+      // ignore
+    }
+    if (candidates.length > 0) {
+      return new Date(Math.max(...candidates)).toISOString().slice(0, 10);
+    }
+  } catch {
+    // omit lastmod cleanly if unreadable
+  }
+  return '';
+}
+
 // Dynamic XML sitemap using sanitized request origin (zero fabricated domains)
-app.get('/sitemap.xml', (req, res) => {
+app.get('/sitemap.xml', async (req, res) => {
   const rawHost = String(req.get('host') || 'localhost').replace(/[^a-zA-Z0-9.:-]/g, '');
   const origin = `${req.protocol === 'https' ? 'https' : 'http'}://${rawHost}`;
-  const projectRoutes = getSitemapProjectSlugs().map((slug) => `/projects/${encodeURIComponent(slug)}`);
-  const paths = [
-    '/',
-    '/about',
-    '/projects',
-    ...projectRoutes,
-    '/skills',
-    '/skills/achievements',
-    '/education',
-    '/experience',
-    '/journey',
-    '/ask-ai',
-    '/contact',
+  const lastmod = await resolveSitemapLastmod();
+  const lastmodXml = lastmod ? `\n    <lastmod>${escapeXml(lastmod)}</lastmod>` : '';
+  const projectEntries = getSitemapProjectSlugs().map((slug) => ({
+    path: `/projects/${encodeURIComponent(slug)}`,
+    changefreq: 'monthly',
+    priority: '0.8',
+  }));
+  const entries = [
+    { path: '/', changefreq: 'weekly', priority: '1.0' },
+    { path: '/about', changefreq: 'monthly', priority: '0.8' },
+    { path: '/projects', changefreq: 'weekly', priority: '0.9' },
+    ...projectEntries,
+    { path: '/skills', changefreq: 'monthly', priority: '0.8' },
+    { path: '/skills/achievements', changefreq: 'monthly', priority: '0.8' },
+    { path: '/education', changefreq: 'monthly', priority: '0.8' },
+    { path: '/experience', changefreq: 'monthly', priority: '0.8' },
+    { path: '/journey', changefreq: 'monthly', priority: '0.8' },
+    { path: '/ask-ai', changefreq: 'monthly', priority: '0.7' },
+    { path: '/contact', changefreq: 'monthly', priority: '0.7' },
   ];
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths
-    .map((p) => `  <url><loc>${escapeXml(`${origin}${p}`)}</loc></url>`)
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries
+    .map(
+      (entry) =>
+        `  <url>\n    <loc>${escapeXml(`${origin}${entry.path}`)}</loc>${lastmodXml}\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`,
+    )
     .join('\n')}\n</urlset>`;
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');

@@ -82,10 +82,10 @@ flowchart TB
 - `.env.example` & `.gitignore` — Clean env template; `.env` & `.env.*` excluded from Git
 
 ### Public Assets (`public/`)
-- `public/favicon.svg`, `public/robots.txt`, `public/assets/Ajij-Shaikh-Resume.pdf`, plus uploaded `public/assets/ajij-portrait.<ext>`, `public/assets/ajij-portrait-cutout.png`, and `public/certificates/*` committed via `/admin`.
+- `public/favicon.svg`, `public/robots.txt` (`Disallow: /admin` + absolute sitemap URL), `public/googleb27369d9d97e146c.html` (Google Search Console verification), `public/assets/Ajij-Shaikh-Resume.pdf`, plus uploaded `public/assets/ajij-portrait.<ext>`, `public/assets/ajij-portrait-cutout.png`, and `public/certificates/*` committed via `/admin`.
 
 ### Backend (`server/`)
-- `server/index.js` — Security headers (`DENY` on `/api/*`, `SAMEORIGIN` on standalone static files), bounded rate limit/dedupe maps, `/api/ai/*` SSE proxy with `25s` timeout, `/api/contact/*` Resend/webhook delivery, `/api/health`, sanitized `/sitemap.xml`, JSON `404` API handler.
+- `server/index.js` — Security headers (`DENY` on `/api/*`, `SAMEORIGIN` on standalone static files), bounded rate limit/dedupe maps, `/api/ai/*` SSE proxy with `25s` timeout, `/api/contact/*` Resend/webhook delivery, `/api/health`, sanitized XML `/sitemap.xml` (`lastmod`, `changefreq`, `priority`, all canonical routes & project slugs), JSON `404` API handler.
 - `server/adminRoutes.js` — Hardened `/api/admin` router with null-prototype `decodeURIComponent`-safe `parseCookies`, `verifyAdminCsrf` (`Sec-Fetch-Site` + `Origin`/`Referer` + `X-Admin-Action: 1`), `scrypt`/`timingSafeEqual` login + 5-fail/15m IP lockout, `deepSanitizeOverrides`, magic-byte asset validators (`/upload-resume`, `/upload-photo`, `/upload-certificate`), `DELETE /photo`, `GET /diagnostics`, and `15s`-timeout GitHub API helper.
 - `server/knowledgeBase.js` — Grounded AI portfolio knowledge base dynamically merging `src/data/overrides.json` (profile, education, projects, skills, achievements, verified vs. application experience separation) with strict zero-fabrication prompt rules.
 

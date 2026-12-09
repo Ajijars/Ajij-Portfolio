@@ -140,6 +140,7 @@ export const RouteMeta: React.FC = () => {
 
     const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/');
     const isNotFound = meta.title.startsWith('404 —') || meta.title.startsWith('Project Not Found');
+    const canonicalPath = pathname === '/achievements' ? '/skills/achievements' : pathname;
 
     document.title = meta.title;
     upsertMetaTag('name', 'description', meta.description);
@@ -150,7 +151,7 @@ export const RouteMeta: React.FC = () => {
     );
     upsertMetaTag('property', 'og:title', meta.title);
     upsertMetaTag('property', 'og:description', meta.description);
-    upsertMetaTag('property', 'og:url', window.location.href);
+    upsertMetaTag('property', 'og:url', `${window.location.origin}${canonicalPath}`);
     if (profile.avatarUrl) {
       const absImage = profile.avatarUrl.startsWith('/')
         ? `${window.location.origin}${profile.avatarUrl}`
@@ -163,7 +164,7 @@ export const RouteMeta: React.FC = () => {
     }
     upsertMetaTag('name', 'twitter:title', meta.title);
     upsertMetaTag('name', 'twitter:description', meta.description);
-    upsertCanonical(`${window.location.origin}${pathname}`);
+    upsertCanonical(`${window.location.origin}${canonicalPath}`);
 
     upsertJsonLd('portfolio-person-schema', {
       '@context': 'https://schema.org',
