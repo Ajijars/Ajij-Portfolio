@@ -28,6 +28,7 @@ import {
   SkillStageFilter,
   skillsData,
 } from '../../data/skills';
+import { profile } from '../../data/profile';
 import { projectsData } from '../../data/projects';
 import { useUI } from '../../context/UIContext';
 import {
@@ -146,7 +147,7 @@ export const SkillsPage: React.FC = () => {
             <Reveal className="lg:col-span-8">
               <span className="glass-badge inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[var(--color-primary)]">
                 <Layers className="h-3.5 w-3.5" />
-                <span>Technical Skills</span>
+                <span>{profile.name} &bull; Technical Stack</span>
               </span>
 
               <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-[var(--color-text)] sm:text-5xl">
@@ -658,6 +659,17 @@ export const SkillsPage: React.FC = () => {
                   className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-6 py-3 text-sm font-semibold text-[var(--color-text)] shadow-[var(--shadow-xs)] transition-all hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
                 >
                   <span>Contact Me</span>
+                </Link>
+              </div>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-[var(--color-text-secondary)]">
+                <Link to="/about" className="transition-colors hover:text-[var(--color-primary)]">
+                  About {profile.name}
+                </Link>
+                <Link to="/experience" className="transition-colors hover:text-[var(--color-primary)]">
+                  Experience &amp; Internships
+                </Link>
+                <Link to="/skills/achievements" className="transition-colors hover:text-[var(--color-primary)]">
+                  Achievements &amp; Certifications
                 </Link>
               </div>
             </div>

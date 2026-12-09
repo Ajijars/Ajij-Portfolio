@@ -29,24 +29,24 @@ const staticRouteMeta: Record<string, MetaEntry> = {
       'Ajij Shaikh, Computer Engineering Student, Software Developer, Data Analyst, AI ML Enthusiast, Portfolio',
   },
   '/about': {
-    title: 'About Me | Ajij Shaikh',
+    title: 'About Ajij Shaikh | Computer Engineering Student & Developer',
     description:
-      'Learn about Ajij Shaikh, his academic background at Sanjivani College of Engineering, Kopargaon, technical interests, and engineering approach.',
+      'Learn about Ajij Shaikh, a B.Tech Computer Engineering student at Sanjivani College of Engineering, Kopargaon focused on Software Development, AI/ML, and Data Analytics.',
     keywords: 'Ajij Shaikh About, Computer Engineering, Sanjivani College of Engineering, Portfolio',
     breadcrumbLabel: 'About Me',
   },
   '/projects': {
-    title: 'Projects | Ajij Shaikh',
+    title: 'Projects | Ajij Shaikh — Software, AI/ML & Data Analytics',
     description:
-      'Explore software builds and concept projects across AI/ML, Generative AI, Data Analytics, Python, Full-Stack Web Development, and IoT.',
+      'Explore software builds and concept projects by Ajij Shaikh across AI/ML, Generative AI, Data Analytics, Python, Full-Stack Web Development, and IoT.',
     keywords: 'Ajij Shaikh Projects, Vyapaar Insights, EurekaX, AQI Prediction, Power BI, Python',
     breadcrumbLabel: 'Projects',
   },
   '/skills': {
-    title: 'Technical Skills | Ajij Shaikh',
+    title: 'Technical Skills | Ajij Shaikh — Python, React, AI/ML & Cloud',
     description:
       'Technologies, programming languages, databases, data analytics tools, AI/ML frameworks, and cloud tools explored by Ajij Shaikh.',
-    keywords: 'Python, SQL, React, TypeScript, Machine Learning, Generative AI, Power BI, AWS',
+    keywords: 'Ajij Shaikh Skills, Python, SQL, React, TypeScript, Machine Learning, Generative AI, Power BI, AWS',
     breadcrumbLabel: 'Technical Skills',
   },
   '/skills/achievements': {
@@ -57,16 +57,16 @@ const staticRouteMeta: Record<string, MetaEntry> = {
     breadcrumbLabel: 'Achievements & Certifications',
   },
   '/education': {
-    title: 'Education | Ajij Shaikh',
+    title: 'Education | Ajij Shaikh — B.Tech CSE, Sanjivani COE Kopargaon',
     description:
-      'Academic progression in B.Tech Computer Engineering at Sanjivani College of Engineering, Kopargaon, and independent technical learning.',
-    keywords: 'B.Tech Computer Engineering, Sanjivani College of Engineering, Coursework, Education',
+      'Academic progression of Ajij Shaikh in B.Tech Computer Engineering at Sanjivani College of Engineering, Kopargaon, and independent technical learning.',
+    keywords: 'Ajij Shaikh Education, B.Tech Computer Engineering, Sanjivani College of Engineering, Coursework',
     breadcrumbLabel: 'Education',
   },
   '/experience': {
-    title: 'Experience | Ajij Shaikh',
+    title: 'Experience | Ajij Shaikh — Technical Projects & Internships',
     description:
-      'Transparent record of practical technical exposure, active internship applications, and professional growth themes.',
+      'Transparent record of Ajij Shaikh’s practical technical exposure, active internship applications, and professional growth themes.',
     keywords: 'Ajij Shaikh Experience, Technical Projects, Internship Tracker, Engineering Growth',
     breadcrumbLabel: 'Experience',
   },

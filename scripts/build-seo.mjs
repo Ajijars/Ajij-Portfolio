@@ -221,9 +221,9 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
     {
       outFile: 'about.html',
       canonicalPath: '/about',
-      title: `About Me | ${personalProfile.name}`,
+      title: `About ${personalProfile.name} | Computer Engineering Student & Developer`,
       description:
-        'Learn about Ajij Shaikh, his academic background at Sanjivani College of Engineering, Kopargaon, technical interests, and engineering approach.',
+        'Learn about Ajij Shaikh, a B.Tech Computer Engineering student at Sanjivani College of Engineering, Kopargaon focused on Software Development, AI/ML, and Data Analytics.',
       keywords: 'Ajij Shaikh About, Computer Engineering, Sanjivani College of Engineering, Portfolio',
       ogType: 'website',
       robots: 'index, follow',
@@ -233,9 +233,9 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
     {
       outFile: 'projects.html',
       canonicalPath: '/projects',
-      title: `Projects | ${personalProfile.name}`,
+      title: `Projects | ${personalProfile.name} — Software, AI/ML & Data Analytics`,
       description:
-        'Explore software builds and concept projects across AI/ML, Generative AI, Data Analytics, Python, Full-Stack Web Development, and IoT.',
+        'Explore software builds and concept projects by Ajij Shaikh across AI/ML, Generative AI, Data Analytics, Python, Full-Stack Web Development, and IoT.',
       keywords: 'Ajij Shaikh Projects, Vyapaar Insights, EurekaX, AQI Prediction, Power BI, Python',
       ogType: 'website',
       robots: 'index, follow',
@@ -244,10 +244,10 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
     {
       outFile: 'skills.html',
       canonicalPath: '/skills',
-      title: `Technical Skills | ${personalProfile.name}`,
+      title: `Technical Skills | ${personalProfile.name} — Python, React, AI/ML & Cloud`,
       description:
         'Technologies, programming languages, databases, data analytics tools, AI/ML frameworks, and cloud tools explored by Ajij Shaikh.',
-      keywords: 'Python, SQL, React, TypeScript, Machine Learning, Generative AI, Power BI, AWS',
+      keywords: 'Ajij Shaikh Skills, Python, SQL, React, TypeScript, Machine Learning, Generative AI, Power BI, AWS',
       ogType: 'website',
       robots: 'index, follow',
       breadcrumbName: 'Technical Skills',
@@ -285,10 +285,10 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
     {
       outFile: 'education.html',
       canonicalPath: '/education',
-      title: `Education | ${personalProfile.name}`,
+      title: `Education | ${personalProfile.name} — B.Tech CSE, Sanjivani COE Kopargaon`,
       description:
-        'Academic progression in B.Tech Computer Engineering at Sanjivani College of Engineering, Kopargaon, and independent technical learning.',
-      keywords: 'B.Tech Computer Engineering, Sanjivani College of Engineering, Coursework, Education',
+        'Academic progression of Ajij Shaikh in B.Tech Computer Engineering at Sanjivani College of Engineering, Kopargaon, and independent technical learning.',
+      keywords: 'Ajij Shaikh Education, B.Tech Computer Engineering, Sanjivani College of Engineering, Coursework',
       ogType: 'website',
       robots: 'index, follow',
       breadcrumbName: 'Education',
@@ -296,9 +296,9 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
     {
       outFile: 'experience.html',
       canonicalPath: '/experience',
-      title: `Experience | ${personalProfile.name}`,
+      title: `Experience | ${personalProfile.name} — Technical Projects & Internships`,
       description:
-        'Transparent record of practical technical exposure, active internship applications, and professional growth themes.',
+        "Transparent record of Ajij Shaikh's practical technical exposure, active internship applications, and professional growth themes.",
       keywords: 'Ajij Shaikh Experience, Technical Projects, Internship Tracker, Engineering Growth',
       ogType: 'website',
       robots: 'index, follow',

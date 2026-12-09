@@ -23,6 +23,7 @@ import {
   ProjectRecord,
   projectsData,
 } from '../../data/projects';
+import { profile } from '../../data/profile';
 import {
   Reveal,
   SwooshUnderline,
@@ -132,7 +133,7 @@ export const ProjectsPage: React.FC = () => {
             <Reveal className="lg:col-span-7">
               <span className="glass-badge inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[var(--color-primary)]">
                 <FolderGit2 className="h-3.5 w-3.5" />
-                <span>My Projects</span>
+                <span>{profile.name} &bull; Portfolio</span>
               </span>
 
               <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-[var(--color-text)] sm:text-5xl">
@@ -582,6 +583,34 @@ export const ProjectsPage: React.FC = () => {
                 >
                   <span>Explore My Skills</span>
                 </Link>
+              </div>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-[var(--color-text-secondary)]">
+                <Link to="/about" className="transition-colors hover:text-[var(--color-primary)]">
+                  About {profile.name}
+                </Link>
+                <Link to="/experience" className="transition-colors hover:text-[var(--color-primary)]">
+                  Experience &amp; Exposure
+                </Link>
+                {profile.social.github && (
+                  <a
+                    href={profile.social.github}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="transition-colors hover:text-[var(--color-primary)]"
+                  >
+                    Repositories on GitHub
+                  </a>
+                )}
+                {profile.social.linkedin && (
+                  <a
+                    href={profile.social.linkedin}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="transition-colors hover:text-[var(--color-primary)]"
+                  >
+                    Connect on LinkedIn
+                  </a>
+                )}
               </div>
             </div>
           </Reveal>

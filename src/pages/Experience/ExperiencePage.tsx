@@ -26,6 +26,7 @@ import {
   experienceData,
   ExperienceStatus,
 } from '../../data/experience';
+import { profile } from '../../data/profile';
 import {
   Reveal,
   SwooshUnderline,
@@ -634,6 +635,17 @@ export const ExperiencePage: React.FC = () => {
                   className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-6 py-3 text-sm font-semibold text-[var(--color-text)] shadow-[var(--shadow-xs)] transition-all hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
                 >
                   <span>Contact Me</span>
+                </Link>
+              </div>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-[var(--color-text-secondary)]">
+                <Link to="/about" className="transition-colors hover:text-[var(--color-primary)]">
+                  About {profile.name}
+                </Link>
+                <Link to="/skills" className="transition-colors hover:text-[var(--color-primary)]">
+                  Technical Skills
+                </Link>
+                <Link to="/education" className="transition-colors hover:text-[var(--color-primary)]">
+                  Education &amp; Coursework
                 </Link>
               </div>
             </div>
