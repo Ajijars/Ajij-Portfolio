@@ -101,7 +101,7 @@ export const baseProfile: ProfileConfig = {
   resumeFileName: 'Ajij-Shaikh-Resume.pdf',
   social: {
     github: 'https://github.com/Ajijars',
-    linkedin: 'https://linkedin.com/in/ajij-shaikh',
+    linkedin: 'https://www.linkedin.com/in/ajij-shaikh',
     youtube: null,
     email: 'ajijshaikh2005@gmail.com',
     hackerrank: 'https://hackerrank.com/profile/Its_Ajij_Shaikh',

@@ -5,6 +5,7 @@ export const Preloader: React.FC = () => {
   const prefersReduced = useReducedMotion();
   const [show, setShow] = useState(() => {
     if (typeof window === 'undefined') return false;
+    if (window.location.pathname !== '/') return false;
     return !window.sessionStorage.getItem('ajij-preloader-seen');
   });
 
@@ -17,7 +18,7 @@ export const Preloader: React.FC = () => {
     const timer = window.setTimeout(() => {
       setShow(false);
       window.sessionStorage.setItem('ajij-preloader-seen', '1');
-    }, 450);
+    }, 180);
     return () => window.clearTimeout(timer);
   }, [prefersReduced, show]);
 
@@ -27,7 +28,7 @@ export const Preloader: React.FC = () => {
         <motion.div
           aria-hidden="true"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.35, ease: 'easeOut' } }}
+          exit={{ opacity: 0, transition: { duration: 0.22, ease: 'easeOut' } }}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--color-bg)]"
         >
           <motion.div

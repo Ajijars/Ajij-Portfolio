@@ -12,6 +12,7 @@ import { Preloader } from './components/Effects/Preloader';
 import { ActionModals } from './components/Modals/ActionModals';
 import { CommandPalette } from './components/CommandPalette/CommandPalette';
 import { RouteMeta } from './components/SEO/RouteMeta';
+import { GoogleAnalytics } from './components/Analytics/GoogleAnalytics';
 
 const HomePage = lazy(() =>
   import('./pages/Home/HomePage').then((m) => ({ default: m.HomePage })),
@@ -112,6 +113,7 @@ export function App() {
           <UIProvider>
             <BrowserRouter>
               <RouteMeta />
+              <GoogleAnalytics />
               <ScrollToTop />
               <Preloader />
               <ScrollProgress />

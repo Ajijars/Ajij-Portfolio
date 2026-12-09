@@ -83,6 +83,8 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ projec
                 <img
                   src={project.screenshots[0]}
                   alt={`${project.title} preview`}
+                  loading="lazy"
+                  decoding="async"
                   className="max-h-72 w-full object-cover"
                 />
               ) : (

@@ -1,0 +1,154 @@
+# Ajij Shaikh — Full Portfolio Dossier
+
+> Concise index: https://ajij-shaikh-portfolio.vercel.app/llms.txt | Website: https://ajij-shaikh-portfolio.vercel.app/
+
+## 1. Profile & Contact
+
+- **Name:** Ajij Shaikh
+- **Headline:** AI/ML & Computer Engineering Student
+- **Institution:** Sanjivani College of Engineering, Kopargaon
+- **Location:** Kopargaon, Maharashtra, India
+- **Email:** ajijshaikh2005@gmail.com
+- **Resume PDF:** https://ajij-shaikh-portfolio.vercel.app/assets/Ajij-Shaikh-Resume.pdf
+- **Career Interests:** Data Analytics, Software Development, Artificial Intelligence, Machine Learning, Full-Stack Development, Cloud Computing, Data Science
+- **Personal Interests:** Cricket, Exploring technology, Learning new programming languages, Building practical projects
+- **Objective:** To become a highly skilled technology engineer capable of building intelligent, scalable, data-driven solutions that solve real-world problems.
+- **GitHub:** https://github.com/Ajijars
+- **LinkedIn:** https://www.linkedin.com/in/ajij-shaikh
+- **HackerRank:** https://hackerrank.com/profile/Its_Ajij_Shaikh
+- **Unstop:** https://unstop.com/u/ajijsha96447
+
+## 2. Education
+
+- **Degree:** Bachelor of Technology (B.Tech) in Computer Engineering
+- **Institution:** Sanjivani College of Engineering, Kopargaon (Kopargaon, Maharashtra, India)
+- **Expected Graduation:** 2028
+- **Academic Performance:** Distinction with consistent improvement
+- **Prior Qualifications:**
+  - Higher Secondary Certificate (12th Grade): Grade A
+  - Secondary School Certificate (10th Grade): Grade A+
+- **Relevant Coursework:** Data Structures & Algorithms, Object-Oriented Programming, Database Management Systems, Computer Networks, Software Engineering
+
+## 3. Technical Skills
+
+- **Programming Languages:** C, C++, Python, Java, JavaScript, TypeScript, SQL, PHP
+- **Frontend Development:** HTML, CSS, JavaScript, TypeScript, React, Next.js, Responsive Web Design
+- **Backend Development:** Node.js, FastAPI, PHP, .NET, REST APIs
+- **Databases:** MySQL, MongoDB, Firebase, Qdrant
+- **Data Analytics:** Power BI, Tableau, Microsoft Excel, Python for Data Analysis, Pandas, NumPy, Exploratory Data Analysis (EDA), SQL, PySpark
+- **AI & Machine Learning:** Machine Learning, Scikit-learn, Deep Learning, Generative AI, LLMs & RAG, Ollama (Qwen3 8B), Data Science, LangChain, LangGraph
+- **Cloud & DevOps:** AWS (Cloud Practitioner Essentials), Microsoft Azure, Docker, Git, GitHub
+- **Development Tools:** Visual Studio Code, Jupyter Notebook, Anaconda, MySQL Workbench, Power BI Desktop
+- **Currently Exploring:** Advanced SQL, Python for Data Science, Power BI, Machine Learning, Generative AI, PySpark, Cloud Technologies (AWS & Azure)
+- **Note:** Proficiency percentages and years of experience are not claimed; topics represent a mix of academic study, project building, and ongoing learning.
+
+## 4. Projects & Case Studies
+
+### Vyapaar Insights
+- **Status:** Completed
+- **Category:** AI / ML
+- **Technologies:** Python, Machine Learning, Data Analysis
+- **Case Study URL:** https://ajij-shaikh-portfolio.vercel.app/projects/vyapaar-insights
+- **Live Demo:** https://vyapar-project-production.up.railway.app/
+- **Overview:** AI-powered system for trend prediction, churn prediction, and business forecasting featuring feature engineering, predictive analytics, and an integrated AI assistant.
+
+### EurekaX – Local LLM Assistant
+- **Status:** Completed
+- **Category:** AI / ML
+- **Technologies:** Python, FastAPI, Next.js, LangGraph, Qdrant, Ollama
+- **Case Study URL:** https://ajij-shaikh-portfolio.vercel.app/projects/eurekax-local-llm-assistant
+- **Overview:** Fully offline enterprise-grade AI assistant combining Ollama (Qwen3 8B), LangChain + BGE embeddings + Qdrant RAG, LangGraph multi-agent system, FastAPI security/RBAC/guardrails, and a Next.js streaming workspace.
+
+### AQI Prediction System
+- **Status:** Completed
+- **Category:** AI / ML
+- **Technologies:** Python, Scikit-learn
+- **Case Study URL:** https://ajij-shaikh-portfolio.vercel.app/projects/aqi-prediction-system
+- **Overview:** Machine learning system for time-series forecasting and air pollution trend prediction using data preprocessing, feature scaling, and regression models.
+
+### Movie Analytics Dashboard
+- **Status:** Concept
+- **Category:** Data Analytics
+- **Technologies:** Power BI, Data Analytics, Data Visualization
+- **Case Study URL:** https://ajij-shaikh-portfolio.vercel.app/projects/movie-analytics-dashboard
+- **Overview:** An interactive Power BI dashboard concept designed to explore movie-related data and present meaningful insights through visual analytics.
+
+### Travel Itinerary Planner
+- **Status:** Concept
+- **Category:** Python
+- **Technologies:** Python, Geopy
+- **Case Study URL:** https://ajij-shaikh-portfolio.vercel.app/projects/travel-itinerary-planner
+- **Overview:** A Python-based travel planning concept designed to help organize travel destinations and itinerary information using geolocation.
+
+### Mentor Connect App
+- **Status:** Concept
+- **Category:** Web Development
+- **Technologies:** Web Development, Database, Application Development
+- **Case Study URL:** https://ajij-shaikh-portfolio.vercel.app/projects/mentor-connect-app
+- **Overview:** A platform concept that connects students with seniors and alumni to encourage mentorship, guidance, and knowledge sharing.
+
+### Smart Queue Management System
+- **Status:** Concept
+- **Category:** Web Development
+- **Technologies:** Software Development, Database, Application Development
+- **Case Study URL:** https://ajij-shaikh-portfolio.vercel.app/projects/smart-queue-management-system
+- **Overview:** A proposed system to improve queue organization and reduce waiting-time friction in service environments.
+
+### Air Pollution Micro-Monitoring Network
+- **Status:** Concept
+- **Category:** IoT
+- **Technologies:** IoT, ESP8266, Sensors, ThingSpeak
+- **Case Study URL:** https://ajij-shaikh-portfolio.vercel.app/projects/air-pollution-micro-monitoring-network
+- **Overview:** An IoT-based project concept focused on monitoring air pollution at a localized level.
+
+### Student Marketplace
+- **Status:** Concept
+- **Category:** Web Development
+- **Technologies:** Web Development, Database, Application Development
+- **Case Study URL:** https://ajij-shaikh-portfolio.vercel.app/projects/student-marketplace
+- **Overview:** A marketplace concept designed to help students discover and exchange useful products or services.
+
+## 5. Achievements & Verified Certifications
+
+- **National Finalist – DATA SPRINT 2026** (2026): Recognized as a National Finalist in DATA SPRINT 2026.
+- **HackerRank 5-Star Ratings (C++, Python, MongoDB & SQL)** — https://hackerrank.com/profile/Its_Ajij_Shaikh
+- **Technical Hackathon Participation & Project Collaboration**: Participated in multiple hackathons and collaborated on real-world project concepts. — https://unstop.com/u/ajijsha96447
+- **C for Everyone: Programming Fundamentals** (University of California, Santa Cruz (Coursera)) — Verify: https://lnkd.in/eccigv79
+- **Python for Data Science, AI & Development** (IBM (Coursera)) — Verify: https://lnkd.in/ef2fk-yt
+- **Databases and SQL for Data Science with Python** (IBM (Coursera)) — Verify: https://coursera.org/share/b947498e019b8f6bd769c0d126d98141
+- **AWS Cloud Practitioner Essentials** (Amazon Web Services (Coursera)) — Verify: https://coursera.org/share/ad1f1d21ba70c3c87982cbf5af897d4c
+
+## 6. Experience & Internship Status
+
+- **Verified Completed Roles / Internships:** None claimed.
+- **Tracked Internship Applications (In Progress, not completed employment):**
+  - Jio (internship application and onboarding-related communication — not verified as completed employment)
+  - Bharat Academix Summer Internship 2026 (application submitted — not verified as completed employment)
+  - AICTE Internship Programs (applications tracked — not verified as completed employment)
+- **Policy Note:** No completed internships or formal employment history are currently verified in the portfolio. Practical exposure comes from academic and concept projects.
+
+## 7. Professional Journey
+
+- 01: Starting Computer Engineering (Sanjivani College of Engineering, Kopargaon)
+- 02: Building Programming Foundations (C, C++, Python, Java)
+- 03: Exploring Web Development (HTML, CSS, JavaScript, React, Node.js)
+- 04: Exploring Data Analytics (Python, SQL, Power BI, Excel)
+- 05: Turning Ideas into Projects (Travel Itinerary Planner, Mentor Connect App, Movie Analytics Dashboard)
+- 06: Exploring Emerging Technologies (Machine Learning, Generative AI, AWS, Azure, IoT)
+- 07: National Finalist – DATA SPRINT 2026
+
+## 8. Canonical Routes
+
+- https://ajij-shaikh-portfolio.vercel.app/
+- https://ajij-shaikh-portfolio.vercel.app/about
+- https://ajij-shaikh-portfolio.vercel.app/projects
+- https://ajij-shaikh-portfolio.vercel.app/skills
+- https://ajij-shaikh-portfolio.vercel.app/skills/achievements
+- https://ajij-shaikh-portfolio.vercel.app/education
+- https://ajij-shaikh-portfolio.vercel.app/experience
+- https://ajij-shaikh-portfolio.vercel.app/journey
+- https://ajij-shaikh-portfolio.vercel.app/ask-ai
+- https://ajij-shaikh-portfolio.vercel.app/contact
+- https://ajij-shaikh-portfolio.vercel.app/llms.txt
+- https://ajij-shaikh-portfolio.vercel.app/llms-full.txt
+- https://ajij-shaikh-portfolio.vercel.app/sitemap.xml

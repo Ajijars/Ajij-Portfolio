@@ -67,31 +67,32 @@ flowchart TB
 - `npm run dev` — Starts Vite dev server with `/api` proxy to `http://127.0.0.1:3001`
 - `npm run server` — Starts Express API server (`node server/index.js`)
 - `npm run typecheck` — Strict TypeScript check (`tsc --noEmit`)
-- `npm run build` — Production TypeScript & Vite bundle (`dist/`) with split chunks (`vendor`, `motion`, `icons`, per-route lazy pages, isolated `AdminPage` chunk)
+- `npm run build` — Production TypeScript, Vite bundle (`dist/`), plus `scripts/build-seo.mjs` (syncs `llms.txt`/`llms-full.txt` and pre-renders per-route SEO/Open Graph/JSON-LD HTML shells into `dist/_seo/`)
 - `npm run hash-password` — CLI generator for salted `scrypt` `ADMIN_PASSWORD_HASH`
+- `npm run indexnow` — Submits changed indexable sitemap URLs to IndexNow (`--dry-run` / `--force` supported)
 
 ---
 
 ## 4. Directory & Module Inventory
 
 ### Root Config & Entrypoints
-- `index.html` — Default SEO/Open Graph meta, favicon, Google Fonts (`Plus Jakarta Sans`, `Inter`, `Manrope`, `JetBrains Mono`)
-- `vercel.json` — Production rewrites (`/api/(.*)` & `/sitemap.xml` -> `/api/index.js`, `/(.*)` -> `/index.html`) + CDN security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `/admin` `X-Robots-Tag: noindex, nofollow`)
+- `index.html` — Default SEO, Open Graph, Twitter Card meta, canonical link, `llms.txt` discovery hint, favicon, Google Fonts (`Plus Jakarta Sans`, `Inter`, `Manrope`, `JetBrains Mono`)
+- `vercel.json` — Production rewrites (`/api/(.*)`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`, optional `INDEXNOW_KEY` `*.txt` -> `/api/index.js`, per-route SEO shells `/_seo/*.html`, `/(.*)` -> `/index.html`) + CDN security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`, `/admin` & `/_seo/*` `X-Robots-Tag: noindex, nofollow`)
 - `api/index.js` — Vercel Serverless entrypoint exporting Express `app`
-- `scripts/hash-password.mjs` — Generates salted 64-byte `scrypt` password hashes
-- `.env.example` & `.gitignore` — Clean env template; `.env` & `.env.*` excluded from Git
+- `scripts/` — `hash-password.mjs` (`scrypt` hashes), `build-seo.mjs` (`llms.txt` / `llms-full.txt` sync + per-route HTML metadata/JSON-LD pre-renderer), `submit-indexnow.mjs` (sitemap-aware IndexNow submitter with `.indexnow-cache.json` dedupe)
+- `.env.example` & `.gitignore` — Clean env template; `.env`, `.env.*`, and `.indexnow-cache.json` excluded from Git
 
 ### Public Assets (`public/`)
-- `public/favicon.svg`, `public/robots.txt` (`Disallow: /admin` + absolute sitemap URL), `public/googleb27369d9d97e146c.html` (Google Search Console verification), `public/assets/Ajij-Shaikh-Resume.pdf`, plus uploaded `public/assets/ajij-portrait.<ext>`, `public/assets/ajij-portrait-cutout.png`, and `public/certificates/*` committed via `/admin`.
+- `public/favicon.svg`, `public/og-image.png` (`1200×630` dark-emerald Open Graph preview banner), `public/robots.txt` (`Allow: /`, `Disallow: /admin`, `Disallow: /api/`, absolute sitemap URL), `public/googleb27369d9d97e146c.html` (Google Search Console verification), `public/eb0515e9c2a1dd5cdea5176050ea5eda.txt` (IndexNow verification key), `public/llms.txt` & `public/llms-full.txt` (synced AI discovery guides), `public/assets/Ajij-Shaikh-Resume.pdf`, plus `public/assets/ajij-portrait.<ext>`, `public/assets/ajij-portrait-cutout.png`, and `public/certificates/*`.
 
 ### Backend (`server/`)
-- `server/index.js` — Security headers (`DENY` on `/api/*`, `SAMEORIGIN` on standalone static files), bounded rate limit/dedupe maps, `/api/ai/*` SSE proxy with `25s` timeout, `/api/contact/*` Resend/webhook delivery, `/api/health`, sanitized XML `/sitemap.xml` (`lastmod`, `changefreq`, `priority`, all canonical routes & project slugs), JSON `404` API handler.
+- `server/index.js` — Security headers, configurable `SITE_URL` canonical origin resolver, dynamic `INDEXNOW_KEY` verification handler, `/api/ai/*` SSE proxy (`25s` timeout), `/api/contact/*` mailer, `/api/health`, dynamic `/llms.txt` & `/llms-full.txt`, sanitized XML `/sitemap.xml` (`lastmod`, `changefreq`, `priority`, 19 canonical URLs), local `_seo/*.html` resolver, JSON `404` API handler.
 - `server/adminRoutes.js` — Hardened `/api/admin` router with null-prototype `decodeURIComponent`-safe `parseCookies`, `verifyAdminCsrf` (`Sec-Fetch-Site` + `Origin`/`Referer` + `X-Admin-Action: 1`), `scrypt`/`timingSafeEqual` login + 5-fail/15m IP lockout, `deepSanitizeOverrides`, magic-byte asset validators (`/upload-resume`, `/upload-photo`, `/upload-certificate`), `DELETE /photo`, `GET /diagnostics`, and `15s`-timeout GitHub API helper.
-- `server/knowledgeBase.js` — Grounded AI portfolio knowledge base dynamically merging `src/data/overrides.json` (profile, education, projects, skills, achievements, verified vs. application experience separation) with strict zero-fabrication prompt rules.
+- `server/knowledgeBase.js` — Grounded AI portfolio knowledge base & `buildLlmsTxt`/`buildLlmsFullTxt` generators dynamically merging `src/data/overrides.json` (profile, education, projects, skills, achievements, verified vs. application experience separation) with strict zero-fabrication prompt rules.
 
 ### Frontend Architecture (`src/`)
-- **Core & Hooks:** `App.tsx` (`ErrorBoundary`, `MotionConfig reducedMotion="user"`, `ThemeProvider`, `UIProvider`, `RouteMeta`, skip link, lazy routes), `hooks/useDialogA11y.ts` (modal focus trapping, `Escape` handling, and trigger focus restoration).
-- **UI & Visuals (`src/components/`):** `Navbar.tsx`, `Footer.tsx`, `CommandPalette.tsx` (`Ctrl+K`), `Chat/SafeMarkdown.tsx`, `Modals/` (`ActionModals.tsx`, `ProjectDetailsModal.tsx`, `CertificateViewerModal.tsx` with error fallback, `SkillDetailsModal.tsx`), `Visuals/` (`HeroOrganicBackdrop.tsx` S-shaped folded emerald & translucent mint ribbon backdrop with bottom waves and parallax, `OrganicBlobPortrait.tsx` layered mint/emerald organic shapes + dashed contours + cutout portrait integration, `PortraitOrAbstractFrame.tsx` + `onError` canvas fallback + floating tech badges, `ProjectThumbnails.tsx`, `SkillIcon.tsx`), `SEO/RouteMeta.tsx` (dynamic Open Graph images + JSON-LD `Person` schema).
+- **Core, Config & Hooks:** `config/site.ts` (`SITE_URL` canonical & path normalization), `App.tsx` (`ErrorBoundary`, `MotionConfig reducedMotion="user"`, `ThemeProvider`, `UIProvider`, `RouteMeta`, `GoogleAnalytics`, skip link, lazy routes), `hooks/useDialogA11y.ts` (modal focus trapping, `Escape` handling, and trigger focus restoration).
+- **UI, Analytics & Visuals (`src/components/`):** `Analytics/GoogleAnalytics.tsx` (env-gated GA4 React Router tracker), `SEO/RouteMeta.tsx` (per-route `<title>`, description, keywords, canonicals, Open Graph, Twitter Cards, and Schema.org `@graph` JSON-LD `Person` / `WebSite` / `ProfilePage` / `BreadcrumbList` / `SoftwareSourceCode`), `Navbar.tsx`, `Footer.tsx`, `CommandPalette.tsx` (`Ctrl+K`), `Chat/SafeMarkdown.tsx`, `Modals/` (`ActionModals.tsx`, `ProjectDetailsModal.tsx`, `CertificateViewerModal.tsx`, `SkillDetailsModal.tsx`), `Visuals/` (`HeroOrganicBackdrop.tsx`, `OrganicBlobPortrait.tsx` with eager/high-priority LCP image attributes, `PortraitOrAbstractFrame.tsx`, `ProjectThumbnails.tsx`, `SkillIcon.tsx`).
 - **Data (`src/data/`):** `overrides.json` + `overrides.ts` (`sanitizeHref`, `orderByList`, typed override helpers), `profile.ts`, `about.ts`, `projects.ts` (`9` projects), `skills.ts` (`48` skills across `8` categories), `achievements.ts` (`8` credentials/achievements), `education.ts`, `experience.ts` (verified roles separated strictly from `3` tracked applications), `journey.ts`, `navigation.ts`, `askAI.ts`, `contact.ts`.
 - **Pages (`src/pages/`):** 13 lazy-loaded pages — `Home`, `About`, `Projects`, `ProjectCaseStudy`, `Skills`, `Achievements`, `Education`, `Experience`, `Journey`, `AskAI` (with `AbortController` **Stop** stream cancellation), `Contact`, `NotFound`, and the modular **12-Tab `/admin` CMS** (`AdminPage.tsx`, `AdminLoginCard.tsx`, `PhotoManagerCard.tsx`, `AdminSectionsA.tsx`, `AdminSectionsB.tsx`, `AdminSectionsC.tsx`, `AdminPrimitives.tsx`, `types.ts`).
 
@@ -147,7 +148,14 @@ Access `/admin` via the discreet **`Admin`** link in the footer (`noindex, nofol
 | `POST /api/admin/upload-resume` | Replace `Ajij-Shaikh-Resume.pdf` | Auth + `verifyAdminCsrf` + `4mb` JSON (`%PDF-` <= `2.5 MB`) |
 | `POST /api/admin/upload-photo` & `DELETE /api/admin/photo` | Upload/remove `ajij-portrait.<ext>` | Auth + `verifyAdminCsrf` + `3mb` JSON (JPG/PNG/WebP <= `1.5 MB`) |
 | `POST /api/admin/upload-certificate` | Upload cert to `public/certificates/` | Auth + `verifyAdminCsrf` + `4mb` JSON (PDF/Image <= `2.0 MB`) |
-| `GET /sitemap.xml` & `* /api/*` | Dynamic XML sitemap & API 404 | Host-sanitized XML escaping; JSON `404` for unmapped `/api/*` |
+| `GET /sitemap.xml`, `/llms.txt`, `/llms-full.txt` | Dynamic XML sitemap & LLM context files | Canonical `SITE_URL`-aware output (`application/xml` & `text/plain`) |
+
+### SEO, Bing Webmaster Tools, IndexNow & GA4 Setup
+- **Google Search Console:** Verified via `public/googleb27369d9d97e146c.html`; sitemap `https://ajij-shaikh-portfolio.vercel.app/sitemap.xml` serves `19` canonical URLs.
+- **Bing Webmaster Tools:** Use **Import from Google Search Console** (zero additional tokens needed), or upload `BingSiteAuth.xml` / add `<meta name="msvalidate.01">` cleanly if manual verification is chosen; submit `/sitemap.xml`.
+- **IndexNow:** Public key verification file in `public/eb0515e9c2a1dd5cdea5176050ea5eda.txt` (`HTTP 200`). After production deploy, run `npm run indexnow` (supports `--dry-run` / `--force`). Key rotation via Vercel `INDEXNOW_KEY` env var is also handled dynamically by `server/index.js`.
+- **Google Analytics 4:** Set `VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX` in Vercel when ready (`src/components/Analytics/GoogleAnalytics.tsx` loads zero scripts when unset and deduplicates SPA navigation events).
+- **Custom Domain Switch:** Update `SITE_URL` and `VITE_SITE_URL` env vars (plus `public/robots.txt` Sitemap URL) and rebuild.
 
 ---
 
@@ -173,6 +181,7 @@ Access `/admin` via the discreet **`Admin`** link in the footer (`noindex, nofol
 ### Optional Runtime Variables (`.env.example`)
 - **Ask AI (`/ask-ai`):** `AI_PROVIDER` (`gemini` | `openai` | `groq`), `GEMINI_API_KEY` + `GEMINI_MODEL`, or `OPENAI_API_KEY` + `OPENAI_BASE_URL` + `OPENAI_MODEL`
 - **Contact Form (`/contact`):** (`RESEND_API_KEY` + `CONTACT_RECEIVER_EMAIL` + optional `CONTACT_FROM_EMAIL`) **or** `CONTACT_WEBHOOK_URL`
+- **SEO, Analytics & IndexNow:** `SITE_URL`, `VITE_SITE_URL`, `VITE_GA_MEASUREMENT_ID` (`G-...`), `INDEXNOW_KEY` (optional override for key rotation)
 
 ### Local Development Commands
 ```powershell

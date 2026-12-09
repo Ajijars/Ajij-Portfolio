@@ -15,6 +15,12 @@
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
+    },
+    {
+      "source": "/_seo/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
     }
   ],
   "rewrites": [
@@ -26,6 +32,46 @@
       "source": "/sitemap.xml",
       "destination": "/api/index.js"
     },
+    {
+      "source": "/llms.txt",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/llms-full.txt",
+      "destination": "/api/index.js"
+    },
+    { "source": "/about", "destination": "/_seo/about.html" },
+    { "source": "/about/", "destination": "/_seo/about.html" },
+    { "source": "/projects", "destination": "/_seo/projects.html" },
+    { "source": "/projects/", "destination": "/_seo/projects.html" },
+    { "source": "/projects/vyapaar-insights", "destination": "/_seo/projects/vyapaar-insights.html" },
+    { "source": "/projects/eurekax-local-llm-assistant", "destination": "/_seo/projects/eurekax-local-llm-assistant.html" },
+    { "source": "/projects/aqi-prediction-system", "destination": "/_seo/projects/aqi-prediction-system.html" },
+    { "source": "/projects/movie-analytics-dashboard", "destination": "/_seo/projects/movie-analytics-dashboard.html" },
+    { "source": "/projects/travel-itinerary-planner", "destination": "/_seo/projects/travel-itinerary-planner.html" },
+    { "source": "/projects/mentor-connect-app", "destination": "/_seo/projects/mentor-connect-app.html" },
+    { "source": "/projects/smart-queue-management-system", "destination": "/_seo/projects/smart-queue-management-system.html" },
+    { "source": "/projects/air-pollution-micro-monitoring-network", "destination": "/_seo/projects/air-pollution-micro-monitoring-network.html" },
+    { "source": "/projects/student-marketplace", "destination": "/_seo/projects/student-marketplace.html" },
+    { "source": "/skills", "destination": "/_seo/skills.html" },
+    { "source": "/skills/", "destination": "/_seo/skills.html" },
+    { "source": "/skills/achievements", "destination": "/_seo/skills/achievements.html" },
+    { "source": "/skills/achievements/", "destination": "/_seo/skills/achievements.html" },
+    { "source": "/achievements", "destination": "/_seo/achievements.html" },
+    { "source": "/achievements/", "destination": "/_seo/achievements.html" },
+    { "source": "/education", "destination": "/_seo/education.html" },
+    { "source": "/education/", "destination": "/_seo/education.html" },
+    { "source": "/experience", "destination": "/_seo/experience.html" },
+    { "source": "/experience/", "destination": "/_seo/experience.html" },
+    { "source": "/journey", "destination": "/_seo/journey.html" },
+    { "source": "/journey/", "destination": "/_seo/journey.html" },
+    { "source": "/ask-ai", "destination": "/_seo/ask-ai.html" },
+    { "source": "/ask-ai/", "destination": "/_seo/ask-ai.html" },
+    { "source": "/contact", "destination": "/_seo/contact.html" },
+    { "source": "/contact/", "destination": "/_seo/contact.html" },
+    { "source": "/admin", "destination": "/_seo/admin.html" },
+    { "source": "/admin/", "destination": "/_seo/admin.html" },
+    { "source": "/([a-f0-9]{32,64})\\.txt", "destination": "/api/index.js" },
     {
       "source": "/(.*)",
       "destination": "/index.html"

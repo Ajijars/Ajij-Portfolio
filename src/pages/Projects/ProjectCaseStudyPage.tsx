@@ -190,6 +190,8 @@ export const ProjectCaseStudyPage: React.FC = () => {
                   <img
                     src={project.screenshots[0]}
                     alt={`${project.title} preview`}
+                    loading="eager"
+                    decoding="async"
                     className="max-h-64 w-full rounded-2xl object-cover"
                   />
                 ) : (
@@ -501,6 +503,7 @@ export const ProjectCaseStudyPage: React.FC = () => {
                           src={item.src}
                           alt={item.alt}
                           loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                         />
                         <span className="absolute right-3 bottom-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white opacity-0 transition-opacity group-hover:opacity-100">
@@ -741,6 +744,7 @@ export const ProjectCaseStudyPage: React.FC = () => {
               <img
                 src={lightboxItem.src}
                 alt={lightboxItem.alt}
+                decoding="async"
                 className="max-h-[75vh] w-full rounded-2xl object-contain"
               />
               <p className="mt-3 text-center text-xs font-medium text-[var(--color-text-secondary)]">

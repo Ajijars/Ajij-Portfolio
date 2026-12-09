@@ -138,62 +138,90 @@ export const Footer: React.FC = () => {
               Connect
             </h3>
             <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() =>
-                  handleConfiguredAction(
-                    profile.social.github,
-                    'GitHub',
-                    'src/data/profile.ts → social.github',
-                  )
-                }
-                aria-label="GitHub profile"
-                title={profile.social.github ? 'GitHub' : 'GitHub URL pending configuration'}
-                className={`flex h-10 w-10 items-center justify-center rounded-xl border bg-[var(--color-surface)] shadow-[var(--shadow-xs)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] ${profile.social.github
-                  ? 'border-[var(--color-border)] text-[var(--color-text-secondary)]'
-                  : 'border-dashed border-[var(--color-border)] text-[var(--color-text-muted)]'
-                  }`}
-              >
-                <Github className="h-4 w-4" />
-              </button>
+              {profile.social.github ? (
+                <a
+                  href={profile.social.github}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  aria-label="Ajij Shaikh on GitHub"
+                  title="Ajij Shaikh on GitHub"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-secondary)] shadow-[var(--shadow-xs)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                >
+                  <Github className="h-4 w-4" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleConfiguredAction(
+                      profile.social.github,
+                      'GitHub',
+                      'src/data/profile.ts → social.github',
+                    )
+                  }
+                  aria-label="GitHub profile"
+                  title="GitHub URL pending configuration"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-muted)] shadow-[var(--shadow-xs)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                >
+                  <Github className="h-4 w-4" />
+                </button>
+              )}
 
-              <button
-                type="button"
-                onClick={() =>
-                  handleConfiguredAction(
-                    profile.social.linkedin,
-                    'LinkedIn',
-                    'src/data/profile.ts → social.linkedin',
-                  )
-                }
-                aria-label="LinkedIn profile"
-                title={profile.social.linkedin ? 'LinkedIn' : 'LinkedIn URL pending configuration'}
-                className={`flex h-10 w-10 items-center justify-center rounded-xl border bg-[var(--color-surface)] shadow-[var(--shadow-xs)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] ${profile.social.linkedin
-                  ? 'border-[var(--color-border)] text-[var(--color-text-secondary)]'
-                  : 'border-dashed border-[var(--color-border)] text-[var(--color-text-muted)]'
-                  }`}
-              >
-                <Linkedin className="h-4 w-4" />
-              </button>
+              {profile.social.linkedin ? (
+                <a
+                  href={profile.social.linkedin}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  aria-label="Ajij Shaikh on LinkedIn"
+                  title="Ajij Shaikh on LinkedIn"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-secondary)] shadow-[var(--shadow-xs)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                >
+                  <Linkedin className="h-4 w-4" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleConfiguredAction(
+                      profile.social.linkedin,
+                      'LinkedIn',
+                      'src/data/profile.ts → social.linkedin',
+                    )
+                  }
+                  aria-label="LinkedIn profile"
+                  title="LinkedIn URL pending configuration"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-muted)] shadow-[var(--shadow-xs)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                >
+                  <Linkedin className="h-4 w-4" />
+                </button>
+              )}
 
-              <button
-                type="button"
-                onClick={() =>
-                  handleConfiguredAction(
-                    profile.social.email ? `mailto:${profile.social.email}` : null,
-                    'Email',
-                    'src/data/profile.ts → social.email',
-                  )
-                }
-                aria-label="Send email"
-                title={profile.social.email ? profile.social.email : 'Email address pending configuration'}
-                className={`flex h-10 w-10 items-center justify-center rounded-xl border bg-[var(--color-surface)] shadow-[var(--shadow-xs)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] ${profile.social.email
-                  ? 'border-[var(--color-border)] text-[var(--color-text-secondary)]'
-                  : 'border-dashed border-[var(--color-border)] text-[var(--color-text-muted)]'
-                  }`}
-              >
-                <Mail className="h-4 w-4" />
-              </button>
+              {profile.social.email ? (
+                <a
+                  href={`mailto:${profile.social.email}`}
+                  aria-label="Email Ajij Shaikh"
+                  title={profile.social.email}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-secondary)] shadow-[var(--shadow-xs)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                >
+                  <Mail className="h-4 w-4" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleConfiguredAction(
+                      profile.social.email ? `mailto:${profile.social.email}` : null,
+                      'Email',
+                      'src/data/profile.ts → social.email',
+                    )
+                  }
+                  aria-label="Send email"
+                  title="Email address pending configuration"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-muted)] shadow-[var(--shadow-xs)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                >
+                  <Mail className="h-4 w-4" />
+                </button>
+              )}
             </div>
 
             {!profile.social.github && !profile.social.linkedin && !profile.social.email && (

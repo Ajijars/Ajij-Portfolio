@@ -174,6 +174,8 @@ export const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
                       <img
                         src={safeCertPath}
                         alt={record.title}
+                        loading="lazy"
+                        decoding="async"
                         onError={() => setAssetError(true)}
                         style={{ transform: `scale(${zoom})`, transformOrigin: 'top center' }}
                         className="mx-auto max-h-[380px] rounded-xl object-contain transition-transform duration-200"

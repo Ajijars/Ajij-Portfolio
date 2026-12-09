@@ -23,6 +23,7 @@ import {
   User,
 } from 'lucide-react';
 import { aboutData } from '../../data/about';
+import { profile } from '../../data/profile';
 import { useUI } from '../../context/UIContext';
 import {
   Reveal,
@@ -466,6 +467,37 @@ export const AboutPage: React.FC = () => {
                 >
                   <span>View Technical Skills</span>
                 </Link>
+              </div>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-[var(--color-text-secondary)]">
+                <Link to="/education" className="transition-colors hover:text-[var(--color-primary)]">
+                  Education &amp; Coursework
+                </Link>
+                <Link to="/experience" className="transition-colors hover:text-[var(--color-primary)]">
+                  Experience &amp; Applications
+                </Link>
+                <Link to="/contact" className="transition-colors hover:text-[var(--color-primary)]">
+                  Contact {profile.name}
+                </Link>
+                {profile.social.linkedin && (
+                  <a
+                    href={profile.social.linkedin}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="transition-colors hover:text-[var(--color-primary)]"
+                  >
+                    {profile.name} on LinkedIn
+                  </a>
+                )}
+                {profile.social.github && (
+                  <a
+                    href={profile.social.github}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="transition-colors hover:text-[var(--color-primary)]"
+                  >
+                    {profile.name} on GitHub
+                  </a>
+                )}
               </div>
             </div>
           </Reveal>

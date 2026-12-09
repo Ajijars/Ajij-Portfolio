@@ -7,9 +7,10 @@
     "dev": "vite",
     "server": "node server/index.js",
     "typecheck": "tsc --noEmit",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/build-seo.mjs",
     "preview": "vite preview",
-    "hash-password": "node scripts/hash-password.mjs"
+    "hash-password": "node scripts/hash-password.mjs",
+    "indexnow": "node scripts/submit-indexnow.mjs"
   },
   "dependencies": {
     "dotenv": "^16.4.7",

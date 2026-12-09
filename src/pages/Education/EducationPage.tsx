@@ -133,6 +133,10 @@ export const EducationPage: React.FC = () => {
                     <img
                       src={mainProfile.institutionLogoUrl}
                       alt={mainProfile.institution}
+                      width={64}
+                      height={64}
+                      loading="lazy"
+                      decoding="async"
                       className="h-16 w-16 shrink-0 rounded-2xl border border-[var(--color-border)] bg-white object-contain p-2"
                     />
                   ) : (

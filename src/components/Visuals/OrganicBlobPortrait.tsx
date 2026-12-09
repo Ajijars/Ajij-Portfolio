@@ -161,6 +161,11 @@ export const OrganicBlobPortrait: React.FC<OrganicBlobPortraitProps> = ({
         <img
           src={image}
           alt={alt}
+          width={800}
+          height={800}
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
           onError={onImageError}
           style={{
             objectPosition,

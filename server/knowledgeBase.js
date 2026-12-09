@@ -23,7 +23,7 @@ export const portfolioKnowledgeBase = {
     email: 'ajijshaikh2005@gmail.com',
     links: {
       github: 'https://github.com/Ajijars',
-      linkedin: 'https://linkedin.com/in/ajij-shaikh',
+      linkedin: 'https://www.linkedin.com/in/ajij-shaikh',
       hackerrank: 'https://hackerrank.com/profile/Its_Ajij_Shaikh',
       unstop: 'https://unstop.com/u/ajijsha96447',
     },
@@ -351,6 +351,7 @@ export function buildEffectiveKnowledgeBase() {
       location: profileOv.location || base.personalProfile.location,
       email: socialOv.email || base.personalProfile.email,
       bio: profileOv.heroDescription || undefined,
+      resumeUrl: profileOv.resumeUrl || '/assets/Ajij-Shaikh-Resume.pdf',
       links: {
         ...base.personalProfile.links,
         github: socialOv.github !== undefined ? socialOv.github : base.personalProfile.links.github,
@@ -396,6 +397,291 @@ export function buildEffectiveKnowledgeBase() {
 export function getSitemapProjectSlugs() {
   const effective = buildEffectiveKnowledgeBase();
   return effective.projects.map((p) => p.slug).filter(Boolean);
+}
+
+function toAbsUrl(rawUrl, origin) {
+  const value = String(rawUrl || '').trim();
+  if (!value) return '';
+  if (value.startsWith('/')) return `${origin}${value}`;
+  return value;
+}
+
+function formatLinkItem(title, url, description) {
+  return description ? `- [${title}](${url}): ${description}` : `- [${title}](${url})`;
+}
+
+export function buildLlmsTxt(origin = '') {
+  const kb = buildEffectiveKnowledgeBase();
+  const {
+    personalProfile,
+    education,
+    technicalSkills,
+    projects,
+    achievementsAndCertifications,
+    experience,
+  } = kb;
+  const links = personalProfile.links || {};
+  const resumeHref = toAbsUrl(personalProfile.resumeUrl || '/assets/Ajij-Shaikh-Resume.pdf', origin);
+  const completedProjects = projects.filter(
+    (p) => String(p.status || '').toLowerCase() === 'completed',
+  );
+  const otherProjects = projects.filter(
+    (p) => String(p.status || '').toLowerCase() !== 'completed',
+  );
+
+  const lines = [
+    `# ${personalProfile.name} Portfolio`,
+    '',
+    `> Official personal portfolio website of ${personalProfile.name} (${origin}/) — ${personalProfile.identity} and ${education.degree} in ${education.branch} student at ${education.institution} (${personalProfile.location}). Focused on ${personalProfile.careerInterests.join(', ')}.`,
+    '',
+    `Website: ${origin}/ | Sitemap: ${origin}/sitemap.xml`,
+    '',
+    personalProfile.bio || personalProfile.objective,
+    '',
+    'Accuracy note: Completed projects and verified Coursera/HackerRank/competition credentials are explicitly distinguished from concept prototypes and active internship applications (no completed internships or formal employment are claimed).',
+    '',
+    '## Core Portfolio Pages',
+    '',
+    formatLinkItem('Home', `${origin}/`, 'Portfolio overview, introduction, and primary navigation'),
+    formatLinkItem('About Me', `${origin}/about`, 'Academic background, engineering mindset, and technical focus'),
+    formatLinkItem('Projects', `${origin}/projects`, 'Project catalog across AI/ML, Data Analytics, Python, Web, and IoT'),
+    formatLinkItem('Technical Skills', `${origin}/skills`, 'Languages, analytics tools, AI/ML frameworks, databases, and cloud tools'),
+    formatLinkItem(
+      'Achievements & Certifications',
+      `${origin}/skills/achievements`,
+      'National Finalist DATA SPRINT 2026 recognition, HackerRank 5-star ratings, and Coursera certifications',
+    ),
+    formatLinkItem('Education', `${origin}/education`, `${education.degree} in ${education.branch} progression, coursework, and prior grades`),
+    formatLinkItem('Experience', `${origin}/experience`, 'Transparent separation of verified roles from tracked internship applications'),
+    formatLinkItem('Professional Journey', `${origin}/journey`, 'Chronological learning and project milestones'),
+    formatLinkItem('Ask AI', `${origin}/ask-ai`, 'Interactive assistant grounded in verified portfolio records'),
+    formatLinkItem('Contact', `${origin}/contact`, 'Direct contact form and verified public channels'),
+    formatLinkItem('Resume (PDF)', resumeHref, 'Curriculum vitae PDF document'),
+    formatLinkItem('Full LLM Context (llms-full.txt)', `${origin}/llms-full.txt`, 'Complete single-file Markdown dossier with all technical details'),
+    formatLinkItem('XML Sitemap', `${origin}/sitemap.xml`, 'Canonical public URLs for search indexing'),
+    '',
+    '## Education',
+    '',
+    `- **Degree:** ${education.degree} in ${education.branch}`,
+    `- **Institution:** ${education.institution} (${education.location}), Expected ${education.expectedGraduation}`,
+    `- **Academic Performance:** ${education.academicPerformance}`,
+    `- **Relevant Coursework:** ${education.relevantCoursework.join(', ')}`,
+    '',
+    '## Technical Skills',
+    '',
+    `- **Programming Languages:** ${technicalSkills.programmingLanguages.join(', ')}`,
+    `- **Web Development:** Frontend (${technicalSkills.frontendDevelopment.join(', ')}); Backend (${technicalSkills.backendDevelopment.join(', ')})`,
+    `- **Databases:** ${technicalSkills.databases.join(', ')}`,
+    `- **Data Analytics:** ${technicalSkills.dataAnalytics.join(', ')}`,
+    `- **AI & Machine Learning:** ${technicalSkills.aiAndMachineLearning.join(', ')}`,
+    `- **Cloud & DevOps:** ${technicalSkills.cloudAndDevOps.join(', ')}`,
+    `- **Tools:** ${technicalSkills.developmentTools.join(', ')}`,
+    '',
+  ];
+
+  if (completedProjects.length > 0) {
+    lines.push('## Completed Projects', '');
+    for (const p of completedProjects) {
+      const caseUrl = p.slug ? `${origin}/projects/${encodeURIComponent(p.slug)}` : `${origin}/projects`;
+      const tech = Array.isArray(p.technologies) && p.technologies.length > 0 ? ` [${p.technologies.join(', ')}]` : '';
+      const demo = p.liveDemo ? ` Live demo: ${toAbsUrl(p.liveDemo, origin)}.` : '';
+      lines.push(formatLinkItem(p.title, caseUrl, `${p.category}${tech} — ${p.description}${demo}`));
+    }
+    lines.push('');
+  }
+
+  if (otherProjects.length > 0) {
+    lines.push('## Project Concepts & Prototypes', '');
+    for (const p of otherProjects) {
+      const caseUrl = p.slug ? `${origin}/projects/${encodeURIComponent(p.slug)}` : `${origin}/projects`;
+      const tech = Array.isArray(p.technologies) && p.technologies.length > 0 ? ` [${p.technologies.join(', ')}]` : '';
+      lines.push(formatLinkItem(p.title, caseUrl, `${p.category} (${p.status})${tech} — ${p.description}`));
+    }
+    lines.push('');
+  }
+
+  lines.push('## Achievements & Certifications', '');
+  for (const ach of achievementsAndCertifications.verifiedAchievements) {
+    lines.push(`- ${ach.title}${ach.year ? ` (${ach.year})` : ''}`);
+  }
+  for (const cert of achievementsAndCertifications.verifiedCertifications) {
+    lines.push(`- ${cert.title} — ${cert.issuer}`);
+  }
+
+  lines.push('', '## Professional Experience', '');
+  if (experience.verifiedEmploymentOrCompletedInternships.length > 0) {
+    for (const role of experience.verifiedEmploymentOrCompletedInternships) {
+      lines.push(`- ${typeof role === 'string' ? role : role.role}`);
+    }
+  } else {
+    lines.push(`- ${experience.policyNote}`);
+  }
+  lines.push('');
+
+  const optionalLinks = [];
+  if (links.github) optionalLinks.push(formatLinkItem('GitHub', links.github, 'Code repositories and projects'));
+  if (links.linkedin) optionalLinks.push(formatLinkItem('LinkedIn', links.linkedin, 'Professional profile'));
+  if (links.hackerrank) optionalLinks.push(formatLinkItem('HackerRank', links.hackerrank, '5-Star ratings in C++, Python, MongoDB & SQL'));
+  if (links.unstop) optionalLinks.push(formatLinkItem('Unstop', links.unstop, 'Competitions & hackathon profile'));
+  if (links.youtube) optionalLinks.push(formatLinkItem('YouTube', links.youtube, 'YouTube channel'));
+
+  if (optionalLinks.length > 0) {
+    lines.push('## Optional', '', ...optionalLinks, '');
+  }
+
+  return `${lines.join('\n').trim()}\n`;
+}
+
+export function buildLlmsFullTxt(origin = '') {
+  const kb = buildEffectiveKnowledgeBase();
+  const {
+    personalProfile,
+    education,
+    technicalSkills,
+    projects,
+    achievementsAndCertifications,
+    experience,
+    professionalJourney,
+  } = kb;
+  const links = personalProfile.links || {};
+  const resumeHref = toAbsUrl(personalProfile.resumeUrl || '/assets/Ajij-Shaikh-Resume.pdf', origin);
+
+  const lines = [
+    `# ${personalProfile.name} — Full Portfolio Dossier`,
+    '',
+    `> Concise index: ${origin}/llms.txt | Website: ${origin}/`,
+    '',
+    '## 1. Profile & Contact',
+    '',
+    `- **Name:** ${personalProfile.name}`,
+    `- **Headline:** ${personalProfile.identity}`,
+    `- **Institution:** ${personalProfile.college}`,
+    `- **Location:** ${personalProfile.location}`,
+    `- **Email:** ${personalProfile.email}`,
+    `- **Resume PDF:** ${resumeHref}`,
+    `- **Career Interests:** ${personalProfile.careerInterests.join(', ')}`,
+    `- **Personal Interests:** ${personalProfile.personalInterests.join(', ')}`,
+    `- **Objective:** ${personalProfile.objective}`,
+  ];
+
+  if (personalProfile.bio) lines.push(`- **Summary:** ${personalProfile.bio}`);
+  if (links.github) lines.push(`- **GitHub:** ${links.github}`);
+  if (links.linkedin) lines.push(`- **LinkedIn:** ${links.linkedin}`);
+  if (links.hackerrank) lines.push(`- **HackerRank:** ${links.hackerrank}`);
+  if (links.unstop) lines.push(`- **Unstop:** ${links.unstop}`);
+
+  lines.push(
+    '',
+    '## 2. Education',
+    '',
+    `- **Degree:** ${education.degree} in ${education.branch}`,
+    `- **Institution:** ${education.institution} (${education.location})`,
+    `- **Expected Graduation:** ${education.expectedGraduation}`,
+    `- **Academic Performance:** ${education.academicPerformance}`,
+    '- **Prior Qualifications:**',
+    ...education.priorQualifications.map((q) => `  - ${q}`),
+    `- **Relevant Coursework:** ${education.relevantCoursework.join(', ')}`,
+    '',
+    '## 3. Technical Skills',
+    '',
+    `- **Programming Languages:** ${technicalSkills.programmingLanguages.join(', ')}`,
+    `- **Frontend Development:** ${technicalSkills.frontendDevelopment.join(', ')}`,
+    `- **Backend Development:** ${technicalSkills.backendDevelopment.join(', ')}`,
+    `- **Databases:** ${technicalSkills.databases.join(', ')}`,
+    `- **Data Analytics:** ${technicalSkills.dataAnalytics.join(', ')}`,
+    `- **AI & Machine Learning:** ${technicalSkills.aiAndMachineLearning.join(', ')}`,
+    `- **Cloud & DevOps:** ${technicalSkills.cloudAndDevOps.join(', ')}`,
+    `- **Development Tools:** ${technicalSkills.developmentTools.join(', ')}`,
+    `- **Currently Exploring:** ${technicalSkills.currentlyExploring.join(', ')}`,
+  );
+
+  if (technicalSkills.additionalSkills && technicalSkills.additionalSkills.length > 0) {
+    lines.push(`- **Additional Skills:** ${technicalSkills.additionalSkills.join(', ')}`);
+  }
+  lines.push(`- **Note:** ${technicalSkills.note}`, '', '## 4. Projects & Case Studies', '');
+
+  for (const p of projects) {
+    const caseUrl = p.slug ? `${origin}/projects/${encodeURIComponent(p.slug)}` : `${origin}/projects`;
+    lines.push(`### ${p.title}`);
+    lines.push(`- **Status:** ${p.status}`);
+    lines.push(`- **Category:** ${p.category}`);
+    lines.push(`- **Technologies:** ${(p.technologies || []).join(', ')}`);
+    lines.push(`- **Case Study URL:** ${caseUrl}`);
+    if (p.liveDemo) lines.push(`- **Live Demo:** ${toAbsUrl(p.liveDemo, origin)}`);
+    if (p.githubUrl) lines.push(`- **Repository:** ${toAbsUrl(p.githubUrl, origin)}`);
+    lines.push(`- **Overview:** ${p.description}`);
+    lines.push('');
+  }
+
+  lines.push('## 5. Achievements & Verified Certifications', '');
+  for (const ach of achievementsAndCertifications.verifiedAchievements) {
+    const yearStr = ach.year ? ` (${ach.year})` : '';
+    const urlStr = ach.url ? ` — ${ach.url}` : '';
+    const descStr = ach.description ? `: ${ach.description}` : '';
+    lines.push(`- **${ach.title}**${yearStr}${descStr}${urlStr}`);
+  }
+  for (const cert of achievementsAndCertifications.verifiedCertifications) {
+    const urlStr = cert.verificationUrl ? ` — Verify: ${cert.verificationUrl}` : '';
+    lines.push(`- **${cert.title}** (${cert.issuer})${urlStr}`);
+  }
+  if (achievementsAndCertifications.additionalRecords) {
+    for (const rec of achievementsAndCertifications.additionalRecords) {
+      const issuerStr = rec.issuer ? ` (${rec.issuer})` : '';
+      const yearStr = rec.year ? ` [${rec.year}]` : '';
+      const descStr = rec.description ? `: ${rec.description}` : '';
+      const urlStr = rec.verificationUrl ? ` — ${rec.verificationUrl}` : '';
+      lines.push(`- **${rec.title}**${issuerStr}${yearStr}${descStr}${urlStr}`);
+    }
+  }
+
+  lines.push('', '## 6. Experience & Internship Status', '');
+  if (experience.verifiedEmploymentOrCompletedInternships.length > 0) {
+    lines.push('### Verified Roles & Completed Internships');
+    for (const item of experience.verifiedEmploymentOrCompletedInternships) {
+      if (typeof item === 'string') {
+        lines.push(`- ${item}`);
+      } else {
+        lines.push(`- **${item.role}**${item.organization ? ` at ${item.organization}` : ''}${item.period ? ` (${item.period})` : ''}`);
+      }
+    }
+  } else {
+    lines.push('- **Verified Completed Roles / Internships:** None claimed.');
+  }
+  lines.push('- **Tracked Internship Applications (In Progress, not completed employment):**');
+  for (const appItem of experience.internshipApplicationsInProgress) {
+    if (typeof appItem === 'string') {
+      lines.push(`  - ${appItem}`);
+    } else {
+      lines.push(`  - ${appItem.role || appItem.organization || JSON.stringify(appItem)}`);
+    }
+  }
+  lines.push(`- **Policy Note:** ${experience.policyNote}`, '', '## 7. Professional Journey', '');
+
+  for (const step of professionalJourney) {
+    lines.push(`- ${step}`);
+  }
+
+  lines.push(
+    '',
+    '## 8. Canonical Routes',
+    '',
+    `- ${origin}/`,
+    `- ${origin}/about`,
+    `- ${origin}/projects`,
+    `- ${origin}/skills`,
+    `- ${origin}/skills/achievements`,
+    `- ${origin}/education`,
+    `- ${origin}/experience`,
+    `- ${origin}/journey`,
+    `- ${origin}/ask-ai`,
+    `- ${origin}/contact`,
+    `- ${origin}/llms.txt`,
+    `- ${origin}/llms-full.txt`,
+    `- ${origin}/sitemap.xml`,
+    '',
+  );
+
+  return `${lines.join('\n').trim()}\n`;
 }
 
 export function buildSystemPrompt() {

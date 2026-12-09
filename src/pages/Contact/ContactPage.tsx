@@ -368,7 +368,8 @@ export const ContactPage: React.FC = () => {
                         <a
                           href={contactConfig.linkedin}
                           target="_blank"
-                          rel="noopener noreferrer"
+                          rel="me noopener noreferrer"
+                          aria-label="Ajij Shaikh on LinkedIn"
                           className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-border-emerald)] bg-[var(--color-mint-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-primary)] hover:bg-[var(--color-mint)]"
                         >
                           <span>Visit</span>
@@ -396,7 +397,8 @@ export const ContactPage: React.FC = () => {
                         <a
                           href={contactConfig.github}
                           target="_blank"
-                          rel="noopener noreferrer"
+                          rel="me noopener noreferrer"
+                          aria-label="Ajij Shaikh on GitHub"
                           className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-border-emerald)] bg-[var(--color-mint-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-primary)] hover:bg-[var(--color-mint)]"
                         >
                           <span>View</span>

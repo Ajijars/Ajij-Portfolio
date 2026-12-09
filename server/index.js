@@ -1,8 +1,14 @@
 import 'dotenv/config';
 import express from 'express';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildSystemPrompt, getSitemapProjectSlugs } from './knowledgeBase.js';
+import {
+  buildLlmsFullTxt,
+  buildLlmsTxt,
+  buildSystemPrompt,
+  getSitemapProjectSlugs,
+} from './knowledgeBase.js';
 import { createAdminRouter } from './adminRoutes.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -626,10 +632,47 @@ async function resolveSitemapLastmod() {
   return '';
 }
 
+function resolveRequestOrigin(req) {
+  const rawHost = String(req.get('host') || 'localhost').replace(/[^a-zA-Z0-9.:-]/g, '');
+  const isLocalHost = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(rawHost);
+  const configuredOrigin = String(process.env.SITE_URL || process.env.VITE_SITE_URL || '')
+    .trim()
+    .replace(/\/+$/, '');
+  if (!isLocalHost && /^https?:\/\//i.test(configuredOrigin)) {
+    return configuredOrigin;
+  }
+  return `${req.protocol === 'https' ? 'https' : 'http'}://${rawHost}`;
+}
+
+// Support dynamic IndexNow verification via INDEXNOW_KEY env var in addition to static public/<key>.txt
+app.use((req, res, next) => {
+  const idxKey = String(process.env.INDEXNOW_KEY || '').trim();
+  if (idxKey && /^[a-f0-9-]{8,128}$/i.test(idxKey) && req.method === 'GET' && req.path === `/${idxKey}.txt`) {
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    return res.send(idxKey);
+  }
+  next();
+});
+
+// Dynamic LLM discovery documents grounded in effective verified portfolio knowledge base
+app.get('/llms.txt', (req, res) => {
+  const origin = resolveRequestOrigin(req);
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(buildLlmsTxt(origin));
+});
+
+app.get('/llms-full.txt', (req, res) => {
+  const origin = resolveRequestOrigin(req);
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(buildLlmsFullTxt(origin));
+});
+
 // Dynamic XML sitemap using sanitized request origin (zero fabricated domains)
 app.get('/sitemap.xml', async (req, res) => {
-  const rawHost = String(req.get('host') || 'localhost').replace(/[^a-zA-Z0-9.:-]/g, '');
-  const origin = `${req.protocol === 'https' ? 'https' : 'http'}://${rawHost}`;
+  const origin = resolveRequestOrigin(req);
   const lastmod = await resolveSitemapLastmod();
   const lastmodXml = lastmod ? `\n    <lastmod>${escapeXml(lastmod)}</lastmod>` : '';
   const projectEntries = getSitemapProjectSlugs().map((slug) => ({
@@ -685,9 +728,17 @@ if (process.env.NODE_ENV === 'production' && !process.env.VERCEL) {
       maxAge: '1h',
     }),
   );
-  app.get('*', (_, res) => {
+  app.get('*', (req, res) => {
     res.setHeader('Cache-Control', 'no-cache');
-    res.sendFile(path.join(distDir, 'index.html'));
+    const cleanPath = req.path.length > 1 ? req.path.replace(/\/+$/, '') : '/';
+    if (cleanPath !== '/') {
+      const seoCandidate = path.resolve(distDir, '_seo', `${cleanPath.slice(1)}.html`);
+      const seoRoot = path.resolve(distDir, '_seo');
+      if (seoCandidate.startsWith(`${seoRoot}${path.sep}`) && fs.existsSync(seoCandidate)) {
+        return res.sendFile(seoCandidate);
+      }
+    }
+    return res.sendFile(path.join(distDir, 'index.html'));
   });
 }
 

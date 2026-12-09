@@ -230,6 +230,8 @@ export const AchievementsPage: React.FC = () => {
                       <img
                         src={featuredAchievement.certificateFilePath}
                         alt={featuredAchievement.title}
+                        loading="lazy"
+                        decoding="async"
                         className="max-h-56 w-full rounded-xl object-contain"
                       />
                     ) : (
@@ -387,6 +389,8 @@ export const AchievementsPage: React.FC = () => {
                           <img
                             src={record.certificateFilePath}
                             alt={record.title}
+                            loading="lazy"
+                            decoding="async"
                             className="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                         ) : (
