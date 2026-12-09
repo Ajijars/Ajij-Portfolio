@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { findProjectBySlug } from '../../data/projects';
 import { portfolioOverrides } from '../../data/overrides';
 import { profile } from '../../data/profile';
+import seoDescriptions from '../../data/seoDescriptions.json';
 import {
   DEFAULT_HOME_DESCRIPTION,
   DEFAULT_HOME_TITLE,
@@ -30,70 +31,61 @@ const staticRouteMeta: Record<string, MetaEntry> = {
   },
   '/about': {
     title: 'About Ajij Shaikh | Computer Engineering Student & Developer',
-    description:
-      'Learn about Ajij Shaikh, a B.Tech Computer Engineering student at Sanjivani College of Engineering, Kopargaon focused on Software Development, AI/ML, and Data Analytics.',
+    description: seoDescriptions.routes['/about'],
     keywords: 'Ajij Shaikh About, Computer Engineering, Sanjivani College of Engineering, Portfolio',
     breadcrumbLabel: 'About Me',
   },
   '/projects': {
     title: 'Projects | Ajij Shaikh — Software, AI/ML & Data Analytics',
-    description:
-      'Explore software builds and concept projects by Ajij Shaikh across AI/ML, Generative AI, Data Analytics, Python, Full-Stack Web Development, and IoT.',
+    description: seoDescriptions.routes['/projects'],
     keywords: 'Ajij Shaikh Projects, Vyapaar Insights, EurekaX, AQI Prediction, Power BI, Python',
     breadcrumbLabel: 'Projects',
   },
   '/skills': {
     title: 'Technical Skills | Ajij Shaikh — Python, React, AI/ML & Cloud',
-    description:
-      'Technologies, programming languages, databases, data analytics tools, AI/ML frameworks, and cloud tools explored by Ajij Shaikh.',
+    description: seoDescriptions.routes['/skills'],
     keywords: 'Ajij Shaikh Skills, Python, SQL, React, TypeScript, Machine Learning, Generative AI, Power BI, AWS',
     breadcrumbLabel: 'Technical Skills',
   },
   '/skills/achievements': {
     title: 'Achievements & Certifications | Ajij Shaikh',
-    description:
-      'Verified milestones, National Finalist DATA SPRINT 2026 recognition, HackerRank 5-star ratings, and Coursera certifications for Ajij Shaikh.',
+    description: seoDescriptions.routes['/skills/achievements'],
     keywords: 'DATA SPRINT 2026, HackerRank 5 Star, Coursera Certifications, IBM Python, AWS Cloud',
     breadcrumbLabel: 'Achievements & Certifications',
   },
   '/education': {
     title: 'Education | Ajij Shaikh — B.Tech CSE, Sanjivani COE Kopargaon',
-    description:
-      'Academic progression of Ajij Shaikh in B.Tech Computer Engineering at Sanjivani College of Engineering, Kopargaon, and independent technical learning.',
+    description: seoDescriptions.routes['/education'],
     keywords: 'Ajij Shaikh Education, B.Tech Computer Engineering, Sanjivani College of Engineering, Coursework',
     breadcrumbLabel: 'Education',
   },
   '/experience': {
     title: 'Experience | Ajij Shaikh — Technical Projects & Internships',
-    description:
-      'Transparent record of Ajij Shaikh’s practical technical exposure, active internship applications, and professional growth themes.',
+    description: seoDescriptions.routes['/experience'],
     keywords: 'Ajij Shaikh Experience, Technical Projects, Internship Tracker, Engineering Growth',
     breadcrumbLabel: 'Experience',
   },
   '/journey': {
     title: 'Professional Journey | Ajij Shaikh',
-    description:
-      'Interactive timeline of learning, programming foundations, project development, and milestones.',
+    description: seoDescriptions.routes['/journey'],
     keywords: 'Developer Journey, Learning Timeline, Software Development Milestones',
     breadcrumbLabel: 'Professional Journey',
   },
   '/ask-ai': {
     title: 'Ask AI | Ajij Shaikh',
-    description:
-      'Interactive portfolio AI assistant grounded in verified skills, projects, education, and achievements.',
+    description: seoDescriptions.routes['/ask-ai'],
     keywords: 'Portfolio AI Assistant, Ask AI, Grounded Knowledge Base',
     breadcrumbLabel: 'Ask AI',
   },
   '/contact': {
     title: "Let's Connect | Ajij Shaikh",
-    description:
-      'Contact Ajij Shaikh for technical discussions, collaborations, project ideas, or internship opportunities.',
+    description: seoDescriptions.routes['/contact'],
     keywords: 'Contact Ajij Shaikh, GitHub, LinkedIn, Developer Collaboration',
     breadcrumbLabel: 'Contact',
   },
   '/admin': {
     title: 'Portfolio Admin | Ajij Shaikh',
-    description: 'Private admin portal for managing Ajij Shaikh portfolio content.',
+    description: seoDescriptions.routes['/admin'],
     keywords: 'Portfolio Admin',
   },
 };
@@ -158,9 +150,16 @@ export const RouteMeta: React.FC = () => {
       const slug = canonicalPath.replace('/projects/', '').split('/')[0];
       matchedProject = findProjectBySlug(slug);
       if (matchedProject) {
+        const hasOverrideShortDesc = Boolean(
+          portfolioOverrides.projects?.overrides?.[matchedProject.slug]?.shortDescription?.trim(),
+        );
+        const projectSeoDescriptions: Record<string, string> = seoDescriptions.projects;
+        const projectMetaDescription = hasOverrideShortDesc
+          ? matchedProject.shortDescription
+          : projectSeoDescriptions[matchedProject.slug] || matchedProject.shortDescription;
         meta = {
           title: `${matchedProject.title} — Case Study | ${profile.name}`,
-          description: matchedProject.shortDescription,
+          description: projectMetaDescription,
           keywords: [matchedProject.title, matchedProject.category, ...matchedProject.technologies].join(', '),
           breadcrumbLabel: matchedProject.title,
         };

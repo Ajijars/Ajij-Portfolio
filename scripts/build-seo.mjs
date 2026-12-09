@@ -15,11 +15,12 @@ const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const SEO_DIR = path.join(DIST_DIR, '_seo');
 const OVERRIDES_PATH = path.join(ROOT_DIR, 'src/data/overrides.json');
+const SEO_DESCRIPTIONS_PATH = path.join(ROOT_DIR, 'src/data/seoDescriptions.json');
 
 const DEFAULT_ORIGIN = 'https://ajij-shaikh-portfolio.vercel.app';
 const HOME_TITLE = 'Ajij Shaikh | Computer Engineering Student | AI, ML & Data Science';
-const HOME_DESCRIPTION =
-  'Official portfolio of Ajij Shaikh (Shaikh Ajij Rafik), B.Tech Computer Engineering student at Sanjivani College of Engineering, Kopargaon focused on AI, ML, Data Science, Software Development, and Cloud Computing.';
+const FALLBACK_HOME_DESCRIPTION =
+  'Ajij Shaikh is a B.Tech Computer Engineering student at Sanjivani College of Engineering, focused on AI, ML, data science and software development.';
 
 function resolveConfiguredOrigin() {
   const raw = String(process.env.SITE_URL || process.env.VITE_SITE_URL || DEFAULT_ORIGIN).trim();
@@ -32,6 +33,14 @@ function loadRawOverrides() {
     return JSON.parse(fs.readFileSync(OVERRIDES_PATH, 'utf8'));
   } catch {
     return {};
+  }
+}
+
+function loadSeoDescriptions() {
+  try {
+    return JSON.parse(fs.readFileSync(SEO_DESCRIPTIONS_PATH, 'utf8'));
+  } catch {
+    return { routes: {}, projects: {} };
   }
 }
 
@@ -138,11 +147,14 @@ function wrapCrawlablePage(origin, kb, innerHtml) {
   return `<div style="min-height:100vh;background:#ffffff;color:#0f172a;font-family:system-ui,sans-serif">${buildNavHtml(origin)}<main style="max-width:72rem;margin:0 auto;padding:2rem 1rem;line-height:1.65">${innerHtml}</main>${buildFooterHtml(origin, kb)}</div>`;
 }
 
-function buildRouteConfigs(origin, kb, rawOverrides) {
+function buildRouteConfigs(origin, kb, rawOverrides, seoDescriptions) {
   const { personalProfile, projects } = kb;
+  const routeDescriptions = seoDescriptions.routes || {};
+  const projectDescriptions = seoDescriptions.projects || {};
+  const homeDescription = routeDescriptions['/'] || FALLBACK_HOME_DESCRIPTION;
   const siteSettings = rawOverrides.siteSettings || {};
   const homeTitle = siteSettings.homeTitle?.trim() || HOME_TITLE;
-  const homeDesc = siteSettings.siteDescription?.trim() || HOME_DESCRIPTION;
+  const homeDesc = siteSettings.siteDescription?.trim() || homeDescription;
   const ogImageUrl = `${origin}/og-image.png`;
   const ogImageAlt = `${personalProfile.name} — Computer Engineer | Developer | AI/ML Enthusiast`;
   const siteName = `${personalProfile.name} Portfolio`;
@@ -177,7 +189,7 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
     '@id': `${origin}/#website`,
     name: siteName,
     url: `${origin}/`,
-    description: HOME_DESCRIPTION,
+    description: homeDescription,
     inLanguage: 'en-US',
     author: { '@id': `${origin}/#person` },
   };
@@ -197,6 +209,7 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
     canonicalPath: '/skills/achievements',
     title: `Achievements & Certifications | ${personalProfile.name}`,
     description:
+      routeDescriptions['/skills/achievements'] ||
       'Verified milestones, National Finalist DATA SPRINT 2026 recognition, HackerRank 5-star ratings, and Coursera certifications for Ajij Shaikh.',
     keywords: 'DATA SPRINT 2026, HackerRank 5 Star, Coursera Certifications, IBM Python, AWS Cloud',
     ogType: 'website',
@@ -240,7 +253,8 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
       canonicalPath: '/about',
       title: `About ${personalProfile.name} | Computer Engineering Student & Developer`,
       description:
-        'Learn about Ajij Shaikh, a B.Tech Computer Engineering student at Sanjivani College of Engineering, Kopargaon focused on Software Development, AI/ML, and Data Analytics.',
+        routeDescriptions['/about'] ||
+        'Learn about Ajij Shaikh, a B.Tech Computer Engineering student at Sanjivani College of Engineering, his engineering mindset and technical interests.',
       keywords: 'Ajij Shaikh About, Computer Engineering, Sanjivani College of Engineering, Portfolio',
       ogType: 'website',
       robots: 'index, follow',
@@ -252,6 +266,7 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
       canonicalPath: '/projects',
       title: `Projects | ${personalProfile.name} — Software, AI/ML & Data Analytics`,
       description:
+        routeDescriptions['/projects'] ||
         'Explore software builds and concept projects by Ajij Shaikh across AI/ML, Generative AI, Data Analytics, Python, Full-Stack Web Development, and IoT.',
       keywords: 'Ajij Shaikh Projects, Vyapaar Insights, EurekaX, AQI Prediction, Power BI, Python',
       ogType: 'website',
@@ -263,6 +278,7 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
       canonicalPath: '/skills',
       title: `Technical Skills | ${personalProfile.name} — Python, React, AI/ML & Cloud`,
       description:
+        routeDescriptions['/skills'] ||
         'Technologies, programming languages, databases, data analytics tools, AI/ML frameworks, and cloud tools explored by Ajij Shaikh.',
       keywords: 'Ajij Shaikh Skills, Python, SQL, React, TypeScript, Machine Learning, Generative AI, Power BI, AWS',
       ogType: 'website',
@@ -279,6 +295,7 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
       canonicalPath: '/education',
       title: `Education | ${personalProfile.name} — B.Tech CSE, Sanjivani COE Kopargaon`,
       description:
+        routeDescriptions['/education'] ||
         'Academic progression of Ajij Shaikh in B.Tech Computer Engineering at Sanjivani College of Engineering, Kopargaon, and independent technical learning.',
       keywords: 'Ajij Shaikh Education, B.Tech Computer Engineering, Sanjivani College of Engineering, Coursework',
       ogType: 'website',
@@ -290,6 +307,7 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
       canonicalPath: '/experience',
       title: `Experience | ${personalProfile.name} — Technical Projects & Internships`,
       description:
+        routeDescriptions['/experience'] ||
         "Transparent record of Ajij Shaikh's practical technical exposure, active internship applications, and professional growth themes.",
       keywords: 'Ajij Shaikh Experience, Technical Projects, Internship Tracker, Engineering Growth',
       ogType: 'website',
@@ -301,7 +319,8 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
       canonicalPath: '/journey',
       title: `Professional Journey | ${personalProfile.name}`,
       description:
-        'Interactive timeline of learning, programming foundations, project development, and milestones.',
+        routeDescriptions['/journey'] ||
+        "Explore Ajij Shaikh's developer journey from Computer Engineering foundations through web, data, and AI/ML projects to DATA SPRINT 2026 finalist.",
       keywords: 'Developer Journey, Learning Timeline, Software Development Milestones',
       ogType: 'website',
       robots: 'index, follow',
@@ -312,7 +331,8 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
       canonicalPath: '/ask-ai',
       title: `Ask AI | ${personalProfile.name}`,
       description:
-        'Interactive portfolio AI assistant grounded in verified skills, projects, education, and achievements.',
+        routeDescriptions['/ask-ai'] ||
+        "Ask Ajij Shaikh's portfolio AI assistant about his verified education, technical skills, projects, achievements, and career interests.",
       keywords: 'Portfolio AI Assistant, Ask AI, Grounded Knowledge Base',
       ogType: 'website',
       robots: 'index, follow',
@@ -323,7 +343,8 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
       canonicalPath: '/contact',
       title: `Let's Connect | ${personalProfile.name}`,
       description:
-        'Contact Ajij Shaikh for technical discussions, collaborations, project ideas, or internship opportunities.',
+        routeDescriptions['/contact'] ||
+        'Connect with Ajij Shaikh via the contact form, email, GitHub, or LinkedIn for technical discussions, collaborations, or internship inquiries.',
       keywords: 'Contact Ajij Shaikh, GitHub, LinkedIn, Developer Collaboration',
       ogType: 'website',
       robots: 'index, follow',
@@ -333,7 +354,9 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
       outFile: 'admin.html',
       canonicalPath: '/admin',
       title: `Portfolio Admin | ${personalProfile.name}`,
-      description: 'Private admin portal for managing Ajij Shaikh portfolio content.',
+      description:
+        routeDescriptions['/admin'] ||
+        'Private admin portal for managing Ajij Shaikh portfolio content.',
       keywords: 'Portfolio Admin',
       ogType: 'website',
       robots: 'noindex, nofollow',
@@ -468,12 +491,18 @@ function buildRouteConfigs(origin, kb, rawOverrides) {
       const canonicalUrl = `${origin}${canonicalPath}`;
       const techs = Array.isArray(p.technologies) ? p.technologies : [];
       const title = `${p.title} — Case Study | ${personalProfile.name}`;
+      const hasOverrideShortDesc = Boolean(
+        rawOverrides.projects?.overrides?.[p.slug]?.shortDescription?.trim(),
+      );
+      const metaDescription = hasOverrideShortDesc
+        ? p.description
+        : projectDescriptions[p.slug] || p.description;
       return {
         outFile: `projects/${p.slug}.html`,
         canonicalPath,
         canonicalUrl,
         title,
-        description: p.description,
+        description: metaDescription,
         keywords: [p.title, p.category, ...techs].join(', '),
         ogType: 'article',
         robots: 'index, follow',
@@ -528,6 +557,7 @@ function main() {
   const origin = resolveConfiguredOrigin();
   const kb = buildEffectiveKnowledgeBase();
   const rawOverrides = loadRawOverrides();
+  const seoDescriptions = loadSeoDescriptions();
 
   const llmsTxt = buildLlmsTxt(origin);
   const llmsFullTxt = buildLlmsFullTxt(origin);
@@ -545,7 +575,7 @@ function main() {
   fs.writeFileSync(path.join(DIST_DIR, 'llms-full.txt'), llmsFullTxt, 'utf8');
 
   const templateHtml = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');
-  const routeConfigs = buildRouteConfigs(origin, kb, rawOverrides);
+  const routeConfigs = buildRouteConfigs(origin, kb, rawOverrides, seoDescriptions);
 
   for (const route of routeConfigs) {
     const rendered = injectRouteHead(templateHtml, route);

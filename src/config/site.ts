@@ -1,10 +1,11 @@
+import seoDescriptions from '../data/seoDescriptions.json';
+
 export const DEFAULT_SITE_URL = 'https://ajij-shaikh-portfolio.vercel.app';
 
 export const DEFAULT_HOME_TITLE =
   'Ajij Shaikh | Computer Engineering Student | AI, ML & Data Science';
 
-export const DEFAULT_HOME_DESCRIPTION =
-  'Official portfolio of Ajij Shaikh (Shaikh Ajij Rafik), B.Tech Computer Engineering student at Sanjivani College of Engineering, Kopargaon focused on AI, ML, Data Science, Software Development, and Cloud Computing.';
+export const DEFAULT_HOME_DESCRIPTION = seoDescriptions.routes['/'];
 
 export const DEFAULT_OG_IMAGE_PATH = '/og-image.png';
 export const DEFAULT_OG_IMAGE_WIDTH = '1200';

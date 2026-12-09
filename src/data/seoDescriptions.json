@@ -1,0 +1,26 @@
+{
+  "routes": {
+    "/": "Ajij Shaikh is a B.Tech Computer Engineering student at Sanjivani College of Engineering, focused on AI, ML, data science and software development.",
+    "/about": "Learn about Ajij Shaikh, a B.Tech Computer Engineering student at Sanjivani College of Engineering, his engineering mindset and technical interests.",
+    "/projects": "Explore software builds and concept projects by Ajij Shaikh across AI/ML, Generative AI, Data Analytics, Python, Full-Stack Web Development, and IoT.",
+    "/skills": "Technologies, programming languages, databases, data analytics tools, AI/ML frameworks, and cloud tools explored by Ajij Shaikh.",
+    "/skills/achievements": "Verified milestones, National Finalist DATA SPRINT 2026 recognition, HackerRank 5-star ratings, and Coursera certifications for Ajij Shaikh.",
+    "/education": "Academic progression of Ajij Shaikh in B.Tech Computer Engineering at Sanjivani College of Engineering, Kopargaon, and independent technical learning.",
+    "/experience": "Transparent record of Ajij Shaikh's practical technical exposure, active internship applications, and professional growth themes.",
+    "/journey": "Explore Ajij Shaikh's developer journey from Computer Engineering foundations through web, data, and AI/ML projects to DATA SPRINT 2026 finalist.",
+    "/ask-ai": "Ask Ajij Shaikh's portfolio AI assistant about his verified education, technical skills, projects, achievements, and career interests.",
+    "/contact": "Connect with Ajij Shaikh via the contact form, email, GitHub, or LinkedIn for technical discussions, collaborations, or internship inquiries.",
+    "/admin": "Private admin portal for managing Ajij Shaikh portfolio content."
+  },
+  "projects": {
+    "vyapaar-insights": "An AI-powered system for trend prediction, churn prediction, and business forecasting featuring predictive analytics and an integrated AI assistant.",
+    "eurekax-local-llm-assistant": "Offline AI assistant by Ajij Shaikh combining Ollama (Qwen3 8B), Qdrant RAG, LangGraph multi-agents, FastAPI RBAC, and a Next.js workspace.",
+    "aqi-prediction-system": "A machine learning system for time-series forecasting and air pollution trend prediction using preprocessing, feature scaling, and regression models.",
+    "movie-analytics-dashboard": "An interactive Power BI dashboard concept for exploring movie-related data and presenting meaningful insights through visual analytics.",
+    "travel-itinerary-planner": "A Python-based travel planning concept designed to help organize travel destinations and itinerary information using geolocation.",
+    "mentor-connect-app": "A platform concept that connects students with seniors and alumni to encourage mentorship, guidance, and knowledge sharing.",
+    "smart-queue-management-system": "A proposed queue management system concept using digital tokens and database state tracking to reduce waiting-time friction at service desks.",
+    "air-pollution-micro-monitoring-network": "An IoT project concept using ESP8266 sensor nodes and ThingSpeak cloud telemetry to monitor localized air pollution across urban micro-zones.",
+    "student-marketplace": "A campus marketplace concept designed to help college students list, filter, and exchange textbooks, gadgets, and useful student services."
+  }
+}
