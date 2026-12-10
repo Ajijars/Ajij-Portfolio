@@ -126,6 +126,7 @@ function buildNavHtml(origin) {
 
 function buildFooterHtml(origin, kb) {
   const { personalProfile } = kb;
+  const fullName = personalProfile.fullName || 'Shaikh Ajij Rafik';
   const links = personalProfile.links || {};
   const anchors = [];
   if (links.linkedin) {
@@ -138,7 +139,7 @@ function buildFooterHtml(origin, kb) {
     anchors.push(`<a href="mailto:${escapeAttr(personalProfile.email)}">${escapeHtml(personalProfile.email)}</a>`);
   }
   return `<footer style="max-width:72rem;margin:0 auto;padding:1.5rem 1rem;border-top:1px solid #d1fae5;font-family:system-ui,sans-serif;font-size:0.9rem;color:#334155">
-  <p>${escapeHtml(personalProfile.name)} — ${escapeHtml(kb.education.degree)} in ${escapeHtml(kb.education.branch)} at ${escapeHtml(kb.education.institution)} (${escapeHtml(personalProfile.location)}).</p>
+  <p>${escapeHtml(personalProfile.name)} (${escapeHtml(fullName)}) — ${escapeHtml(kb.education.degree)} in ${escapeHtml(kb.education.branch)} at ${escapeHtml(kb.education.institution)} (${escapeHtml(personalProfile.location)}).</p>
   <p>${anchors.join(' · ')}</p>
 </footer>`;
 }
@@ -398,7 +399,7 @@ function buildRouteConfigs(origin, kb, rawOverrides, seoDescriptions) {
         origin,
         kb,
         `<h1>${escapeHtml(personalProfile.name)}</h1>
-<p><strong>${escapeHtml(kb.education.degree)} Student</strong> at ${escapeHtml(personalProfile.college)} (${escapeHtml(personalProfile.location)}).</p>
+<p><strong>${escapeHtml(personalProfile.name)} (${escapeHtml(personalProfile.fullName || 'Shaikh Ajij Rafik')})</strong> — <strong>${escapeHtml(kb.education.degree)} Student</strong> at ${escapeHtml(personalProfile.college)} (${escapeHtml(personalProfile.location)}).</p>
 <p>${escapeHtml(homeDesc)}</p>
 <h2>Focus Areas</h2>
 <p>${escapeHtml((personalProfile.careerInterests || []).join(', '))}</p>
@@ -410,7 +411,7 @@ function buildRouteConfigs(origin, kb, rawOverrides, seoDescriptions) {
         origin,
         kb,
         `<h1>About ${escapeHtml(personalProfile.name)}</h1>
-<p>${escapeHtml(personalProfile.name)} is a ${escapeHtml(kb.education.degree)} in ${escapeHtml(kb.education.branch)} student at ${escapeHtml(kb.education.institution)} (${escapeHtml(kb.education.location)}).</p>
+<p>${escapeHtml(personalProfile.name)} (${escapeHtml(personalProfile.fullName || 'Shaikh Ajij Rafik')}) is a ${escapeHtml(kb.education.degree)} in ${escapeHtml(kb.education.branch)} student at ${escapeHtml(kb.education.institution)} (${escapeHtml(kb.education.location)}).</p>
 <p>${escapeHtml(personalProfile.bio || personalProfile.objective)}</p>
 <h2>Technical Interests</h2>
 <p>${escapeHtml((personalProfile.careerInterests || []).join(', '))}</p>

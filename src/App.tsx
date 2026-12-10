@@ -12,6 +12,7 @@ import { Preloader } from './components/Effects/Preloader';
 import { ActionModals } from './components/Modals/ActionModals';
 import { RouteMeta } from './components/SEO/RouteMeta';
 import { GoogleAnalytics } from './components/Analytics/GoogleAnalytics';
+import { HomePage } from './pages/Home/HomePage';
 
 const CommandPalette = lazy(() =>
   import('./components/CommandPalette/CommandPalette').then((m) => ({
@@ -19,9 +20,6 @@ const CommandPalette = lazy(() =>
   })),
 );
 
-const HomePage = lazy(() =>
-  import('./pages/Home/HomePage').then((m) => ({ default: m.HomePage })),
-);
 const AboutPage = lazy(() =>
   import('./pages/About/AboutPage').then((m) => ({ default: m.AboutPage })),
 );
@@ -70,7 +68,7 @@ const ScrollToTop: React.FC = () => {
 };
 
 const PageLoaderFallback: React.FC = () => (
-  <div className="flex min-h-[60vh] items-center justify-center">
+  <div className="flex min-h-[100svh] items-center justify-center">
     <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--color-mint)] border-t-[var(--color-primary)]" />
   </div>
 );

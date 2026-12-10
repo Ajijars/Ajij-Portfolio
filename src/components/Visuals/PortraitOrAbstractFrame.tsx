@@ -41,8 +41,9 @@ export const PortraitOrAbstractFrame: React.FC<PortraitOrAbstractFrameProps> = (
   );
   const useCutout = isDefaultAjijPhoto && !cutoutFailed;
   const resolvedImage = useCutout
-    ? '/assets/ajij-portrait-cutout.png?v=4'
+    ? '/assets/ajij-portrait-cutout.png?v=5'
     : profile.avatarUrl || undefined;
+  const resolvedWebpImage = useCutout ? '/assets/ajij-portrait-cutout.webp?v=5' : undefined;
 
   return (
     <div
@@ -117,6 +118,7 @@ export const PortraitOrAbstractFrame: React.FC<PortraitOrAbstractFrameProps> = (
           >
             <OrganicBlobPortrait
               image={resolvedImage}
+              webpImage={resolvedWebpImage}
               alt={`${profile.name} portrait working on laptop`}
               useCutoutClip={useCutout}
               objectPosition={

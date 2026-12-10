@@ -93,8 +93,23 @@ Explore all `9` projects (including *Smart Queue Management System*, *Air Pollut
 ![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
-- Multi-route SPA built with **React 19**, **TypeScript**, **React Router 7**, **Tailwind CSS v4**, **Framer Motion**, and **GSAP**.
-- **Technical SEO & AI Discoverability:** Unified route/project metadata (`src/data/seoDescriptions.json`), pre-rendered non-JS route metadata shells (`scripts/build-seo.mjs`), Schema.org `@graph` JSON-LD (`Person`, `WebSite`, `ProfilePage`, `BreadcrumbList`, `SoftwareSourceCode`/`CreativeWork`), dynamic `/sitemap.xml` (`19` canonical URLs), search-vs-training `robots.txt`, `/llms.txt`, `/llms-full.txt`, Open Graph/Twitter Cards, and IndexNow automation (`npm run indexnow`).
-- **Backend & CMS:** Express API server (`server/index.js`) with optional streaming Ask AI (`/api/ai/chat`), Contact delivery, and an isolated `/admin` GitHub-backed CMS.
+- **Architecture & UX Highlights:**
+  - Multi-route SPA built with **React 19**, **TypeScript**, **React Router 7**, **Tailwind CSS v4**, **Framer Motion**, and **GSAP**.
+  - **Recruiter Snapshot on `/`:** Below-the-fold quick overview surfacing academic standing, verified credentials, tracked skills, completed builds, and one-click Resume PDF / Ask AI / Contact actions while visibly identifying **Ajij Shaikh (Shaikh Ajij Rafik)**.
+  - **Advanced Project Explorer (`/projects`):** Filter by domain category, technology tag, `Completed` vs `Concept` build status, sort order, or launch the **Side-by-Side Project Comparison** matrix (up to 3 projects).
+  - **Interactive Architecture Visualizer (`/projects/:slug`):** Keyboard-accessible layer inspector mapping verified architecture stages to workflow steps and stack tools.
+  - **Performance Optimization:** Eagerly bundled landing route (`HomePage`) and WebP/compressed PNG portrait assets (`<picture>`) with fallback support.
+  - **Technical SEO & AI Discoverability:** Unified route/project metadata (`src/data/seoDescriptions.json`), pre-rendered non-JS route metadata shells (`scripts/build-seo.mjs`), Schema.org `@graph` JSON-LD (`Person`, `WebSite`, `ProfilePage`, `BreadcrumbList`, `SoftwareSourceCode`/`CreativeWork`), dynamic `/sitemap.xml` (`19` canonical URLs), search-vs-training `robots.txt`, `/llms.txt`, `/llms-full.txt`, Open Graph/Twitter Cards, and IndexNow CLI (`npm run indexnow`).
+  - **Backend & CMS:** Express API server (`server/index.js`) with optional streaming Ask AI (`/api/ai/chat`), Contact delivery (`/api/contact`), and an isolated `/admin` GitHub-backed CMS.
 
-See [PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md) for the complete architecture specification, API routes, environment variables, and local setup guide.
+## Local Setup
+
+```powershell
+npm install
+npm run typecheck
+npm run server   # Terminal 1: Express API on http://127.0.0.1:3001
+npm run dev      # Terminal 2: Vite frontend dev server
+npm run build    # Production build + pre-rendered _seo/*.html & llms*.txt
+```
+
+See [`.env.example`](./.env.example) for environment variable names (never commit secret values) and [PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md) for the full architecture specification, API contracts, security controls, and performance/QA notes.

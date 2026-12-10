@@ -32,7 +32,7 @@ export const Footer: React.FC = () => {
             </Link>
             <p className="max-w-md text-sm leading-relaxed text-[var(--color-text-secondary)]">
               {portfolioOverrides.siteSettings?.footerTagline ||
-                `${profile.degree} student at ${profile.college}. Focused on Data Analytics, AI/ML, Full-Stack Development, and Cloud Computing.`}
+                `${profile.name} (Shaikh Ajij Rafik) — ${profile.degree} student at ${profile.college}. Focused on Data Analytics, AI/ML, Full-Stack Development, and Cloud Computing.`}
             </p>
             <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-muted)]">
               <MapPin className="h-3.5 w-3.5 text-[var(--color-primary)]" />

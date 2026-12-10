@@ -8,6 +8,7 @@ import {
   Cpu,
   ExternalLink,
   FolderGit2,
+  GitCompare,
   Github,
   Layers,
   RotateCcw,
@@ -33,6 +34,7 @@ import {
 } from '../../components/Animations/MotionPrimitives';
 import { ProjectThumbnail } from '../../components/Visuals/ProjectThumbnails';
 import { ProjectDetailsModal } from '../../components/Modals/ProjectDetailsModal';
+import { ProjectComparisonPanel } from '../../components/Projects/ProjectComparisonPanel';
 import { PageAmbientBackdrop } from '../../components/DesignSystem/GradientBlob';
 import { GradientText } from '../../components/DesignSystem/GlassPrimitives';
 
@@ -49,8 +51,11 @@ const categoryIconMap: Record<'All' | ProjectCategory, React.ReactNode> = {
 export const ProjectsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [selectedCategory, setSelectedCategory] = useState<'All' | ProjectCategory>('All');
+  const [selectedStatus, setSelectedStatus] = useState<'All' | 'Completed' | 'Concept'>('All');
   const [selectedTech, setSelectedTech] = useState<string>('All');
+  const [sortBy, setSortBy] = useState<'featured' | 'completed-first' | 'title-asc'>('featured');
   const [searchQuery, setSearchQuery] = useState('');
+  const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
   const [activeProject, setActiveProject] = useState<ProjectRecord | null>(null);
 
   // Sync URL query param (?project=slug) with Project Details modal
@@ -93,13 +98,49 @@ export const ProjectsPage: React.FC = () => {
     return counts;
   }, []);
 
+  const statusCounts = useMemo(() => {
+    const completed = projectsData.filter((p) => p.status === 'Completed').length;
+    return {
+      All: projectsData.length,
+      Completed: completed,
+      Concept: projectsData.length - completed,
+    };
+  }, []);
+
+  const completedSlugs = useMemo(
+    () => projectsData.filter((p) => p.status === 'Completed').slice(0, 3).map((p) => p.slug),
+    [],
+  );
+
+  const toggleCompareSlug = (slug: string) => {
+    setCompareSlugs((prev) => {
+      if (prev.includes(slug)) return prev.filter((item) => item !== slug);
+      if (prev.length >= 3) return [...prev.slice(1), slug];
+      return [...prev, slug];
+    });
+  };
+
+  const comparedProjects = useMemo(
+    () =>
+      compareSlugs
+        .map((slug) => projectsData.find((p) => p.slug === slug))
+        .filter((p): p is ProjectRecord => Boolean(p)),
+    [compareSlugs],
+  );
+
   const filteredProjects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return projectsData.filter((project) => {
+    const matched = projectsData.filter((project) => {
       const matchesCategory =
         selectedCategory === 'All' ||
         project.category === selectedCategory ||
         project.categories.includes(selectedCategory);
+
+      const matchesStatus =
+        selectedStatus === 'All' ||
+        (selectedStatus === 'Completed'
+          ? project.status === 'Completed'
+          : project.status !== 'Completed');
 
       const matchesTech =
         selectedTech === 'All' || project.technologies.includes(selectedTech);
@@ -111,16 +152,34 @@ export const ProjectsPage: React.FC = () => {
         project.technologies.some((t) => t.toLowerCase().includes(q)) ||
         project.category.toLowerCase().includes(q);
 
-      return matchesCategory && matchesTech && matchesQuery;
+      return matchesCategory && matchesStatus && matchesTech && matchesQuery;
     });
-  }, [selectedCategory, selectedTech, searchQuery]);
+
+    if (sortBy === 'completed-first') {
+      return [...matched].sort(
+        (a, b) =>
+          Number(b.status === 'Completed') - Number(a.status === 'Completed') ||
+          Number(b.featuredOnHome) - Number(a.featuredOnHome),
+      );
+    }
+    if (sortBy === 'title-asc') {
+      return [...matched].sort((a, b) => a.title.localeCompare(b.title));
+    }
+    return matched;
+  }, [selectedCategory, selectedStatus, selectedTech, searchQuery, sortBy]);
 
   const hasActiveFilters =
-    selectedCategory !== 'All' || selectedTech !== 'All' || searchQuery.trim() !== '';
+    selectedCategory !== 'All' ||
+    selectedStatus !== 'All' ||
+    selectedTech !== 'All' ||
+    sortBy !== 'featured' ||
+    searchQuery.trim() !== '';
 
   const resetFilters = () => {
     setSelectedCategory('All');
+    setSelectedStatus('All');
     setSelectedTech('All');
+    setSortBy('featured');
     setSearchQuery('');
   };
 
@@ -317,28 +376,95 @@ export const ProjectsPage: React.FC = () => {
                   </p>
                 </div>
 
-                {/* Search Input */}
-                <div className="relative w-full md:w-72">
-                  <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted)]" />
-                  <input
-                    type="search"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search projects or stack..."
-                    aria-label="Search projects"
-                    className="w-full rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] py-2.5 pr-9 pl-10 text-sm text-[var(--color-text)] shadow-[var(--shadow-xs)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-primary)] focus:outline-none"
-                  />
-                  {searchQuery && (
+                {/* Search, Sort & Comparison Bar */}
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="relative w-full sm:w-64">
+                    <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted)]" />
+                    <input
+                      type="search"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search projects or stack..."
+                      aria-label="Search projects"
+                      className="w-full rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] py-2.5 pr-9 pl-10 text-sm text-[var(--color-text)] shadow-[var(--shadow-xs)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-primary)] focus:outline-none"
+                    />
+                    {searchQuery && (
+                      <button
+                        type="button"
+                        onClick={() => setSearchQuery('')}
+                        aria-label="Clear search"
+                        className="absolute top-1/2 right-3 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                  </div>
+
+                  <select
+                    aria-label="Sort projects"
+                    value={sortBy}
+                    onChange={(e) =>
+                      setSortBy(e.target.value as 'featured' | 'completed-first' | 'title-asc')
+                    }
+                    className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-2.5 text-xs font-semibold text-[var(--color-text)] shadow-[var(--shadow-xs)] focus:border-[var(--color-primary)] focus:outline-none"
+                  >
+                    <option value="featured">Sort: Featured</option>
+                    <option value="completed-first">Sort: Completed First</option>
+                    <option value="title-asc">Sort: A – Z</option>
+                  </select>
+
+                  {completedSlugs.length >= 2 && (
                     <button
                       type="button"
-                      onClick={() => setSearchQuery('')}
-                      aria-label="Clear search"
-                      className="absolute top-1/2 right-3 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
+                      onClick={() =>
+                        setCompareSlugs((prev) =>
+                          prev.length === completedSlugs.length &&
+                          completedSlugs.every((s) => prev.includes(s))
+                            ? []
+                            : completedSlugs,
+                        )
+                      }
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2.5 text-xs font-semibold transition-colors ${
+                        compareSlugs.length > 0
+                          ? 'border-[var(--color-primary)] bg-[var(--color-mint)] text-[var(--color-primary)]'
+                          : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-secondary)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]'
+                      }`}
                     >
-                      <X className="h-3.5 w-3.5" />
+                      <GitCompare className="h-3.5 w-3.5" />
+                      <span>
+                        {compareSlugs.length > 0
+                          ? `Comparing (${compareSlugs.length}/3)`
+                          : `Compare Completed (${completedSlugs.length})`}
+                      </span>
                     </button>
                   )}
                 </div>
+              </div>
+
+              {/* Status Filter Row (Completed vs Concept clarity) */}
+              <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by build status">
+                <span className="text-xs font-semibold text-[var(--color-text-muted)]">Status:</span>
+                {(['All', 'Completed', 'Concept'] as const).map((statusOption) => {
+                  const active = selectedStatus === statusOption;
+                  return (
+                    <button
+                      key={statusOption}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setSelectedStatus(statusOption)}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                        active
+                          ? 'bg-[var(--color-button)] text-white'
+                          : 'border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-secondary)] hover:border-[var(--color-primary)]'
+                      }`}
+                    >
+                      <span>{statusOption}</span>
+                      <span className="font-mono text-[10px] opacity-80">
+                        {statusCounts[statusOption]}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
 
               {/* Category Filter Bar (Horizontally scrollable on mobile, wraps nicely on tablet+) */}
@@ -422,6 +548,13 @@ export const ProjectsPage: React.FC = () => {
               </div>
             </div>
           </Reveal>
+
+          {/* Side-by-Side Comparison Matrix */}
+          <ProjectComparisonPanel
+            projects={comparedProjects}
+            onRemove={(slug) => setCompareSlugs((prev) => prev.filter((item) => item !== slug))}
+            onClear={() => setCompareSlugs([])}
+          />
 
           {/* Filtered Grid or Empty State */}
           <div className="mt-8">
@@ -522,6 +655,21 @@ export const ProjectsPage: React.FC = () => {
                             className="inline-flex items-center gap-1 rounded-full border border-[var(--color-border)] px-3 py-2 text-xs font-semibold text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
                           >
                             <span>Quick View</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            aria-pressed={compareSlugs.includes(project.slug)}
+                            aria-label={`Compare ${project.title}`}
+                            onClick={() => toggleCompareSlug(project.slug)}
+                            className={`inline-flex items-center gap-1 rounded-full border px-3 py-2 text-xs font-semibold transition-colors ${
+                              compareSlugs.includes(project.slug)
+                                ? 'border-[var(--color-primary)] bg-[var(--color-mint)] text-[var(--color-primary)]'
+                                : 'border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]'
+                            }`}
+                          >
+                            <GitCompare className="h-3.5 w-3.5" />
+                            <span>{compareSlugs.includes(project.slug) ? 'Selected' : 'Compare'}</span>
                           </button>
 
                           {sanitizeHref(project.githubUrl) && (

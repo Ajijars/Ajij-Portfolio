@@ -1,8 +1,9 @@
 import React, { useId } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
-export interface OrganicBlobPortraitProps {
+interface OrganicBlobPortraitProps {
   image?: string;
+  webpImage?: string;
   alt?: string;
   useCutoutClip?: boolean;
   objectPosition?: string;
@@ -22,6 +23,7 @@ export interface OrganicBlobPortraitProps {
  */
 export const OrganicBlobPortrait: React.FC<OrganicBlobPortraitProps> = ({
   image = '/assets/ajij-portrait-cutout.png',
+  webpImage,
   alt = 'Ajij Shaikh portrait working on laptop',
   useCutoutClip = true,
   objectPosition = '50% 42%',
@@ -158,22 +160,25 @@ export const OrganicBlobPortrait: React.FC<OrganicBlobPortraitProps> = ({
           WebkitClipPath: `url(#${ids.photoClip})`,
         }}
       >
-        <img
-          src={image}
-          alt={alt}
-          width={800}
-          height={800}
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          onError={onImageError}
-          style={{
-            objectPosition,
-            transform: transform || (useCutoutClip ? 'translateY(-3%) scale(0.92)' : undefined),
-            transformOrigin,
-          }}
-          className="block h-full w-full object-cover transition-transform duration-300"
-        />
+        <picture className="block h-full w-full">
+          {webpImage && <source srcSet={webpImage} type="image/webp" />}
+          <img
+            src={image}
+            alt={alt}
+            width={800}
+            height={800}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            onError={onImageError}
+            style={{
+              objectPosition,
+              transform: transform || (useCutoutClip ? 'translateY(-3%) scale(0.92)' : undefined),
+              transformOrigin,
+            }}
+            className="block h-full w-full object-cover transition-transform duration-300"
+          />
+        </picture>
       </figure>
     </div>
   );

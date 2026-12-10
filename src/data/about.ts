@@ -50,7 +50,7 @@ export const baseAboutData = {
     'Ajij Shaikh — B.Tech Computer Engineering Student at Sanjivani College of Engineering, Kopargaon | Developer & AI/ML Enthusiast.',
   introHeading: "Hello, I'm Ajij.",
   introParagraphs: [
-    "I'm Ajij Shaikh, a B.Tech Computer Engineering student at Sanjivani College of Engineering, Kopargaon (Expected 2028), focused on Software Development, Data Analytics, Artificial Intelligence, and Machine Learning.",
+    "I'm Ajij Shaikh (Shaikh Ajij Rafik), a B.Tech Computer Engineering student at Sanjivani College of Engineering, Kopargaon (Expected 2028), focused on Software Development, Data Analytics, Artificial Intelligence, and Machine Learning.",
     'Alongside academic coursework in Data Structures & Algorithms, OOP, Database Management Systems, Computer Networks, and Software Engineering, I build practical systems using Python, SQL, TypeScript, React, FastAPI, LangGraph RAG, Power BI, and AWS cloud tools.',
     'I enjoy breaking down complex problems into structured architectures—from offline multi-agent LLM workspaces like EurekaX and predictive analytics platforms like Vyapaar Insights to data visualization dashboards.',
     'My goal is to grow as a versatile technology engineer building reliable, data-driven software solutions while connecting continuously with the developer community.',

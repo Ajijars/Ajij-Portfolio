@@ -39,6 +39,7 @@ import {
   WaveDivider,
 } from '../../components/Animations/MotionPrimitives';
 import { ProjectThumbnail } from '../../components/Visuals/ProjectThumbnails';
+import { ProjectArchitectureDiagram } from '../../components/Visuals/ProjectArchitectureDiagram';
 import { SkillIcon } from '../../components/Visuals/SkillIcon';
 import { NotFoundPage } from '../NotFound/NotFoundPage';
 import { PageAmbientBackdrop } from '../../components/DesignSystem/GradientBlob';
@@ -444,32 +445,7 @@ export const ProjectCaseStudyPage: React.FC = () => {
                 {caseStudy.architecture.summary}
               </p>
 
-              {caseStudy.architecture.available && caseStudy.architecture.nodes ? (
-                <div className="mt-6 grid gap-4 md:grid-cols-3">
-                  {caseStudy.architecture.nodes.map((node, i) => (
-                    <div
-                      key={node.label}
-                      className="relative rounded-2xl border border-[var(--color-border-emerald)] bg-[var(--color-section-bg)] p-5"
-                    >
-                      <span className="font-mono text-xs font-bold text-[var(--color-primary)]">
-                        STAGE 0{i + 1}
-                      </span>
-                      <h3 className="mt-1 text-base font-bold text-[var(--color-text)]">
-                        {node.label}
-                      </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-[var(--color-text-secondary)]">
-                        {node.role}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="mt-5 rounded-2xl border border-dashed border-[var(--color-border-emerald)] bg-[var(--color-section-bg)] p-5 text-xs leading-relaxed text-[var(--color-text-secondary)]">
-                  <strong>Editable Architecture Placeholder:</strong>{' '}
-                  {caseStudy.architecture.placeholderNote ||
-                    'System architecture diagram is omitted until implementation details are finalized.'}
-                </div>
-              )}
+              <ProjectArchitectureDiagram project={project} />
             </div>
           </Reveal>
 
@@ -527,12 +503,15 @@ export const ProjectCaseStudyPage: React.FC = () => {
                       <span>No Fake Screenshots Generated</span>
                     </span>
                     <h3 className="text-lg font-bold text-[var(--color-text)]">
-                      Conceptual Preview Only
+                      {project.status === 'Completed'
+                        ? 'Visual Preview Placeholder'
+                        : 'Conceptual Preview Only'}
                     </h3>
                     <p className="text-xs leading-relaxed text-[var(--color-text-secondary)]">
-                      Because {project.title} is currently recorded as{' '}
-                      <strong>{project.status}</strong>, genuine application screenshots have not
-                      been added yet. Real images added to{' '}
+                      {project.status === 'Completed'
+                        ? `Although ${project.title} is a completed build, application screenshots have not been uploaded to the gallery yet.`
+                        : `Because ${project.title} is currently recorded as ${project.status}, genuine application screenshots have not been added yet.`}{' '}
+                      Real images added to{' '}
                       <code className="font-mono">gallery</code> in{' '}
                       <code className="font-mono">src/data/projects.ts</code> automatically render
                       with click-to-enlarge lightbox support.
