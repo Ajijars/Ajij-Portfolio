@@ -6,7 +6,7 @@
 - **Production URL:** https://ajij-shaikh-portfolio.vercel.app/
 - **GitHub Repository:** https://github.com/Ajijars/Ajij-Portfolio (`main`)
 - **Purpose:** Personal engineering portfolio and GitHub-backed micro-CMS for **Ajij Shaikh (Shaikh Ajij Rafik)**, a B.Tech Computer Engineering student at Sanjivani College of Engineering, Kopargaon (Expected Graduation: 2028), focused on AI, Machine Learning, Data Science, Data Analytics, Full-Stack Web Development, and Cloud Computing.
-- **Problem It Solves:** Presents verified academic credentials, projects, skills, and achievements transparently (explicitly separating completed software builds from early-stage concepts and active internship applications from verified employment), while providing static crawler-friendly SEO/AI discovery and optional self-service content updates at `$0/month` on Vercel Hobby without maintaining an external database.
+- **Problem It Solves:** Presents verified academic credentials, projects, skills, and achievements transparently (explicitly separating completed software builds from early-stage concepts and active internship applications from verified employment), while providing static crawler-friendly SEO/AI discovery and optional self-service content updates without maintaining an external database (hosting costs depend on current Vercel Hobby, GitHub, and optional external provider free-tier terms and usage limits).
 - **Main Objectives:**
   - Deliver a clean, responsive, accessible, Emerald Glassmorphism multi-route experience across desktop and mobile viewports.
   - Expose accurate metadata, Schema.org JSON-LD, XML sitemap, and `llms.txt` / `llms-full.txt` context for search engines and AI answer engines.
@@ -110,7 +110,7 @@ flowchart TB
 ### Externally Configured Features (Graceful Fallbacks When Keys Are Omitted)
 - **Ask AI (`/ask-ai`):** Streaming SSE chat UI with conversation history, saved answers, quick prompts, and `AbortController` stop support. **Requires** `GEMINI_API_KEY` (or `OPENAI_API_KEY` + `AI_PROVIDER` / `OPENAI_BASE_URL`) on the backend. When unconfigured (`/api/ai/status` -> `configured: false`), the UI displays a setup indicator and `/api/ai/chat` returns HTTP `503` (`AI_NOT_CONFIGURED`).
 - **Contact Form (`/contact`):** Client + server validated inquiry form (`10` req/15m IP rate limit, `60s` deduplication). **Requires** `RESEND_API_KEY` + `CONTACT_RECEIVER_EMAIL` or `CONTACT_WEBHOOK_URL`. When unconfigured (`/api/contact/status` -> `configured: false`), the UI shows setup status and `/api/contact` returns HTTP `503` (`CONTACT_NOT_CONFIGURED`).
-- **GitHub-Backed Admin CMS (`/admin`):** 12-tab editor (`Overview`, `Profile & Photo` canvas cropper, `About`, `Projects`, `Skills`, `Achievements`, `Education`, `Experience`, `Resume`, `Contact & Links`, `Site Settings`, `Security & Health`). **Requires** `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` (or `ADMIN_PASSWORD`), `ADMIN_SESSION_SECRET`, and `GITHUB_TOKEN`.
+- **GitHub-Backed Admin CMS (`/admin`):** 12-tab editor (`Overview`, `Profile & Photo` canvas cropper, `About`, `Projects`, `Skills`, `Achievements`, `Education`, `Experience`, `Resume`, `Contact & Links`, `Site Settings`, `Security & Health`). **Requires** `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` (or `ADMIN_PASSWORD`), `ADMIN_SESSION_SECRET`, and `GITHUB_TOKEN` (currently configured in live Vercel production per `/api/admin/status`).
 - **Google Analytics 4:** Disabled (loads zero scripts) unless `VITE_GA_MEASUREMENT_ID` (`G-...`) is set.
 
 ---
@@ -185,7 +185,12 @@ All API endpoints are served via `server/index.js` (and `/api/*` via `api/index.
 - **Structured Data (`@graph` JSON-LD):** Emits `Person` (`alternateName: "Shaikh Ajij Rafik"`, `sameAs` verified GitHub/LinkedIn/HackerRank/Unstop/site), `WebSite`, `ProfilePage` (on `/` and `/about`), `BreadcrumbList` (on subpages), and `SoftwareSourceCode` / `CreativeWork` (on project case studies).
 - **Semantic Links:** `HomePage` hero, `Footer`, and pre-rendered HTML expose crawlable `<a href>` links with `rel="me noopener noreferrer"` for GitHub and LinkedIn.
 - **LLM Context & Verification:** `llms.txt` and `llms-full.txt` (both static in `public/`/`dist/` and dynamic via `server/index.js`), Google verification file (`public/googleb27369d9d97e146c.html`), and IndexNow key (`public/eb0515e9c2a1dd5cdea5176050ea5eda.txt`).
-- **Indexing Readiness vs. Live Status:** Technical SEO and crawler access are verified (`HTTP 200`), while actual search indexing depends on external search engines (a live Google Search check during the audit showed `site:ajij-shaikh-portfolio.vercel.app` was not yet indexed, requiring Google Search Console sitemap submission and reciprocal backlinks).
+- **Indexing Readiness vs. Live Search Lifecycle:** Search engine visibility involves distinct stages that should not be conflated:
+  - **Technical SEO Readiness (Verified):** Valid metadata, canonical URLs, Schema.org `@graph` JSON-LD, XML sitemap (`19` URLs), `robots.txt`, and `llms.txt` / `llms-full.txt` are live (`HTTP 200`) and verified.
+  - **URL Discovery:** Search engines locate URLs via sitemap submissions, verification tools, and external links (e.g., reciprocal links from GitHub and LinkedIn profiles).
+  - **Crawling:** Search bots (`Googlebot`, `Bingbot`, etc.) fetch and parse public URLs allowed by `robots.txt` and HTTP headers.
+  - **Actual Indexing:** Search engines independently evaluate whether discovered and crawled URLs are stored in their index. An informal Google `site:` search operator returning no results does **not** constitute definitive evidence of a property's complete indexing status; use **Google Search Console's Page Indexing report** (property-wide) and **URL Inspection tool** (per-URL), along with **Bing Webmaster Tools**, for authoritative status.
+  - **Search Ranking:** Appearance and position in search results or AI answers depend on relevance, authority, entity consistency, and query competition even after URLs are indexed.
 
 ---
 
@@ -246,25 +251,26 @@ Configure these in `.env` locally (never commit) or Vercel Project Environment V
 
 - **Hosting Architecture:** Deployed on Vercel using `vercel.json` (static CDN for `dist/` + `_seo/*.html` rewrites, Node.js serverless function `api/index.js` for `/api/*`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`).
 - **Deployment Process:** Pushing to `main` triggers Vercel's automatic build (`npm run build`), or running `vercel --prod` deploys manually via Vercel CLI.
-- **Production Aliases:** Primary canonical domain `https://ajij-shaikh-portfolio.vercel.app/` (project also holds secondary Vercel alias `https://portfolioooo-bice.vercel.app`).
-- **Production Verification:** Check `GET /api/health`, `/sitemap.xml` (19 URLs), `/robots.txt`, `/llms.txt`, `<meta name="description">`, and `/api/ai/status` / `/api/contact/status` after setting production environment variables.
+- **Production Aliases & Deployment:** Primary canonical domain `https://ajij-shaikh-portfolio.vercel.app/` (production deployment `dpl_3qz4Zf9GEC4vCjaJxLzGdfbYkRB2`, status `Ready`, Git commit `8adeb5c` on `main`; project-scoped Vercel alias `https://ajij-shaikh-portfolio-ajijshaikh2005-8980s-projects.vercel.app`). The legacy `https://portfolioooo-bice.vercel.app` alias was removed and currently returns HTTP `404` with no redirect configured.
+- **Production Verification:** Check `GET /api/health`, `GET /api/ai/status`, `GET /api/contact/status`, `GET /api/admin/status`, `/sitemap.xml` (19 URLs), `/robots.txt`, `/llms.txt`, and `<meta name="description">`.
 
 ---
 
 ## L. Current Status and Limitations
 
-- **Completed:** Full multi-route React SPA, Emerald Glassmorphism light/dark design system, 21 pre-rendered SEO HTML shells, unified 123–150 char meta descriptions across all 19 sitemap routes, Schema.org `@graph` JSON-LD, crawler-differentiated `robots.txt`, Express API + `/admin` security controls, and grounded `knowledgeBase.js`.
-- **Pending External Configuration:** Live `/ask-ai` LLM key (`GEMINI_API_KEY` or `OPENAI_API_KEY`), live `/contact` delivery (`RESEND_API_KEY` + `CONTACT_RECEIVER_EMAIL` or `CONTACT_WEBHOOK_URL`), GA4 (`VITE_GA_MEASUREMENT_ID`), and Vercel `/admin` secrets (`ADMIN_*`, `GITHUB_TOKEN`) must be configured in Vercel Environment Variables to activate those runtime integrations.
+- **Completed:** Full multi-route React SPA, Emerald Glassmorphism light/dark design system, 21 pre-rendered SEO HTML shells, unified 123–150 char meta descriptions across all 19 sitemap routes, Schema.org `@graph` JSON-LD, crawler-differentiated `robots.txt`, Express API + `/admin` CMS (`configured: true` on live Vercel deployment `dpl_3qz4Zf9GEC4vCjaJxLzGdfbYkRB2`, commit `8adeb5c`), grounded `knowledgeBase.js`, and isolated headless Chrome CDP Browser QA (`77` viewport checks passed across `320px–1440px`).
+- **Pending External Configuration:** Live `/ask-ai` LLM credentials (`GEMINI_API_KEY` or `OPENAI_API_KEY`, currently `/api/ai/status` -> `configured: false`), live `/contact` delivery (`RESEND_API_KEY` + `CONTACT_RECEIVER_EMAIL` or `CONTACT_WEBHOOK_URL`, currently `/api/contact/status` -> `configured: false`), and optional Google Analytics (`VITE_GA_MEASUREMENT_ID`) must be configured in Vercel Environment Variables to activate those runtime integrations.
 - **Known Limitations:**
   - Unknown non-API client routes return HTTP `200` from the SPA catch-all rewrite before React renders `NotFoundPage` (`noindex, follow`).
+  - `/_seo/*` static SEO shells are excluded from search indexing via `X-Robots-Tag: noindex, nofollow` headers rather than `robots.txt` `Disallow` rules.
   - Two Coursera verification URLs in `src/data/achievements.ts` use `lnkd.in` shortlinks rather than direct `coursera.org/share/...` URLs.
   - `public/og-image.png` (`561.6 KB`) and `public/assets/ajij-portrait-cutout.png` (`310.2 KB`) remain uncompressed PNGs; `priorQualifications` in `src/data/education.ts` still use generic board placeholders (`Higher Secondary Board` / `Secondary School Board`).
-  - Live Chrome DevTools browser rendering QA was not executed during this audit pass because Chrome remote debugging (`DevToolsActivePort`) was unavailable on the host machine.
+  - **Verification Scope:** Automated headless Chrome CDP QA (`77` viewport checks passed across `320px`, `375px`, `390px`, `430px`, `768px`, `1366px`, and `1440px` over `11` routes, plus dialogs, Escape/focus restoration, theme toggle, reduced-motion behavior, and 404 UI) ran against `https://ajij-shaikh-portfolio.vercel.app/`. Live AI streaming responses, live contact delivery emails/webhooks, and live authenticated `/admin` mutations/GitHub commits were not executed because Ask AI / Contact external keys are unconfigured and live production/repo state was preserved without test mutations.
 - **Recommended Improvements:**
-  1. Submit `https://ajij-shaikh-portfolio.vercel.app/sitemap.xml` and request indexing in Google Search Console (using existing `googleb27369d9d97e146c.html`).
+  1. Submit `https://ajij-shaikh-portfolio.vercel.app/sitemap.xml` and monitor discovery, crawling, and indexing using **Google Search Console's Page Indexing report** and **URL Inspection tool** (using existing `googleb27369d9d97e146c.html`), alongside Bing Webmaster Tools.
   2. Add reciprocal portfolio links on GitHub (`Ajijars` profile + README) and ensure LinkedIn Public Profile visibility is enabled so search engines and AI search tools discover your profiles.
   3. Compress `og-image.png` and serve a WebP/compressed cutout for `ajij-portrait-cutout.png`.
-  4. Configure `GEMINI_API_KEY`, `RESEND_API_KEY` + `CONTACT_RECEIVER_EMAIL`, and `ADMIN_*` / `GITHUB_TOKEN` in Vercel when ready to enable live runtime services.
+  4. Configure `GEMINI_API_KEY` (or OpenAI-compatible credentials) and `RESEND_API_KEY` + `CONTACT_RECEIVER_EMAIL` (or `CONTACT_WEBHOOK_URL`) in Vercel when ready to enable live Ask AI responses and Contact form delivery.
 
 ---
 
