@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   Award,
@@ -30,6 +30,7 @@ import {
   WaveDivider,
 } from '../../components/Animations/MotionPrimitives';
 import { CertificateViewerModal } from '../../components/Modals/CertificateViewerModal';
+import { sanitizeHref } from '../../data/overrides';
 import { PageAmbientBackdrop } from '../../components/DesignSystem/GradientBlob';
 import { GradientText } from '../../components/DesignSystem/GlassPrimitives';
 
@@ -48,6 +49,8 @@ export const AchievementsPage: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<AchievementFilterId>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [viewerRecord, setViewerRecord] = useState<CredentialRecord | null>(null);
+  const recordsSectionRef = useRef<HTMLElement | null>(null);
+  const prefersReduced = useReducedMotion();
 
   const featuredAchievement = useMemo(
     () => achievementsData.find((item) => item.featured) ?? achievementsData[0],
@@ -131,7 +134,8 @@ export const AchievementsPage: React.FC = () => {
                     Verified Highlights
                   </div>
                   <div className="mt-0.5 text-lg font-bold text-[var(--color-text)]">
-                    National Finalist 2026
+                    {featuredAchievement.recognition || featuredAchievement.status}
+                    {featuredAchievement.issueDate ? ` ${featuredAchievement.issueDate}` : ''}
                   </div>
                   <div className="text-xs text-[var(--color-text-muted)]">
                     {achievementsData.length} documented records
@@ -174,7 +178,7 @@ export const AchievementsPage: React.FC = () => {
                   </div>
 
                   <h2 className="text-2xl font-extrabold tracking-tight text-[var(--color-text)] sm:text-3xl">
-                    NATIONAL FINALIST – DATA SPRINT 2026
+                    {featuredAchievement.title}
                   </h2>
 
                   <p className="text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
@@ -226,9 +230,9 @@ export const AchievementsPage: React.FC = () => {
                 {/* Proof Preview / Minimal Recognition Crest */}
                 <div className="lg:col-span-5">
                   <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-sm)]">
-                    {featuredAchievement.certificateFilePath ? (
+                    {sanitizeHref(featuredAchievement.certificateFilePath) ? (
                       <img
-                        src={featuredAchievement.certificateFilePath}
+                        src={sanitizeHref(featuredAchievement.certificateFilePath)!}
                         alt={featuredAchievement.title}
                         loading="lazy"
                         decoding="async"
@@ -240,10 +244,10 @@ export const AchievementsPage: React.FC = () => {
                           <Trophy className="h-7 w-7" />
                         </div>
                         <div className="mt-3 text-sm font-bold text-[var(--color-text)]">
-                          DATA SPRINT 2026
+                          {featuredAchievement.event || featuredAchievement.title}
                         </div>
                         <div className="mt-1 text-xs font-semibold text-[var(--color-primary)]">
-                          National Finalist Recognition
+                          {featuredAchievement.recognition || featuredAchievement.status}
                         </div>
                         <p className="mt-2 text-[11px] leading-relaxed text-[var(--color-text-muted)]">
                           Certificate image / proof file not uploaded yet. Add file path in{' '}
@@ -260,7 +264,7 @@ export const AchievementsPage: React.FC = () => {
       </section>
 
       {/* ==================== FILTERABLE RECORDS & CERTIFICATE GALLERY ==================== */}
-      <section className="py-14 sm:py-18">
+      <section ref={recordsSectionRef} className="py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="space-y-4">
@@ -385,9 +389,9 @@ export const AchievementsPage: React.FC = () => {
                     >
                       {/* Thumbnail / Proof Status Box */}
                       <div className="relative overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-section-bg)]">
-                        {record.certificateFilePath && record.certificateFileType !== 'pdf' ? (
+                        {sanitizeHref(record.certificateFilePath) && record.certificateFileType !== 'pdf' ? (
                           <img
-                            src={record.certificateFilePath}
+                            src={sanitizeHref(record.certificateFilePath)!}
                             alt={record.title}
                             loading="lazy"
                             decoding="async"
@@ -467,9 +471,9 @@ export const AchievementsPage: React.FC = () => {
                             <span>View Certificate</span>
                           </button>
 
-                          {record.verificationUrl && (
+                          {sanitizeHref(record.verificationUrl) && (
                             <a
-                              href={record.verificationUrl}
+                              href={sanitizeHref(record.verificationUrl)!}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 rounded-full border border-[var(--color-border)] px-3 py-2 text-xs font-semibold text-[var(--color-text)] hover:border-[var(--color-primary)]"
@@ -513,7 +517,10 @@ export const AchievementsPage: React.FC = () => {
                   type="button"
                   onClick={() => {
                     setActiveFilter(cat.id);
-                    window.scrollTo({ top: 480, behavior: 'smooth' });
+                    recordsSectionRef.current?.scrollIntoView({
+                      behavior: prefersReduced ? 'auto' : 'smooth',
+                      block: 'start',
+                    });
                   }}
                   className="glass-card flex h-full w-full flex-col items-start rounded-2xl p-5 text-left transition-all hover:-translate-y-0.5"
                 >

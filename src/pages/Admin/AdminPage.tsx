@@ -28,7 +28,7 @@ import { PageAmbientBackdrop } from '../../components/DesignSystem/GradientBlob'
 import { GradientText } from '../../components/DesignSystem/GlassPrimitives';
 import { SwooshUnderline, WaveDivider } from '../../components/Animations/MotionPrimitives';
 import type { AvatarPosition } from '../../data/profile';
-import type { PortfolioOverrides } from '../../data/overrides';
+import { sanitizeHref, type PortfolioOverrides } from '../../data/overrides';
 import { useDialogA11y } from '../../hooks/useDialogA11y';
 import { AdminLoginCard } from './AdminLoginCard';
 import { ConfirmActionButton, fileToBase64, isValidOptionalUrl } from './AdminPrimitives';
@@ -112,6 +112,33 @@ function validateDraftOverrides(ov: PortfolioOverrides): string | null {
     }
     if (!isValidOptionalUrl(proj.githubUrl) || !isValidOptionalUrl(proj.liveUrl)) {
       return `Invalid URL in custom project "${proj.title}".`;
+    }
+  }
+  for (const [slug, patch] of Object.entries(ov.projects?.overrides || {})) {
+    if (!isValidOptionalUrl(patch.githubUrl) || !isValidOptionalUrl(patch.liveUrl)) {
+      return `Invalid URL in project override "${slug}".`;
+    }
+  }
+  for (const ach of ov.achievements?.custom || []) {
+    if (!isValidOptionalUrl(ach.verificationUrl) || !isValidOptionalUrl(ach.certificateFilePath)) {
+      return `Invalid URL in custom achievement "${ach.title}".`;
+    }
+  }
+  for (const [id, patch] of Object.entries(ov.achievements?.overrides || {})) {
+    if (!isValidOptionalUrl(patch.verificationUrl) || !isValidOptionalUrl(patch.certificateFilePath)) {
+      return `Invalid URL in achievement override "${id}".`;
+    }
+  }
+  for (const exp of ov.experience?.professionalExperiences || []) {
+    for (const link of exp.supportingLinks || []) {
+      if (!isValidOptionalUrl(link.url)) {
+        return `Invalid supporting link URL in experience "${exp.role}".`;
+      }
+    }
+  }
+  for (const rec of ov.experience?.internshipRecords || []) {
+    if (!isValidOptionalUrl(rec.documentationUrl)) {
+      return `Invalid documentation URL in internship record "${rec.company}".`;
     }
   }
   return null;
@@ -343,6 +370,10 @@ export const AdminPage: React.FC = () => {
       setFeedback({ type: 'error', text: 'Please select a valid PDF file.' });
       return;
     }
+    if (file.size < 100 || file.size > 2.5 * 1024 * 1024) {
+      setFeedback({ type: 'error', text: 'Resume PDF size must be between 100 bytes and 2.5 MB.' });
+      return;
+    }
     setIsUploadingAsset(true);
     try {
       const base64 = await fileToBase64(file);
@@ -373,6 +404,18 @@ export const AdminPage: React.FC = () => {
     file: File,
   ): Promise<{ filePath: string; fileType: 'image' | 'pdf' } | null> => {
     setFeedback(null);
+    const allowedCertTypes = new Set(['application/pdf', 'image/jpeg', 'image/png', 'image/webp']);
+    if (file.type && !allowedCertTypes.has(file.type)) {
+      setFeedback({
+        type: 'error',
+        text: 'Unsupported certificate type. Upload a PDF, JPEG, PNG, or WebP file.',
+      });
+      return null;
+    }
+    if (file.size < 100 || file.size > 2 * 1024 * 1024) {
+      setFeedback({ type: 'error', text: 'Certificate size must be between 100 bytes and 2 MB.' });
+      return null;
+    }
     setIsUploadingAsset(true);
     try {
       const base64 = await fileToBase64(file);
@@ -430,7 +473,7 @@ export const AdminPage: React.FC = () => {
 
   return (
     <div className="bg-[var(--color-bg)]">
-      <section className="hero-gradient-bg relative overflow-hidden pt-12 pb-0 sm:pt-14">
+      <section className="relative overflow-hidden pt-12 pb-0 sm:pt-14">
         <PageAmbientBackdrop preset="contact" />
         <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border-emerald)] bg-[var(--color-surface)]/85 px-3.5 py-1 text-xs font-semibold text-[var(--color-primary)]">
@@ -569,9 +612,9 @@ export const AdminPage: React.FC = () => {
                     )}
                     <span>{feedback.text}</span>
                   </div>
-                  {feedback.commitUrl && (
+                  {sanitizeHref(feedback.commitUrl) && (
                     <a
-                      href={feedback.commitUrl}
+                      href={sanitizeHref(feedback.commitUrl)!}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 font-semibold underline"

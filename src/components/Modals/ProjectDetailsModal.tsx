@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { ProjectRecord } from '../../data/projects';
+import { sanitizeHref } from '../../data/overrides';
 import { ProjectThumbnail } from '../Visuals/ProjectThumbnails';
 import { useDialogA11y } from '../../hooks/useDialogA11y';
 
@@ -217,9 +218,9 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ projec
             {/* Footer Action Links (Only show external links if real URLs exist) */}
             <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border)] pt-5">
               <div className="flex flex-wrap items-center gap-2.5">
-                {project.githubUrl ? (
+                {sanitizeHref(project.githubUrl) ? (
                   <a
-                    href={project.githubUrl}
+                    href={sanitizeHref(project.githubUrl)!}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
@@ -234,9 +235,9 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({ projec
                   </span>
                 )}
 
-                {project.liveUrl && (
+                {sanitizeHref(project.liveUrl) && (
                   <a
-                    href={project.liveUrl}
+                    href={sanitizeHref(project.liveUrl)!}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full bg-[var(--color-button)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-button-hover)]"

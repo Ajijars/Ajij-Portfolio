@@ -124,8 +124,13 @@ export const baseSkillsData: SkillItem[] = [
     categories: ['programming', 'analytics', 'ai-ml'],
     iconKey: 'python',
     description: 'Versatile language powering scripting, data analytics, and AI/ML exploration.',
-    usage: 'Used for geolocation scripts, data manipulation, and ML experimentation.',
-    relatedProjectSlugs: ['travel-itinerary-planner'],
+    usage: 'Used for ML systems, FastAPI/LangGraph AI workflows, data analysis, and geolocation scripts.',
+    relatedProjectSlugs: [
+      'vyapaar-insights',
+      'eurekax-local-llm-assistant',
+      'aqi-prediction-system',
+      'travel-itinerary-planner',
+    ],
   },
   {
     id: 'java',

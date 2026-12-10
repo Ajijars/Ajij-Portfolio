@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   AlertCircle,
   ArrowRight,
@@ -66,6 +66,7 @@ export const ContactPage: React.FC = () => {
 
   const [emailCopied, setEmailCopied] = useState(false);
   const nameInputRef = useRef<HTMLInputElement | null>(null);
+  const prefersReduced = useReducedMotion();
 
   useEffect(() => {
     let active = true;
@@ -200,7 +201,10 @@ export const ContactPage: React.FC = () => {
   };
 
   const focusForm = () => {
-    nameInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    nameInputRef.current?.scrollIntoView({
+      behavior: prefersReduced ? 'auto' : 'smooth',
+      block: 'center',
+    });
     window.setTimeout(() => nameInputRef.current?.focus(), 300);
   };
 
@@ -503,7 +507,7 @@ export const ContactPage: React.FC = () => {
                   {statusLoaded && !deliveryStatus.configured && (
                     <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-amber-200/80 bg-amber-50/75 p-4 text-xs text-amber-900 dark:border-amber-700/35 dark:bg-amber-950/35 dark:text-amber-200">
                       <Settings2 className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
-                      <p className="leading-relaxed">
+                      <p className="min-w-0 break-words leading-relaxed">
                         <strong>Delivery Service Awaiting Configuration:</strong>{' '}
                         {deliveryStatus.reachable ? (
                           <>
@@ -530,13 +534,18 @@ export const ContactPage: React.FC = () => {
                       <span className="block text-xs font-semibold text-[var(--color-text)]">
                         Inquiry Type
                       </span>
-                      <div className="mt-2 flex flex-wrap gap-2">
+                      <div
+                        role="group"
+                        aria-label="Inquiry Type"
+                        className="mt-2 flex flex-wrap gap-2"
+                      >
                         {inquiryTypes.map((type) => {
                           const active = inquiryType === type;
                           return (
                             <button
                               key={type}
                               type="button"
+                              aria-pressed={active}
                               onClick={() => setInquiryType(type)}
                               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
                                 active

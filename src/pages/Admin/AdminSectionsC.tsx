@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Activity,
   Briefcase,
@@ -25,7 +25,7 @@ import {
   type ProfessionalExperienceEntry,
 } from '../../data/experience';
 import { baseProfile } from '../../data/profile';
-import type { PortfolioOverrides } from '../../data/overrides';
+import { sanitizeHref, type PortfolioOverrides } from '../../data/overrides';
 import { DEFAULT_HOME_DESCRIPTION, DEFAULT_HOME_TITLE } from '../../config/site';
 import {
   ConfirmActionButton,
@@ -164,6 +164,7 @@ export const AdminEducationTab: React.FC<{
                 {stage.stage} ({stage.program})
               </div>
               <select
+                aria-label={`${stage.stage} status`}
                 value={stage.status}
                 onChange={(e) => {
                   const next = mergedTimeline.map((t) => ({
@@ -184,6 +185,7 @@ export const AdminEducationTab: React.FC<{
               </select>
               <textarea
                 rows={2}
+                aria-label={`${stage.stage} description`}
                 value={stage.description}
                 onChange={(e) => {
                   const next = mergedTimeline.map((t) => ({
@@ -240,6 +242,7 @@ export const AdminEducationTab: React.FC<{
               <div className="flex items-center justify-between gap-2">
                 <input
                   type="text"
+                  aria-label={`Prior qualification ${idx + 1} title`}
                   value={item.title}
                   onChange={(e) => {
                     const next = [...prior];
@@ -260,6 +263,7 @@ export const AdminEducationTab: React.FC<{
               <div className="grid grid-cols-2 gap-2">
                 <input
                   type="text"
+                  aria-label={`Prior qualification ${idx + 1} grade or score`}
                   placeholder="Grade / Score"
                   value={item.score || ''}
                   onChange={(e) => {
@@ -271,6 +275,7 @@ export const AdminEducationTab: React.FC<{
                 />
                 <input
                   type="text"
+                  aria-label={`Prior qualification ${idx + 1} status`}
                   placeholder="Status"
                   value={item.status}
                   onChange={(e) => {
@@ -529,6 +534,7 @@ export const AdminExperienceTab: React.FC<{
               <div className="flex items-center justify-between gap-2">
                 <input
                   type="text"
+                  aria-label={`Internship tracker ${idx + 1} company`}
                   value={rec.company}
                   onChange={(e) => {
                     const next = [...internList];
@@ -546,6 +552,7 @@ export const AdminExperienceTab: React.FC<{
                 />
               </div>
               <select
+                aria-label={`${rec.company || `Application ${idx + 1}`} status`}
                 value={rec.status}
                 onChange={(e) => {
                   const next = [...internList];
@@ -561,6 +568,7 @@ export const AdminExperienceTab: React.FC<{
               </select>
               <textarea
                 rows={2}
+                aria-label={`${rec.company || `Application ${idx + 1}`} context note`}
                 value={rec.contextNote}
                 onChange={(e) => {
                   const next = [...internList];
@@ -660,14 +668,14 @@ export const AdminResumeTab: React.FC<{
             <FileText className="mt-0.5 h-5 w-5 text-[var(--color-primary)]" />
             <div>
               <h3 className="text-sm font-bold text-[var(--color-text)]">
-                Replace Live Resume PDF (`public/assets/Ajij-Shaikh-Resume.pdf`)
+                Replace Live Resume PDF (<code className="font-mono text-xs">public/assets/Ajij-Shaikh-Resume.pdf</code>)
               </h3>
               <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
                 Upload a verified PDF (up to 2.5 MB, verified with %PDF- magic bytes). Commits directly to GitHub.
               </p>
             </div>
           </div>
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--color-button)] px-5 py-2.5 text-xs font-semibold text-white shadow-[var(--shadow-xs)] hover:bg-[var(--color-button-hover)]">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--color-button)] px-5 py-2.5 text-xs font-semibold text-white shadow-[var(--shadow-xs)] focus-within:ring-2 focus-within:ring-[var(--color-primary)] focus-within:ring-offset-2 hover:bg-[var(--color-button-hover)]">
             {isUploadingPdf ? (
               <>
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -688,20 +696,20 @@ export const AdminResumeTab: React.FC<{
                 if (file) onUploadResumePdf(file);
                 e.target.value = '';
               }}
-              className="hidden"
+              className="sr-only"
             />
           </label>
         </div>
       </div>
 
-      {resumeUrl && (
+      {sanitizeHref(resumeUrl) && (
         <div className="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]">
           <div className="flex items-center justify-between border-b border-[var(--color-border)] px-4 py-2.5 text-xs">
             <span className="font-semibold text-[var(--color-text)]">
-              Live PDF Preview ({resumeUrl})
+              Live PDF Preview ({sanitizeHref(resumeUrl)})
             </span>
             <a
-              href={resumeUrl}
+              href={sanitizeHref(resumeUrl)!}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 font-semibold text-[var(--color-primary)] hover:underline"
@@ -710,7 +718,11 @@ export const AdminResumeTab: React.FC<{
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
-          <iframe title="Resume PDF preview" src={resumeUrl} className="h-[460px] w-full border-0" />
+          <iframe
+            title="Resume PDF preview"
+            src={sanitizeHref(resumeUrl)!}
+            className="h-[460px] w-full border-0"
+          />
         </div>
       )}
     </div>
@@ -782,6 +794,11 @@ export const AdminSecurityTab: React.FC<{
 }> = ({ status, diagnostics, overrides, onChange }) => {
   const [rawJsonDraft, setRawJsonDraft] = useState(JSON.stringify(overrides, null, 2));
   const [jsonError, setJsonError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setRawJsonDraft(JSON.stringify(overrides, null, 2));
+    setJsonError(null);
+  }, [overrides]);
 
   return (
     <div className="space-y-6">
@@ -867,7 +884,7 @@ export const AdminSecurityTab: React.FC<{
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="flex items-center gap-2 text-sm font-bold text-[var(--color-text)]">
             <Code2 className="h-4 w-4 text-[var(--color-primary)]" />
-            <span>Raw Overrides JSON (`src/data/overrides.json`)</span>
+            <span>Raw Overrides JSON (<code className="font-mono text-xs">src/data/overrides.json</code>)</span>
           </h3>
           <div className="flex flex-wrap gap-2">
             <button
@@ -913,6 +930,7 @@ export const AdminSecurityTab: React.FC<{
         {jsonError && <div className="text-xs font-semibold text-red-600">{jsonError}</div>}
         <textarea
           rows={10}
+          aria-label="Raw overrides JSON"
           spellCheck={false}
           value={rawJsonDraft}
           onChange={(e) => setRawJsonDraft(e.target.value)}

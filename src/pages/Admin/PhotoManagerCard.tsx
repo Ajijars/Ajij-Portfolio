@@ -12,7 +12,7 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import { baseProfile, type AvatarPosition } from '../../data/profile';
-import type { PortfolioOverrides } from '../../data/overrides';
+import { sanitizeHref, type PortfolioOverrides } from '../../data/overrides';
 import { ConfirmActionButton, Field, fileToBase64, INPUT_CLASS } from './AdminPrimitives';
 
 interface PhotoManagerCardProps {
@@ -153,7 +153,8 @@ export const PhotoManagerCard: React.FC<PhotoManagerCardProps> = ({
     }
   };
 
-  const activePreviewUrl = draftObjectUrl || currentUrl || null;
+  const safeCurrentUrl = sanitizeHref(currentUrl);
+  const activePreviewUrl = draftObjectUrl || safeCurrentUrl || null;
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!activePreviewUrl) return;
@@ -200,14 +201,14 @@ export const PhotoManagerCard: React.FC<PhotoManagerCardProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[var(--color-button)] px-4 py-2 text-xs font-semibold text-white shadow-[var(--shadow-xs)] hover:bg-[var(--color-button-hover)]">
+          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[var(--color-button)] px-4 py-2 text-xs font-semibold text-white shadow-[var(--shadow-xs)] focus-within:ring-2 focus-within:ring-[var(--color-primary)] focus-within:ring-offset-2 hover:bg-[var(--color-button-hover)]">
             <Upload className="h-3.5 w-3.5" />
             <span>{currentUrl ? 'Replace Photo' : 'Choose Photo'}</span>
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp"
               onChange={handleSelectFile}
-              className="hidden"
+              className="sr-only"
             />
           </label>
           {currentUrl && (
@@ -293,6 +294,7 @@ export const PhotoManagerCard: React.FC<PhotoManagerCardProps> = ({
               </div>
               <input
                 type="range"
+                aria-label="Portrait zoom"
                 min={1}
                 max={2.2}
                 step={0.05}
@@ -312,6 +314,7 @@ export const PhotoManagerCard: React.FC<PhotoManagerCardProps> = ({
                 </div>
                 <input
                   type="range"
+                  aria-label="Portrait horizontal position (X)"
                   min={0}
                   max={100}
                   value={pos.x}
@@ -328,6 +331,7 @@ export const PhotoManagerCard: React.FC<PhotoManagerCardProps> = ({
                 </div>
                 <input
                   type="range"
+                  aria-label="Portrait vertical position (Y)"
                   min={0}
                   max={100}
                   value={pos.y}

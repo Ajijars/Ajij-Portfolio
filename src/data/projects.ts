@@ -742,7 +742,7 @@ export const baseProjectsData: ProjectRecord[] = [
         { layer: 'Geolocation', tools: ['Geopy'] },
       ],
       implementationDetails:
-        'Built around lightweight Python scripts exploring coordinate lookup, distance computation, and clean itinerary data structures.',
+        'Designed around lightweight Python scripts exploring coordinate lookup, distance computation, and clean itinerary data structures.',
       challengesAndLearnings: [
         'Handling varied location query strings cleanly with geocoding services',
         'Structuring travel segments so distance and schedule logic remain decoupled',

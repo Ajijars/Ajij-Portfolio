@@ -168,9 +168,9 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
             aria-label="Quick portfolio links"
             className="mt-9 border-t border-[var(--color-border)] pt-6"
           >
-            <div className="text-[11px] font-semibold tracking-wider text-[var(--color-text-muted)] uppercase">
+            <h2 className="text-[11px] font-semibold tracking-wider text-[var(--color-text-muted)] uppercase">
               Quick Navigation
-            </div>
+            </h2>
             <div className="mt-3 flex flex-wrap justify-center gap-2">
               {quickLinks.map((lnk) => (
                 <Link

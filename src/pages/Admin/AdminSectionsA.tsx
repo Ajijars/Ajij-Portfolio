@@ -41,10 +41,10 @@ export const AdminOverviewTab: React.FC<OverviewProps> = ({
   isDirty,
   onSelectTab,
 }) => {
-  const effectiveProfile = applyProfileOverrides(baseProfile);
-  const projects = applyProjectOverrides(baseProjectsData);
-  const skills = applySkillOverrides(baseSkillsData);
-  const achievements = applyAchievementOverrides(baseAchievementsData);
+  const effectiveProfile = applyProfileOverrides(baseProfile, overrides);
+  const projects = applyProjectOverrides(baseProjectsData, overrides);
+  const skills = applySkillOverrides(baseSkillsData, overrides);
+  const achievements = applyAchievementOverrides(baseAchievementsData, overrides);
   const completedProjects = projects.filter((p) => p.status === 'Completed').length;
   const verifiedProfExp =
     overrides.experience?.professionalExperiences?.length ??
@@ -498,6 +498,7 @@ export const AdminAboutTab: React.FC<{
             >
               <input
                 type="text"
+                aria-label={`Personal interest ${idx + 1} title`}
                 value={item.title}
                 onChange={(e) => {
                   const next = effectiveInterests.map((x, i) =>
@@ -511,6 +512,7 @@ export const AdminAboutTab: React.FC<{
               />
               <input
                 type="text"
+                aria-label={`Personal interest ${idx + 1} subtitle`}
                 value={item.subtitle}
                 onChange={(e) => {
                   const next = effectiveInterests.map((x, i) =>
@@ -625,10 +627,7 @@ export const AdminContactTab: React.FC<{
         <Field label="Closing Heading">
           <input
             type="text"
-            value={
-              overrides.contactClosing?.heading ??
-              "Always Happy to Connect, Collaborate & Discuss Ideas."
-            }
+            value={overrides.contactClosing?.heading ?? 'Have Something in Mind?'}
             onChange={(e) =>
               onChange({
                 ...overrides,
@@ -643,7 +642,7 @@ export const AdminContactTab: React.FC<{
             rows={2}
             value={
               overrides.contactClosing?.description ??
-              'Open to meaningful internship conversations, collaborative student projects, and learning opportunities.'
+              "Let's discuss ideas, explore opportunities and build something meaningful."
             }
             onChange={(e) =>
               onChange({

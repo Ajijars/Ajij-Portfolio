@@ -65,7 +65,7 @@ export const AdminLoginCard: React.FC<AdminLoginCardProps> = ({ status, onLoginS
         <div className="mt-5 rounded-2xl border border-amber-300/70 bg-amber-50/85 p-4 text-xs leading-relaxed text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200">
           <div className="flex items-start gap-2.5">
             <Settings2 className="mt-0.5 h-4 w-4 shrink-0" />
-            <div>
+            <div className="min-w-0 break-words">
               <strong>Setup Required in Vercel / .env:</strong> Add{' '}
               <code className="font-mono font-semibold">ADMIN_USERNAME</code>,{' '}
               <code className="font-mono font-semibold">ADMIN_PASSWORD_HASH</code> (or{' '}

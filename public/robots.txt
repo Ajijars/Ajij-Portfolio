@@ -1,3 +1,39 @@
+# Search engines & AI search / live user retrieval crawlers (allowed on public pages)
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+# Separate model-training crawlers from search discovery
+User-agent: GPTBot
+Disallow: /
+
+# Default rule for standard indexing crawlers
 User-agent: *
 Allow: /
 Disallow: /admin

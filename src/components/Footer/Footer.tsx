@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useReducedMotion } from 'framer-motion';
 import { ArrowUp, Github, Linkedin, Lock, Mail, MapPin, Sparkles } from 'lucide-react';
 import { profile } from '../../data/profile';
 import { portfolioOverrides } from '../../data/overrides';
@@ -7,9 +8,10 @@ import { useUI } from '../../context/UIContext';
 
 export const Footer: React.FC = () => {
   const { handleConfiguredAction } = useUI();
+  const prefersReduced = useReducedMotion();
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
   };
 
   return (

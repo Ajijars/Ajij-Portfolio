@@ -1,8 +1,8 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
-import { UIProvider } from './context/UIContext';
+import { UIProvider, useUI } from './context/UIContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Navbar } from './components/Navbar/Navbar';
 import { Footer } from './components/Footer/Footer';
@@ -10,9 +10,14 @@ import { ScrollProgress } from './components/Effects/ScrollProgress';
 import { CustomCursor } from './components/Effects/CustomCursor';
 import { Preloader } from './components/Effects/Preloader';
 import { ActionModals } from './components/Modals/ActionModals';
-import { CommandPalette } from './components/CommandPalette/CommandPalette';
 import { RouteMeta } from './components/SEO/RouteMeta';
 import { GoogleAnalytics } from './components/Analytics/GoogleAnalytics';
+
+const CommandPalette = lazy(() =>
+  import('./components/CommandPalette/CommandPalette').then((m) => ({
+    default: m.CommandPalette,
+  })),
+);
 
 const HomePage = lazy(() =>
   import('./pages/Home/HomePage').then((m) => ({ default: m.HomePage })),
@@ -72,15 +77,16 @@ const PageLoaderFallback: React.FC = () => (
 
 const AnimatedRoutes: React.FC = () => {
   const location = useLocation();
+  const prefersReduced = useReducedMotion();
 
   return (
     <AnimatePresence mode="wait">
       <motion.div
         key={location.pathname}
-        initial={{ opacity: 0, y: 8, filter: 'blur(4px)' }}
-        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-        exit={{ opacity: 0, y: -4, filter: 'blur(2px)' }}
-        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8, filter: 'blur(4px)' }}
+        animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0, filter: 'blur(0px)' }}
+        exit={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -4, filter: 'blur(2px)' }}
+        transition={{ duration: prefersReduced ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
       >
         <Suspense fallback={<PageLoaderFallback />}>
           <Routes location={location}>
@@ -102,6 +108,16 @@ const AnimatedRoutes: React.FC = () => {
         </Suspense>
       </motion.div>
     </AnimatePresence>
+  );
+};
+
+const LazyCommandPalette: React.FC = () => {
+  const { isCommandPaletteOpen } = useUI();
+  if (!isCommandPaletteOpen) return null;
+  return (
+    <Suspense fallback={null}>
+      <CommandPalette />
+    </Suspense>
   );
 };
 
@@ -132,7 +148,7 @@ export function App() {
                 <Footer />
               </div>
               <ActionModals />
-              <CommandPalette />
+              <LazyCommandPalette />
             </BrowserRouter>
           </UIProvider>
         </ThemeProvider>

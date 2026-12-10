@@ -94,67 +94,96 @@ export const HomePage: React.FC = () => {
               {/* Group 3: Connect Social Row */}
               <div className="hero-stagger mt-7 sm:mt-8">
                 <div className="flex flex-wrap items-center gap-3.5">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleConfiguredAction(
-                        profile.social.github,
-                        'GitHub',
-                        'src/data/profile.ts → social.github',
-                      )
-                    }
-                    aria-label="GitHub"
-                    title={profile.social.github ? 'Open GitHub' : 'GitHub link pending configuration'}
-                    className={`inline-flex items-center gap-2 rounded-full border bg-white/92 px-5 py-2.5 text-xs font-semibold shadow-[var(--shadow-sm)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981] hover:shadow-[var(--shadow-md)] sm:text-sm dark:bg-[#0D1A14]/88 ${profile.social.github
-                        ? 'border-emerald-900/10 text-[#0F172A] hover:text-[var(--color-primary)] dark:border-emerald-400/20 dark:text-slate-100 dark:hover:text-emerald-300'
-                        : 'border-dashed border-slate-300 text-[var(--color-text-muted)]'
-                      }`}
-                  >
-                    <Github className="h-4 w-4" />
-                    <span>GitHub</span>
-                  </button>
+                  {profile.social.github ? (
+                    <a
+                      href={profile.social.github}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      aria-label="Ajij Shaikh on GitHub"
+                      title="Open GitHub"
+                      className="inline-flex items-center gap-2 rounded-full border border-emerald-900/10 bg-white/92 px-5 py-2.5 text-xs font-semibold text-[#0F172A] shadow-[var(--shadow-sm)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981] hover:text-[var(--color-primary)] hover:shadow-[var(--shadow-md)] sm:text-sm dark:border-emerald-400/20 dark:bg-[#0D1A14]/88 dark:text-slate-100 dark:hover:text-emerald-300"
+                    >
+                      <Github className="h-4 w-4" />
+                      <span>GitHub</span>
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleConfiguredAction(
+                          profile.social.github,
+                          'GitHub',
+                          'src/data/profile.ts → social.github',
+                        )
+                      }
+                      aria-label="GitHub"
+                      title="GitHub link pending configuration"
+                      className="inline-flex items-center gap-2 rounded-full border border-dashed border-slate-300 bg-white/92 px-5 py-2.5 text-xs font-semibold text-[var(--color-text-muted)] shadow-[var(--shadow-sm)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981] hover:shadow-[var(--shadow-md)] sm:text-sm dark:bg-[#0D1A14]/88"
+                    >
+                      <Github className="h-4 w-4" />
+                      <span>GitHub</span>
+                    </button>
+                  )}
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleConfiguredAction(
-                        profile.social.linkedin,
-                        'LinkedIn',
-                        'src/data/profile.ts → social.linkedin',
-                      )
-                    }
-                    aria-label="LinkedIn"
-                    title={
-                      profile.social.linkedin ? 'Open LinkedIn' : 'LinkedIn link pending configuration'
-                    }
-                    className={`inline-flex items-center gap-2 rounded-full border bg-white/92 px-5 py-2.5 text-xs font-semibold shadow-[var(--shadow-sm)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981] hover:shadow-[var(--shadow-md)] sm:text-sm dark:bg-[#0D1A14]/88 ${profile.social.linkedin
-                        ? 'border-emerald-900/10 text-[#0F172A] hover:text-[var(--color-primary)] dark:border-emerald-400/20 dark:text-slate-100 dark:hover:text-emerald-300'
-                        : 'border-dashed border-slate-300 text-[var(--color-text-muted)]'
-                      }`}
-                  >
-                    <Linkedin className="h-4 w-4" />
-                    <span>LinkedIn</span>
-                  </button>
+                  {profile.social.linkedin ? (
+                    <a
+                      href={profile.social.linkedin}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      aria-label="Ajij Shaikh on LinkedIn"
+                      title="Open LinkedIn"
+                      className="inline-flex items-center gap-2 rounded-full border border-emerald-900/10 bg-white/92 px-5 py-2.5 text-xs font-semibold text-[#0F172A] shadow-[var(--shadow-sm)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981] hover:text-[var(--color-primary)] hover:shadow-[var(--shadow-md)] sm:text-sm dark:border-emerald-400/20 dark:bg-[#0D1A14]/88 dark:text-slate-100 dark:hover:text-emerald-300"
+                    >
+                      <Linkedin className="h-4 w-4" />
+                      <span>LinkedIn</span>
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleConfiguredAction(
+                          profile.social.linkedin,
+                          'LinkedIn',
+                          'src/data/profile.ts → social.linkedin',
+                        )
+                      }
+                      aria-label="LinkedIn"
+                      title="LinkedIn link pending configuration"
+                      className="inline-flex items-center gap-2 rounded-full border border-dashed border-slate-300 bg-white/92 px-5 py-2.5 text-xs font-semibold text-[var(--color-text-muted)] shadow-[var(--shadow-sm)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981] hover:shadow-[var(--shadow-md)] sm:text-sm dark:bg-[#0D1A14]/88"
+                    >
+                      <Linkedin className="h-4 w-4" />
+                      <span>LinkedIn</span>
+                    </button>
+                  )}
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleConfiguredAction(
-                        profile.social.email ? `mailto:${profile.social.email}` : null,
-                        'Email',
-                        'src/data/profile.ts → social.email',
-                      )
-                    }
-                    aria-label="Email"
-                    title={profile.social.email ? profile.social.email : 'Email pending configuration'}
-                    className={`inline-flex items-center gap-2 rounded-full border bg-white/92 px-5 py-2.5 text-xs font-semibold shadow-[var(--shadow-sm)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981] hover:shadow-[var(--shadow-md)] sm:text-sm dark:bg-[#0D1A14]/88 ${profile.social.email
-                        ? 'border-emerald-900/10 text-[#0F172A] hover:text-[var(--color-primary)] dark:border-emerald-400/20 dark:text-slate-100 dark:hover:text-emerald-300'
-                        : 'border-dashed border-slate-300 text-[var(--color-text-muted)]'
-                      }`}
-                  >
-                    <Mail className="h-4 w-4" />
-                    <span>Email</span>
-                  </button>
+                  {profile.social.email ? (
+                    <a
+                      href={`mailto:${profile.social.email}`}
+                      aria-label="Email Ajij Shaikh"
+                      title={profile.social.email}
+                      className="inline-flex items-center gap-2 rounded-full border border-emerald-900/10 bg-white/92 px-5 py-2.5 text-xs font-semibold text-[#0F172A] shadow-[var(--shadow-sm)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981] hover:text-[var(--color-primary)] hover:shadow-[var(--shadow-md)] sm:text-sm dark:border-emerald-400/20 dark:bg-[#0D1A14]/88 dark:text-slate-100 dark:hover:text-emerald-300"
+                    >
+                      <Mail className="h-4 w-4" />
+                      <span>Email</span>
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleConfiguredAction(
+                          null,
+                          'Email',
+                          'src/data/profile.ts → social.email',
+                        )
+                      }
+                      aria-label="Email"
+                      title="Email pending configuration"
+                      className="inline-flex items-center gap-2 rounded-full border border-dashed border-slate-300 bg-white/92 px-5 py-2.5 text-xs font-semibold text-[var(--color-text-muted)] shadow-[var(--shadow-sm)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981] hover:shadow-[var(--shadow-md)] sm:text-sm dark:bg-[#0D1A14]/88"
+                    >
+                      <Mail className="h-4 w-4" />
+                      <span>Email</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
@@ -173,7 +202,7 @@ export const HomePage: React.FC = () => {
               onClick={() =>
                 window.scrollTo({
                   top: Math.max(140, Math.round(window.innerHeight * 0.25)),
-                  behavior: 'smooth',
+                  behavior: prefersReduced ? 'auto' : 'smooth',
                 })
               }
               aria-label="Scroll down to reveal navigation menu and footer"

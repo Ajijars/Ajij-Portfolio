@@ -754,6 +754,9 @@ if (process.env.NODE_ENV === 'production' && !process.env.VERCEL) {
   app.get('*', (req, res) => {
     res.setHeader('Cache-Control', 'no-cache');
     const cleanPath = req.path.length > 1 ? req.path.replace(/\/+$/, '') : '/';
+    if (cleanPath === '/admin' || cleanPath.startsWith('/admin/')) {
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    }
     if (cleanPath !== '/') {
       const seoCandidate = path.resolve(distDir, '_seo', `${cleanPath.slice(1)}.html`);
       const seoRoot = path.resolve(distDir, '_seo');

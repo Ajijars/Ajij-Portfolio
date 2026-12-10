@@ -94,7 +94,7 @@ Explore all `9` projects (including *Smart Queue Management System*, *Air Pollut
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
 - Multi-route SPA built with **React 19**, **TypeScript**, **React Router 7**, **Tailwind CSS v4**, **Framer Motion**, and **GSAP**.
-- **Technical SEO & AI Discoverability:** Pre-rendered non-JS route metadata shells (`scripts/build-seo.mjs`), Schema.org `@graph` JSON-LD (`Person`, `WebSite`, `ProfilePage`, `BreadcrumbList`, `SoftwareSourceCode`/`CreativeWork`), dynamic `/sitemap.xml`, `robots.txt`, `/llms.txt`, `/llms-full.txt`, Open Graph/Twitter Cards, and IndexNow automation (`npm run indexnow`).
+- **Technical SEO & AI Discoverability:** Unified route/project metadata (`src/data/seoDescriptions.json`), pre-rendered non-JS route metadata shells (`scripts/build-seo.mjs`), Schema.org `@graph` JSON-LD (`Person`, `WebSite`, `ProfilePage`, `BreadcrumbList`, `SoftwareSourceCode`/`CreativeWork`), dynamic `/sitemap.xml` (`19` canonical URLs), search-vs-training `robots.txt`, `/llms.txt`, `/llms-full.txt`, Open Graph/Twitter Cards, and IndexNow automation (`npm run indexnow`).
 - **Backend & CMS:** Express API server (`server/index.js`) with optional streaming Ask AI (`/api/ai/chat`), Contact delivery, and an isolated `/admin` GitHub-backed CMS.
 
 See [PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md) for the complete architecture specification, API routes, environment variables, and local setup guide.

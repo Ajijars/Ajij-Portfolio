@@ -39,8 +39,8 @@
   --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Fonts */
-  --font-display: 'Plus Jakarta Sans', 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Inter', 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Radii & Spacing */
@@ -54,8 +54,8 @@
 [data-theme='dark'] {
   --color-primary: #10B981;
   --color-secondary: #34D399;
-  --color-button: #059669;
-  --color-button-hover: #047857;
+  --color-button: #047857;
+  --color-button-hover: #065F46;
   --color-mint: rgba(16, 185, 129, 0.18);
   --color-mint-soft: rgba(16, 185, 129, 0.11);
   --color-emerald-glow: rgba(16, 185, 129, 0.32);

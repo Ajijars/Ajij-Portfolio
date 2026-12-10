@@ -226,25 +226,27 @@ export const JourneyPage: React.FC = () => {
               </div>
 
               {/* Compact Quick-Jump Chapter Strip */}
-              <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pt-1">
-                <span className="shrink-0 text-[11px] font-semibold tracking-wider text-[var(--color-text-muted)] uppercase">
-                  Jump to:
-                </span>
-                {journeyData.milestones.map((m) => (
-                  <a
-                    key={m.id}
-                    href={`#milestone-${m.id}`}
-                    onClick={() => setExpandedId(m.id)}
-                    className={`shrink-0 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
-                      expandedId === m.id
-                        ? 'border-[var(--color-primary)] bg-[var(--color-mint)] text-[var(--color-primary)]'
-                        : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-secondary)] hover:border-[var(--color-primary)]'
-                    }`}
-                  >
-                    {m.stepNumber}
-                  </a>
-                ))}
-              </div>
+              {filteredMilestones.length > 0 && (
+                <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pt-1">
+                  <span className="shrink-0 text-[11px] font-semibold tracking-wider text-[var(--color-text-muted)] uppercase">
+                    Jump to:
+                  </span>
+                  {filteredMilestones.map((m) => (
+                    <a
+                      key={m.id}
+                      href={`#milestone-${m.id}`}
+                      onClick={() => setExpandedId(m.id)}
+                      className={`shrink-0 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                        expandedId === m.id
+                          ? 'border-[var(--color-primary)] bg-[var(--color-mint)] text-[var(--color-primary)]'
+                          : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-secondary)] hover:border-[var(--color-primary)]'
+                      }`}
+                    >
+                      {m.stepNumber}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </Reveal>
 

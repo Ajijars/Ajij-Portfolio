@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { sanitizeHref } from '../../data/overrides';
 
 interface SafeMarkdownProps {
   content: string;
@@ -37,13 +38,12 @@ function renderInline(text: string): React.ReactNode[] {
     const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (linkMatch) {
       const [, label, rawHref] = linkMatch;
-      const href = rawHref.trim();
-
-      if (href.startsWith('/')) {
+      const safeHref = sanitizeHref(rawHref);
+      if (safeHref && safeHref.startsWith('/')) {
         return (
           <Link
             key={index}
-            to={href}
+            to={safeHref}
             className="font-semibold text-[var(--color-primary)] underline decoration-[var(--color-primary)]/40 underline-offset-2 hover:decoration-[var(--color-primary)]"
           >
             {label}
@@ -51,11 +51,11 @@ function renderInline(text: string): React.ReactNode[] {
         );
       }
 
-      if (href.startsWith('https://') || href.startsWith('http://')) {
+      if (safeHref && (safeHref.startsWith('https://') || safeHref.startsWith('http://'))) {
         return (
           <a
             key={index}
-            href={href}
+            href={safeHref}
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-[var(--color-primary)] underline underline-offset-2"

@@ -258,7 +258,11 @@
   }
   .animate-blob-drift,
   .animate-wave-float,
-  .gradient-text-emerald {
+  .gradient-text-emerald,
+  .animate-bounce,
+  .animate-ping,
+  .animate-pulse,
+  .animate-spin {
     animation: none !important;
   }
   * {

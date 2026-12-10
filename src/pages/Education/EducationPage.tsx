@@ -258,7 +258,10 @@ export const EducationPage: React.FC = () => {
                           Current Academic Stage
                         </dt>
                         <dd className="font-semibold text-[var(--color-text)]">
-                          {mainProfile.academicLevel} ({mainProfile.academicYearReference})
+                          {mainProfile.academicLevel}
+                          {mainProfile.academicYearReference
+                            ? ` (${mainProfile.academicYearReference})`
+                            : ''}
                         </dd>
                       </div>
                     </div>

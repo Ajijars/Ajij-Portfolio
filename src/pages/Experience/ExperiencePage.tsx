@@ -467,7 +467,7 @@ export const ExperiencePage: React.FC = () => {
                           <motion.div
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: 'auto' }}
-                            className="mt-4 border-t border-[var(--color-border)] pt-4 text-xs text-[var(--color-text-muted)]"
+                            className="mt-4 overflow-hidden border-t border-[var(--color-border)] pt-4 text-xs text-[var(--color-text-muted)]"
                           >
                             {record.responsibilities.length > 0 ? (
                               <ul className="space-y-1.5">

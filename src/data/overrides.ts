@@ -194,7 +194,17 @@ export interface PortfolioOverrides {
 
 export const portfolioOverrides = (rawOverrides || {}) as PortfolioOverrides;
 
-function orderByList<T>(items: T[], orderIds: string[] | undefined, getKey: (item: T) => string): T[] {
+export function slugifyId(raw: string, fallbackPrefix = 'item'): string {
+  const cleaned = raw
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  if (cleaned) return cleaned;
+  return fallbackPrefix ? `${fallbackPrefix}-${Date.now()}` : '';
+}
+
+export function orderByList<T>(items: T[], orderIds: string[] | undefined, getKey: (item: T) => string): T[] {
   if (!orderIds || orderIds.length === 0) return items;
   const orderMap = new Map(orderIds.map((id, idx) => [id, idx]));
   return [...items].sort((a, b) => {
@@ -204,8 +214,11 @@ function orderByList<T>(items: T[], orderIds: string[] | undefined, getKey: (ite
   });
 }
 
-export function applyProfileOverrides(base: ProfileConfig): ProfileConfig {
-  const ov = portfolioOverrides.profile;
+export function applyProfileOverrides(
+  base: ProfileConfig,
+  overridesSource: PortfolioOverrides = portfolioOverrides,
+): ProfileConfig {
+  const ov = overridesSource.profile;
   if (!ov) return base;
   const safeAvatar =
     ov.avatarUrl !== undefined ? sanitizeHref(ov.avatarUrl) : base.avatarUrl;
@@ -356,8 +369,11 @@ function createProjectRecordFromCustom(item: CustomProjectInput): ProjectRecord 
   };
 }
 
-export function applyProjectOverrides(base: ProjectRecord[]): ProjectRecord[] {
-  const section = portfolioOverrides.projects;
+export function applyProjectOverrides(
+  base: ProjectRecord[],
+  overridesSource: PortfolioOverrides = portfolioOverrides,
+): ProjectRecord[] {
+  const section = overridesSource.projects;
   if (!section) return base;
   const hidden = new Set(section.hiddenSlugs || []);
   const overridesMap = section.overrides || {};
@@ -422,8 +438,11 @@ export function applyProjectOverrides(base: ProjectRecord[]): ProjectRecord[] {
   return orderByList([...customRecords, ...updatedBase], section.order, (p) => p.slug);
 }
 
-export function applySkillOverrides(base: SkillItem[]): SkillItem[] {
-  const section = portfolioOverrides.skills;
+export function applySkillOverrides(
+  base: SkillItem[],
+  overridesSource: PortfolioOverrides = portfolioOverrides,
+): SkillItem[] {
+  const section = overridesSource.skills;
   if (!section) return base;
   const hidden = new Set(section.hiddenIds || []);
   const overridesMap = section.overrides || {};
@@ -450,8 +469,11 @@ export function applySkillOverrides(base: SkillItem[]): SkillItem[] {
   return orderByList([...merged, ...custom], section.order, (s) => s.id);
 }
 
-export function applyAchievementOverrides(base: CredentialRecord[]): CredentialRecord[] {
-  const section = portfolioOverrides.achievements;
+export function applyAchievementOverrides(
+  base: CredentialRecord[],
+  overridesSource: PortfolioOverrides = portfolioOverrides,
+): CredentialRecord[] {
+  const section = overridesSource.achievements;
   if (!section) return base;
   const hidden = new Set(section.hiddenIds || []);
   const overridesMap = section.overrides || {};

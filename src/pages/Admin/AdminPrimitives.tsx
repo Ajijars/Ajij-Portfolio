@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { Trash2 } from 'lucide-react';
 import { sanitizeHref } from '../../data/overrides';
 
@@ -11,15 +11,39 @@ interface FieldProps {
   children: React.ReactNode;
 }
 
-export const Field: React.FC<FieldProps> = ({ label, hint, children }) => (
-  <div>
-    <div className="mb-1.5 flex items-baseline justify-between gap-2">
-      <label className="text-xs font-semibold text-[var(--color-text-secondary)]">{label}</label>
-      {hint && <span className="text-[11px] text-[var(--color-text-muted)]">{hint}</span>}
+const CONTROL_TAGS = new Set(['input', 'select', 'textarea']);
+
+export const Field: React.FC<FieldProps> = ({ label, hint, children }) => {
+  const autoId = useId();
+  const isNativeControl =
+    React.isValidElement<{ id?: string }>(children) &&
+    typeof children.type === 'string' &&
+    CONTROL_TAGS.has(children.type);
+  const controlId = isNativeControl ? children.props.id ?? autoId : undefined;
+  const renderedChild =
+    isNativeControl && !children.props.id
+      ? React.cloneElement(children, { id: controlId })
+      : children;
+
+  return (
+    <div>
+      <div className="mb-1.5 flex items-baseline justify-between gap-2">
+        {controlId ? (
+          <label
+            htmlFor={controlId}
+            className="text-xs font-semibold text-[var(--color-text-secondary)]"
+          >
+            {label}
+          </label>
+        ) : (
+          <span className="text-xs font-semibold text-[var(--color-text-secondary)]">{label}</span>
+        )}
+        {hint && <span className="text-[11px] text-[var(--color-text-muted)]">{hint}</span>}
+      </div>
+      {renderedChild}
     </div>
-    {children}
-  </div>
-);
+  );
+};
 
 interface ConfirmActionButtonProps {
   label: string;

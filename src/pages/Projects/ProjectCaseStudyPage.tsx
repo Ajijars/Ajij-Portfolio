@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -31,6 +31,8 @@ import {
   ProjectGalleryItem,
   projectsData,
 } from '../../data/projects';
+import { sanitizeHref } from '../../data/overrides';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 import {
   Reveal,
   SwooshUnderline,
@@ -58,15 +60,9 @@ export const ProjectCaseStudyPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const project = findProjectBySlug(slug);
   const [lightboxItem, setLightboxItem] = useState<ProjectGalleryItem | null>(null);
+  const lightboxRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    if (!lightboxItem) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxItem(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxItem]);
+  useDialogA11y(Boolean(lightboxItem), lightboxRef, () => setLightboxItem(null));
 
   // 404 / Project Not Found state
   if (!project) {
@@ -157,9 +153,9 @@ export const ProjectCaseStudyPage: React.FC = () => {
                   <span>Back to Projects</span>
                 </Link>
 
-                {project.githubUrl && (
+                {sanitizeHref(project.githubUrl) && (
                   <a
-                    href={project.githubUrl}
+                    href={sanitizeHref(project.githubUrl)!}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
@@ -169,9 +165,9 @@ export const ProjectCaseStudyPage: React.FC = () => {
                   </a>
                 )}
 
-                {project.liveUrl && (
+                {sanitizeHref(project.liveUrl) && (
                   <a
-                    href={project.liveUrl}
+                    href={sanitizeHref(project.liveUrl)!}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full bg-[var(--color-button)] px-5 py-2.5 text-sm font-semibold text-white shadow-[var(--shadow-emerald)] transition-colors hover:bg-[var(--color-button-hover)]"
@@ -341,22 +337,24 @@ export const ProjectCaseStudyPage: React.FC = () => {
                     )}
                   </div>
 
-                  <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
-                    <div className="text-xs font-bold tracking-wider text-[var(--color-text)] uppercase">
-                      Planned / Proposed Functionality
+                  {caseStudy.solution.plannedFeatures.length > 0 && (
+                    <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+                      <div className="text-xs font-bold tracking-wider text-[var(--color-text)] uppercase">
+                        Planned / Proposed Functionality
+                      </div>
+                      <ul className="mt-2.5 space-y-1.5">
+                        {caseStudy.solution.plannedFeatures.map((feat) => (
+                          <li
+                            key={feat}
+                            className="flex items-start gap-2 text-xs text-[var(--color-text-secondary)]"
+                          >
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]" />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <ul className="mt-2.5 space-y-1.5">
-                      {caseStudy.solution.plannedFeatures.map((feat) => (
-                        <li
-                          key={feat}
-                          className="flex items-start gap-2 text-xs text-[var(--color-text-secondary)]"
-                        >
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -724,6 +722,8 @@ export const ProjectCaseStudyPage: React.FC = () => {
             onClick={() => setLightboxItem(null)}
           >
             <motion.div
+              ref={lightboxRef}
+              tabIndex={-1}
               role="dialog"
               aria-modal="true"
               aria-label={lightboxItem.alt}
@@ -735,6 +735,7 @@ export const ProjectCaseStudyPage: React.FC = () => {
             >
               <button
                 type="button"
+                data-autofocus
                 onClick={() => setLightboxItem(null)}
                 aria-label="Close image lightbox"
                 className="absolute top-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80"

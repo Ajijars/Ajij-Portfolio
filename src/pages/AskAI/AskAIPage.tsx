@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   AlertCircle,
   ArrowRight,
@@ -30,6 +30,7 @@ import {
   WaveDivider,
 } from '../../components/Animations/MotionPrimitives';
 import { SafeMarkdown } from '../../components/Chat/SafeMarkdown';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 import { PageAmbientBackdrop } from '../../components/DesignSystem/GradientBlob';
 import { GradientText } from '../../components/DesignSystem/GlassPrimitives';
 
@@ -129,7 +130,11 @@ export const AskAIPage: React.FC = () => {
 
   const chatEndRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const mobileDrawerRef = useRef<HTMLDivElement | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const prefersReduced = useReducedMotion();
+
+  useDialogA11y(mobileSidebarOpen, mobileDrawerRef, () => setMobileSidebarOpen(false));
 
   useEffect(() => {
     return () => {
@@ -179,12 +184,20 @@ export const AskAIPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(sessions.slice(0, 20)));
-    } catch {
-      // ignore storage quota errors
+    const save = () => {
+      try {
+        window.localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(sessions.slice(0, 20)));
+      } catch {
+        // ignore storage quota errors
+      }
+    };
+    if (!isLoading) {
+      save();
+      return undefined;
     }
-  }, [sessions]);
+    const timer = window.setTimeout(save, 400);
+    return () => window.clearTimeout(timer);
+  }, [sessions, isLoading]);
 
   useEffect(() => {
     try {
@@ -195,8 +208,11 @@ export const AskAIPage: React.FC = () => {
   }, [savedAnswers]);
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }, [activeSession.messages.length, isLoading]);
+    chatEndRef.current?.scrollIntoView({
+      behavior: prefersReduced ? 'auto' : 'smooth',
+      block: 'nearest',
+    });
+  }, [activeSession.messages.length, isLoading, prefersReduced]);
 
   const updateActiveSession = (updater: (prev: ChatSession) => ChatSession) => {
     setSessions((prev) =>
@@ -829,7 +845,7 @@ export const AskAIPage: React.FC = () => {
                           {/* Message Footer Actions */}
                           <div
                             className={`mt-2 flex items-center justify-between gap-3 text-[10px] ${
-                              isUser ? 'text-emerald-100' : 'text-[var(--color-text-muted)]'
+                              isUser ? 'text-emerald-50' : 'text-[var(--color-text-muted)]'
                             }`}
                           >
                             <span>{msg.timestamp}</span>
@@ -1016,6 +1032,11 @@ export const AskAIPage: React.FC = () => {
             onClick={() => setMobileSidebarOpen(false)}
           >
             <motion.div
+              ref={mobileDrawerRef}
+              tabIndex={-1}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Conversation history and quick questions"
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}

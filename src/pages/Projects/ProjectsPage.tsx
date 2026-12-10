@@ -18,11 +18,13 @@ import {
 } from 'lucide-react';
 import {
   allProjectTechnologies,
+  findProjectBySlug,
   ProjectCategory,
   projectFilterCategories,
   ProjectRecord,
   projectsData,
 } from '../../data/projects';
+import { sanitizeHref } from '../../data/overrides';
 import { profile } from '../../data/profile';
 import {
   Reveal,
@@ -55,7 +57,7 @@ export const ProjectsPage: React.FC = () => {
   useEffect(() => {
     const slug = searchParams.get('project');
     if (slug) {
-      const matched = projectsData.find((p) => p.slug === slug);
+      const matched = findProjectBySlug(slug);
       if (matched) setActiveProject(matched);
     }
   }, [searchParams]);
@@ -229,8 +231,7 @@ export const ProjectsPage: React.FC = () => {
                   </h2>
 
                   <p className="text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
-                    An interactive Power BI dashboard designed to explore movie-related data and
-                    present meaningful insights through visual analytics.
+                    {spotlightProject.shortDescription}
                   </p>
 
                   <div className="flex flex-wrap gap-2">
@@ -262,9 +263,9 @@ export const ProjectsPage: React.FC = () => {
                       <ArrowRight className="h-4 w-4" />
                     </Link>
 
-                    {spotlightProject.githubUrl && (
+                    {sanitizeHref(spotlightProject.githubUrl) && (
                       <a
-                        href={spotlightProject.githubUrl}
+                        href={sanitizeHref(spotlightProject.githubUrl)!}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)]"
@@ -274,9 +275,9 @@ export const ProjectsPage: React.FC = () => {
                       </a>
                     )}
 
-                    {spotlightProject.liveUrl && (
+                    {sanitizeHref(spotlightProject.liveUrl) && (
                       <a
-                        href={spotlightProject.liveUrl}
+                        href={sanitizeHref(spotlightProject.liveUrl)!}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)]"
@@ -523,9 +524,9 @@ export const ProjectsPage: React.FC = () => {
                             <span>Quick View</span>
                           </button>
 
-                          {project.githubUrl && (
+                          {sanitizeHref(project.githubUrl) && (
                             <a
-                              href={project.githubUrl}
+                              href={sanitizeHref(project.githubUrl)!}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 rounded-full border border-[var(--color-border)] px-3 py-2 text-xs font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)]"
@@ -535,9 +536,9 @@ export const ProjectsPage: React.FC = () => {
                             </a>
                           )}
 
-                          {project.liveUrl && (
+                          {sanitizeHref(project.liveUrl) && (
                             <a
-                              href={project.liveUrl}
+                              href={sanitizeHref(project.liveUrl)!}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 rounded-full border border-[var(--color-border)] px-3 py-2 text-xs font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)]"

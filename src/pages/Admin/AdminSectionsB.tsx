@@ -28,7 +28,12 @@ import {
   type CredentialRecord,
   type CredentialStatus,
 } from '../../data/achievements';
-import type { CustomProjectInput, PortfolioOverrides } from '../../data/overrides';
+import {
+  orderByList,
+  slugifyId,
+  type CustomProjectInput,
+  type PortfolioOverrides,
+} from '../../data/overrides';
 import {
   ConfirmActionButton,
   Field,
@@ -90,12 +95,12 @@ const SKILL_FAMILIARITY: SkillFamiliarity[] = [
   'Learning',
 ];
 
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9-]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+function uniqueSlug(baseText: string, existingIds: Set<string>, prefix: string): string {
+  const base = slugifyId(baseText, prefix);
+  if (!existingIds.has(base)) return base;
+  let suffix = 2;
+  while (existingIds.has(`${base}-${suffix}`)) suffix += 1;
+  return `${base}-${suffix}`;
 }
 
 export const AdminProjectsTab: React.FC<{
@@ -158,16 +163,7 @@ export const AdminProjectsTab: React.FC<{
         isCustom: true,
       }));
 
-    const combined = [...visibleCustom, ...visibleBase];
-    if (projSection.order && projSection.order.length > 0) {
-      const orderMap = new Map(projSection.order.map((s, idx) => [s, idx]));
-      return [...combined].sort((a, b) => {
-        const ia = orderMap.get(a.slug) ?? Number.MAX_SAFE_INTEGER;
-        const ib = orderMap.get(b.slug) ?? Number.MAX_SAFE_INTEGER;
-        return ia - ib;
-      });
-    }
-    return combined;
+    return orderByList([...visibleCustom, ...visibleBase], projSection.order, (p) => p.slug);
   }, [projSection, customList, baseOverridesMap]);
 
   const [selectedSlug, setSelectedSlug] = useState<string>(activeProjects[0]?.slug || '');
@@ -529,7 +525,7 @@ export const AdminProjectsTab: React.FC<{
                 setNewProject((prev) => ({
                   ...prev,
                   title,
-                  slug: prev.slug || slugify(title),
+                  slug: prev.slug || slugifyId(title, ''),
                 }));
               }}
               placeholder="e.g. Sales Forecasting Engine"
@@ -540,7 +536,12 @@ export const AdminProjectsTab: React.FC<{
             <input
               type="text"
               value={newProject.slug}
-              onChange={(e) => setNewProject({ ...newProject, slug: slugify(e.target.value) })}
+              onChange={(e) =>
+                setNewProject({
+                  ...newProject,
+                  slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+/, ''),
+                })
+              }
               placeholder="sales-forecasting-engine"
               className={INPUT_CLASS}
             />
@@ -618,7 +619,7 @@ export const AdminProjectsTab: React.FC<{
           type="button"
           onClick={() => {
             setNewProjError(null);
-            const cleanSlug = slugify(newProject.slug || newProject.title);
+            const cleanSlug = slugifyId(newProject.slug || newProject.title, '');
             if (!newProject.title.trim() || !newProject.shortDescription.trim() || !cleanSlug) {
               setNewProjError('Title, URL slug, and summary description are required.');
               return;
@@ -684,16 +685,7 @@ export const AdminSkillsTab: React.FC<{
     const customMerged = customSkills
       .filter((s) => !hiddenIds.has(s.id))
       .map((s) => ({ ...s, isCustom: true }));
-    const combined = [...baseMerged, ...customMerged];
-    if (skillsSection.order && skillsSection.order.length > 0) {
-      const orderMap = new Map(skillsSection.order.map((id, idx) => [id, idx]));
-      return [...combined].sort((a, b) => {
-        const ia = orderMap.get(a.id) ?? Number.MAX_SAFE_INTEGER;
-        const ib = orderMap.get(b.id) ?? Number.MAX_SAFE_INTEGER;
-        return ia - ib;
-      });
-    }
-    return combined;
+    return orderByList([...baseMerged, ...customMerged], skillsSection.order, (s) => s.id);
   }, [skillsSection, customSkills, baseMap]);
 
   const [selectedId, setSelectedId] = useState<string>(activeSkills[0]?.id || '');
@@ -998,7 +990,8 @@ export const AdminSkillsTab: React.FC<{
           type="button"
           onClick={() => {
             if (!newSkill.name.trim() || !newSkill.description.trim()) return;
-            const id = slugify(newSkill.name) || `skill-${Date.now()}`;
+            const existingSkillIds = new Set([...baseSkillsData, ...customSkills].map((s) => s.id));
+            const id = uniqueSlug(newSkill.name, existingSkillIds, 'skill');
             onChange({
               ...overrides,
               skills: {
@@ -1051,16 +1044,7 @@ export const AdminAchievementsTab: React.FC<{
     const customMerged = customList
       .filter((a) => !hiddenIds.has(a.id))
       .map((a) => ({ ...a, isCustom: true }));
-    const combined = [...customMerged, ...baseMerged];
-    if (achSection.order && achSection.order.length > 0) {
-      const orderMap = new Map(achSection.order.map((id, idx) => [id, idx]));
-      return [...combined].sort((a, b) => {
-        const ia = orderMap.get(a.id) ?? Number.MAX_SAFE_INTEGER;
-        const ib = orderMap.get(b.id) ?? Number.MAX_SAFE_INTEGER;
-        return ia - ib;
-      });
-    }
-    return combined;
+    return orderByList([...customMerged, ...baseMerged], achSection.order, (a) => a.id);
   }, [achSection, customList, baseMap]);
 
   const [selectedId, setSelectedId] = useState<string>(activeRecords[0]?.id || '');
@@ -1316,7 +1300,7 @@ export const AdminAchievementsTab: React.FC<{
                     PDF, JPG, PNG, or WebP up to 2 MB
                   </div>
                 </div>
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[var(--color-button)] px-3.5 py-1.5 font-semibold text-white hover:bg-[var(--color-button-hover)]">
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[var(--color-button)] px-3.5 py-1.5 font-semibold text-white focus-within:ring-2 focus-within:ring-[var(--color-primary)] focus-within:ring-offset-2 hover:bg-[var(--color-button-hover)]">
                   {isUploadingCert ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
                   ) : (
@@ -1339,7 +1323,7 @@ export const AdminAchievementsTab: React.FC<{
                         });
                       }
                     }}
-                    className="hidden"
+                    className="sr-only"
                   />
                 </label>
               </div>
@@ -1452,7 +1436,8 @@ export const AdminAchievementsTab: React.FC<{
               'Cloud Computing': 'cloud',
               'Professional Development': 'professional',
             };
-            const id = slugify(newAch.title) || `cred-${Date.now()}`;
+            const existingAchIds = new Set([...baseAchievementsData, ...customList].map((a) => a.id));
+            const id = uniqueSlug(newAch.title, existingAchIds, 'cred');
             onChange({
               ...overrides,
               achievements: {
