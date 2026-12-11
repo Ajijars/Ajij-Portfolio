@@ -38,6 +38,7 @@ export const HomePage: React.FC = () => {
   const heroSectionRef = useRef<HTMLElement | null>(null);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const completedProjects = projectsData.filter((p) => p.status === 'Completed');
+  const conceptProjects = projectsData.filter((p) => p.status !== 'Completed');
 
   useEffect(() => {
     if (prefersReduced || !heroSectionRef.current) return;
@@ -320,6 +321,14 @@ export const HomePage: React.FC = () => {
                   <span>Education Details</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
+                <div className="mt-2 flex flex-wrap gap-3 text-xs font-medium text-[var(--color-text-secondary)]">
+                  <Link to="/about" className="hover:text-[var(--color-primary)] hover:underline">
+                    About Me
+                  </Link>
+                  <Link to="/journey" className="hover:text-[var(--color-primary)] hover:underline">
+                    Developer Journey
+                  </Link>
+                </div>
               </div>
             </Reveal>
 
@@ -457,6 +466,36 @@ export const HomePage: React.FC = () => {
                   </article>
                 ))}
               </div>
+
+              {conceptProjects.length > 0 && (
+                <div className="glass-card rounded-2xl p-4 sm:p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-bold tracking-wider text-[var(--color-primary)] uppercase">
+                      Concept &amp; Academic Prototypes ({conceptProjects.length})
+                    </span>
+                    <Link
+                      to="/projects"
+                      className="text-xs font-semibold text-[var(--color-primary)] hover:underline"
+                    >
+                      Compare &amp; Filter All &rarr;
+                    </Link>
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {conceptProjects.map((project) => (
+                      <Link
+                        key={project.id}
+                        to={`/projects/${project.slug}`}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                      >
+                        <span>{project.title}</span>
+                        <span className="text-[10px] text-[var(--color-text-muted)]">
+                          ({project.status})
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </Reveal>
         </div>

@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-12-11T04:35:01.121Z",
+  "routes": {
+    "/": "2026-12-11",
+    "/about": "2026-12-11",
+    "/projects": "2026-12-11",
+    "/skills": "2026-12-11",
+    "/skills/achievements": "2026-12-11",
+    "/education": "2026-12-11",
+    "/experience": "2026-12-11",
+    "/journey": "2026-12-11",
+    "/ask-ai": "2026-12-11",
+    "/contact": "2026-12-11",
+    "/projects/vyapaar-insights": "2026-12-11",
+    "/projects/eurekax-local-llm-assistant": "2026-12-11",
+    "/projects/aqi-prediction-system": "2026-12-11",
+    "/projects/movie-analytics-dashboard": "2026-12-11",
+    "/projects/travel-itinerary-planner": "2026-12-11",
+    "/projects/mentor-connect-app": "2026-12-11",
+    "/projects/smart-queue-management-system": "2026-12-11",
+    "/projects/air-pollution-micro-monitoring-network": "2026-12-11",
+    "/projects/student-marketplace": "2026-12-11"
+  }
+}

@@ -435,7 +435,7 @@ export const JourneyPage: React.FC = () => {
                                             {milestone.relatedProjects.map((proj) => (
                                               <Link
                                                 key={proj.slug}
-                                                to={`/projects?project=${proj.slug}`}
+                                                to={`/projects/${proj.slug}`}
                                                 className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border-emerald)] bg-[var(--color-surface)] px-3 py-1 text-xs font-semibold text-[var(--color-primary)] transition-colors hover:bg-[var(--color-mint-soft)]"
                                               >
                                                 <Layers className="h-3 w-3" />

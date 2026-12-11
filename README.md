@@ -17,6 +17,7 @@ I am **Ajij Shaikh**, pursuing a **B.Tech in Computer Engineering** at **Sanjiva
 - **Portfolio:** https://ajij-shaikh-portfolio.vercel.app/
 - **LinkedIn:** https://www.linkedin.com/in/ajij-shaikh
 - **GitHub:** https://github.com/Ajijars
+- **Unstop:** https://unstop.com/u/ajijsha96447
 - **Contact Email:** ajijshaikh2005@gmail.com
 
 ---
@@ -99,7 +100,7 @@ Explore all `9` projects (including *Smart Queue Management System*, *Air Pollut
   - **Advanced Project Explorer (`/projects`):** Filter by domain category, technology tag, `Completed` vs `Concept` build status, sort order, or launch the **Side-by-Side Project Comparison** matrix (up to 3 projects).
   - **Interactive Architecture Visualizer (`/projects/:slug`):** Keyboard-accessible layer inspector mapping verified architecture stages to workflow steps and stack tools.
   - **Performance Optimization:** Eagerly bundled landing route (`HomePage`) and WebP/compressed PNG portrait assets (`<picture>`) with fallback support.
-  - **Technical SEO & AI Discoverability:** Unified route/project metadata (`src/data/seoDescriptions.json`), pre-rendered non-JS route metadata shells (`scripts/build-seo.mjs`), Schema.org `@graph` JSON-LD (`Person`, `WebSite`, `ProfilePage`, `BreadcrumbList`, `SoftwareSourceCode`/`CreativeWork`), dynamic `/sitemap.xml` (`19` canonical URLs), search-vs-training `robots.txt`, `/llms.txt`, `/llms-full.txt`, Open Graph/Twitter Cards, and IndexNow CLI (`npm run indexnow`).
+  - **Technical SEO & AI Discoverability:** Unified route/project metadata (`src/data/seoDescriptions.json`), full static crawler HTML shells & cross-linking (`scripts/build-seo.mjs`), Schema.org `@graph` JSON-LD (`Person`, `WebSite`, `ProfilePage`, `BreadcrumbList`, `SoftwareSourceCode`/`CreativeWork`), dynamic `/sitemap.xml` (`19` canonical URLs with genuine per-route `<lastmod>` via `server/sitemapLastmod.json`), `public/favicon.ico`, search-vs-training `robots.txt`, `/llms.txt`, `/llms-full.txt`, Open Graph/Twitter Cards, and IndexNow CLI (`npm run indexnow`).
   - **Backend & CMS:** Express API server (`server/index.js`) with optional streaming Ask AI (`/api/ai/chat`), Contact delivery (`/api/contact`), and an isolated `/admin` GitHub-backed CMS.
 
 ## Local Setup

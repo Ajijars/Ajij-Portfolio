@@ -551,7 +551,7 @@ export const SkillsPage: React.FC = () => {
               return (
                 <Reveal key={conn.projectSlug} delay={idx * 0.06}>
                   <Link
-                    to={`/projects?project=${project.slug}`}
+                    to={`/projects/${project.slug}`}
                     className="glass-card group flex items-center justify-between gap-4 rounded-2xl p-5"
                   >
                     <div className="space-y-1">

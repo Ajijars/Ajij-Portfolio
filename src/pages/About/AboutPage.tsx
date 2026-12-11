@@ -12,8 +12,11 @@ import {
   Compass,
   Cpu,
   Download,
+  ExternalLink,
+  Github,
   GraduationCap,
   Layers,
+  Linkedin,
   MapPin,
   Puzzle,
   Rocket,
@@ -124,6 +127,53 @@ export const AboutPage: React.FC = () => {
                   <span>Download Resume</span>
                 </button>
               </div>
+
+              {(profile.social.github || profile.social.linkedin || profile.social.unstop) && (
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <span className="text-xs font-semibold text-[var(--color-text-muted)]">
+                    Profiles:
+                  </span>
+                  {profile.social.github && (
+                    <a
+                      href={profile.social.github}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      aria-label={`${profile.name} on GitHub`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-xs font-semibold text-[var(--color-text-secondary)] shadow-[var(--shadow-xs)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                    >
+                      <Github className="h-3.5 w-3.5 text-[var(--color-primary)]" />
+                      <span>GitHub</span>
+                      <ExternalLink className="h-3 w-3 opacity-70" />
+                    </a>
+                  )}
+                  {profile.social.linkedin && (
+                    <a
+                      href={profile.social.linkedin}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      aria-label={`${profile.name} on LinkedIn`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-xs font-semibold text-[var(--color-text-secondary)] shadow-[var(--shadow-xs)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                    >
+                      <Linkedin className="h-3.5 w-3.5 text-[var(--color-primary)]" />
+                      <span>LinkedIn</span>
+                      <ExternalLink className="h-3 w-3 opacity-70" />
+                    </a>
+                  )}
+                  {profile.social.unstop && (
+                    <a
+                      href={profile.social.unstop}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      aria-label={`${profile.name} on Unstop`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-xs font-semibold text-[var(--color-text-secondary)] shadow-[var(--shadow-xs)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                    >
+                      <Trophy className="h-3.5 w-3.5 text-[var(--color-primary)]" />
+                      <span>Unstop</span>
+                      <ExternalLink className="h-3 w-3 opacity-70" />
+                    </a>
+                  )}
+                </div>
+              )}
             </Reveal>
 
             {/* Center Portrait / Abstract Developer Composition */}
@@ -496,6 +546,16 @@ export const AboutPage: React.FC = () => {
                     className="transition-colors hover:text-[var(--color-primary)]"
                   >
                     {profile.name} on GitHub
+                  </a>
+                )}
+                {profile.social.unstop && (
+                  <a
+                    href={profile.social.unstop}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="transition-colors hover:text-[var(--color-primary)]"
+                  >
+                    {profile.name} on Unstop
                   </a>
                 )}
               </div>

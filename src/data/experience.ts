@@ -145,7 +145,7 @@ export const baseExperienceData = {
       technologies: ['Power BI', 'SQL', 'Python', 'Data Visualization'],
       relatedProjectSlug: 'movie-analytics-dashboard',
       linkLabel: 'View Movie Analytics Dashboard',
-      linkTo: '/projects?project=movie-analytics-dashboard',
+      linkTo: '/projects/movie-analytics-dashboard',
     },
     {
       id: 'exp-software-dev',
@@ -154,7 +154,7 @@ export const baseExperienceData = {
       technologies: ['React', 'JavaScript', 'Python', 'Database Integration'],
       relatedProjectSlug: 'mentor-connect-app',
       linkLabel: 'View Mentor Connect App',
-      linkTo: '/projects?project=mentor-connect-app',
+      linkTo: '/projects/mentor-connect-app',
     },
     {
       id: 'exp-ai-ml',
@@ -172,7 +172,7 @@ export const baseExperienceData = {
       technologies: ['ESP8266', 'Sensors', 'ThingSpeak'],
       relatedProjectSlug: 'air-pollution-micro-monitoring-network',
       linkLabel: 'View Air Pollution Network',
-      linkTo: '/projects?project=air-pollution-micro-monitoring-network',
+      linkTo: '/projects/air-pollution-micro-monitoring-network',
     },
   ] as TechnicalExposureArea[],
 
